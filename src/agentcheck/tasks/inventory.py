@@ -366,7 +366,12 @@ def normalize(value: str) -> str:
 # Provider error codes meaning "the model produced output that could not be used".
 # These are the model's failures, so they are scored as wrong answers. Every other
 # error (rate limits, network, auth) is infrastructure and still fails the whole run.
-MODEL_OUTPUT_ERROR_CODES = ("output_parse_failed",)
+# Groq 400s caused by the model's own output, not by the request or the service:
+# - output_parse_failed: the model emitted a tool call Groq could not parse;
+# - tool_use_failed: the model's tool call failed validation, e.g. it called a tool
+#   that was never offered ("attempted to call tool 'loopback_history' which was not
+#   in request.tools", qwen3.8-27b, 2026-12-03).
+MODEL_OUTPUT_ERROR_CODES = ("output_parse_failed", "tool_use_failed")
 
 
 def model_output_error_code(ex: BaseException) -> str | None:

@@ -77,6 +77,7 @@ Last updated: 2026-12-03
 - [x] Step 4: `run --resume-latest` picks the newest log for a model, epoch count and suite by creation time (replaces the hand-written PowerShell one-liner; "newest file in logs" once picked another model's finished run)
 - [x] Step 5: MIT license, package metadata (authors, URLs, classifiers), version 0.1.0 and CHANGELOG.md
 - [x] Step 6: README status and results summary refreshed; docs/RUNBOOK.md lists every remaining model run with its exact command, worst-case budget and expected tokens
+- [x] Step 7: Groq 400 `tool_use_failed` is scored as a wrong answer like `output_parse_failed`. The 2026-12-03 M1 resume stopped on it before finishing any new sample-epoch: qwen3.8-27b called a non-existent tool `loopback_history` on a `total` question. That is the model's output, not an infrastructure failure, so stopping the run (and later dropping the sample) would bias the pass rate upward. Also: the `--resume-latest` test compared path strings and failed on Windows (Inspect joins log paths with "/")
 
 ## Key design decisions
 
@@ -120,7 +121,7 @@ Last updated: 2026-12-03
 - **`--max-calls` and `--max-tokens` are required flags**: no run without an explicit budget.
 - **max_connections=1, max_retries=8** (was 2 and 3): the first 36-sample run hit Groq's free-tier limit of 8,000 tokens per minute and gave up after 3 short retries. Sending one request at a time with longer backoff waits the window out; retries are counted in the printed HTTP-request bound.
 - **Infrastructure errors fail the whole run (Inspect's default `fail_on_error`)**: silently dropping errored samples would bias pass rates, because the samples that error, the long multi-lookup ones, aren't random.
-- **Model-output errors are scored as wrong answers** (Groq 400 `output_parse_failed`: the model emitted a tool call Groq couldn't parse). It's the agent stack failing, so dropping it would hide exactly the kind of regression we want to catch, and retrying would condition on success and inflate the pass rate. Counted and printed separately by the runner.
+- **Model-output errors are scored as wrong answers** (Groq 400 `output_parse_failed`: the model emitted a tool call Groq couldn't parse; and, since 2026-12-03, Groq 400 `tool_use_failed`: the model's tool call failed validation, e.g. it called a tool that was never offered). It's the agent stack failing, so dropping it would hide exactly the kind of regression we want to catch, and retrying would condition on success and inflate the pass rate. Counted and printed separately by the runner.
 
 - **Ownership changed 2026-10-28 (MNV's call)**: Claude writes the statistics core too, without explanations unless asked. Tests still come first and are never weakened.
 - **Statistics core implemented by hand; SciPy is a test-only reference**: every formula must be explainable line by line, and SciPy (dev extra) checks it on random inputs. The package never imports SciPy at runtime.

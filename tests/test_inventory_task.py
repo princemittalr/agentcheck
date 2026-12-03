@@ -258,7 +258,7 @@ def test_guessing_a_number_for_unknown_sku_scores_zero(tmp_path: Path) -> None:
     assert accuracy(log) == 0.0
 
 
-# --- model output errors (Groq "output_parse_failed") --------------------------------
+# --- model output errors (Groq "output_parse_failed", "tool_use_failed") --------------
 
 PARSE_FAILED = ModelGenerateError(
     "Request: ...",
@@ -266,11 +266,24 @@ PARSE_FAILED = ModelGenerateError(
     provider_message="Error code: 400 - {'error': {'code': 'output_parse_failed'}}",
 )
 
+# Verbatim provider message from the qwen3.8-27b run on 2026-12-03 (shortened generation).
+TOOL_USE_FAILED = ModelGenerateError(
+    "Request: ...",
+    status_code=400,
+    provider_message=(
+        "Error code: 400 - {'error': {'message': \"tool call validation failed: attempted to "
+        "call tool 'loopback_history' which was not in request.tools\", 'type': "
+        "'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '...'}}"
+    ),
+)
+
 
 @pytest.mark.parametrize(
     ("ex", "expected"),
     [
         (PARSE_FAILED, "output_parse_failed"),
+        (TOOL_USE_FAILED, "tool_use_failed"),
+        (ModelGenerateError("x", status_code=429, provider_message="tool_use_failed"), None),
         (ModelGenerateError("x", status_code=429, provider_message="output_parse_failed"), None),
         (ModelGenerateError("x", status_code=400, provider_message="context too long"), None),
         (RuntimeError("output_parse_failed"), None),
@@ -280,7 +293,13 @@ def test_model_output_error_code(ex: BaseException, expected: str | None) -> Non
     assert model_output_error_code(ex) == expected
 
 
-def test_output_parse_failure_is_scored_wrong_not_crashed(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [(PARSE_FAILED, "output_parse_failed"), (TOOL_USE_FAILED, "tool_use_failed")],
+)
+def test_model_output_error_is_scored_wrong_not_crashed(
+    tmp_path: Path, error: ModelGenerateError, code: str
+) -> None:
     calls = 0
 
     def model(input: list[ChatMessage], *args: object) -> ModelOutput:
@@ -288,7 +307,7 @@ def test_output_parse_failure_is_scored_wrong_not_crashed(tmp_path: Path) -> Non
         calls += 1
         if calls == 1:
             return tool_call("lookup_stock", "SKU-1042")
-        raise PARSE_FAILED
+        raise error
 
     m = get_model(MOCK, custom_outputs=model)
     [log] = inspect_eval(
@@ -303,9 +322,9 @@ def test_output_parse_failure_is_scored_wrong_not_crashed(tmp_path: Path) -> Non
     assert log.samples is not None
     sample = log.samples[0]
     assert sample.error is None
-    assert sample.metadata["model_output_error"] == "output_parse_failed"
+    assert sample.metadata["model_output_error"] == code
     assert sample.scores is not None
-    assert "output_parse_failed" in str(sample.scores["answer_line"].explanation)
+    assert code in str(sample.scores["answer_line"].explanation)
     assert count_model_output_errors(log) == 1
 
 
