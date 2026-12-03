@@ -63,6 +63,24 @@ def test_multi_epoch_uses_the_permutation_test() -> None:
     assert c.overall.high < 0
 
 
+def test_unequal_epochs_use_the_stratified_permutation_test() -> None:
+    base = records({f"s{i}": [True] * 5 for i in range(60)})
+    cand = records({f"s{i}": [i >= 12] for i in range(60)})
+    c = compare_records(base, cand)
+    assert c.overall.method == "stratified permutation"
+    assert c.verdict is Verdict.REGRESSION
+    assert c.overall.difference == pytest.approx(-0.2)
+
+
+def test_unequal_epochs_identical_outcomes_are_inconclusive() -> None:
+    base = records({f"s{i}": [i % 3 != 0] * 5 for i in range(60)})
+    cand = records({f"s{i}": [i % 3 != 0] for i in range(60)})
+    c = compare_records(base, cand)
+    assert c.overall.method == "stratified permutation"
+    assert c.overall.p_value == 1.0  # every sample all-pass or all-fail: nothing can move
+    assert c.verdict is Verdict.INCONCLUSIVE
+
+
 def test_categories_are_bh_adjusted_and_flag_the_broken_one() -> None:
     base = {
         **records({f"a{i}": [True] for i in range(30)}, "a"),

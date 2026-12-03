@@ -46,3 +46,51 @@ def sign_flip_p(diffs: Sequence[float], n_resamples: int = 10_000, seed: int = 0
     signs = rng.integers(0, 2, size=(n_resamples, nonzero.size), dtype=np.int8) * 2 - 1
     extreme = int(np.count_nonzero(np.abs(signs @ nonzero) >= observed - _TOL))
     return (extreme + 1) / (n_resamples + 1)
+
+
+def stratified_permutation_p(
+    baseline: Sequence[Sequence[bool]],
+    candidate: Sequence[Sequence[bool]],
+    n_resamples: int = 10_000,
+    seed: int = 0,
+) -> float:
+    """Two-sided p-value for sum_i (candidate rate_i - baseline rate_i) == 0.
+
+    For runs whose epoch counts differ between the two sides. Sign flipping assumes each
+    per-sample difference is symmetric about 0 under the null, which holds only when both
+    sides have the same number of epochs (a mean of 1 epoch minus a mean of 5 is skewed).
+    Here the null is that, within each sample, all epochs are exchangeable between the
+    two sides, whatever their counts: the pooled outcomes of sample i are re-split at
+    random into groups of the original sizes. With pass/fail outcomes that re-split is
+    one hypergeometric draw per sample. Samples are the strata; nothing moves between
+    samples. Monte Carlo with the +1 correction (Phipson & Smyth 2010), so the p-value is
+    valid for any n_resamples.
+
+    Args:
+        baseline: per sample, the baseline's epoch outcomes.
+        candidate: per sample (same order), the candidate's epoch outcomes.
+    """
+    if not baseline or len(baseline) != len(candidate):
+        raise ValueError("need the same non-zero number of samples on both sides")
+    if n_resamples < 1:
+        raise ValueError(f"n_resamples must be >= 1, got {n_resamples}")
+    n_b = np.array([len(v) for v in baseline], dtype=np.int64)
+    n_c = np.array([len(v) for v in candidate], dtype=np.int64)
+    if (n_b == 0).any() or (n_c == 0).any():
+        raise ValueError("every sample needs at least one epoch on each side")
+    k_b = np.array([sum(v) for v in baseline], dtype=np.int64)
+    k_c = np.array([sum(v) for v in candidate], dtype=np.int64)
+    k = k_b + k_c
+    observed = abs(float(np.sum(k_c / n_c - k_b / n_b)))
+    # An all-pass or all-fail sample contributes 0 to every re-split (and to the observed
+    # statistic), so only mixed samples are simulated.
+    informative = (k > 0) & (k < n_b + n_c)
+    if not informative.any():
+        return 1.0
+    k, n_b, n_c = k[informative], n_b[informative], n_c[informative]
+    rng = np.random.default_rng(seed)
+    # H[r, i]: candidate passes in sample i after re-split r ~ Hypergeom(k_i, n_i - k_i, n_c_i)
+    h = rng.hypergeometric(k, n_b + n_c - k, n_c, size=(n_resamples, k.size))
+    totals = np.sum(h / n_c - (k - h) / n_b, axis=1)
+    extreme = int(np.count_nonzero(np.abs(totals) >= observed - _TOL))
+    return (extreme + 1) / (n_resamples + 1)

@@ -35,7 +35,10 @@ questions in 8 categories; v4 adds 60 more (120). Scoring is deterministic: the 
 4. **Several epochs: paired sign-flip permutation test** on per-question differences. If
    nothing changed, each difference is as likely to be positive as negative, so flipping
    signs gives the exact null distribution (exact enumeration up to 16 non-zero
-   differences, otherwise 10,000 Monte Carlo flips with the +1 correction).
+   differences, otherwise 10,000 Monte Carlo flips with the +1 correction). If the two
+   sides have different epoch counts, the differences are not symmetric, so instead each
+   question's pooled epochs are re-split at random between the two sides (a stratified
+   permutation test, exact for any counts).
 5. **Report an interval**: a paired cluster bootstrap over questions. It is descriptive
    and does not decide the verdict.
 6. **Explain by category**: per-category tests, Benjamini-Hochberg adjusted. They show

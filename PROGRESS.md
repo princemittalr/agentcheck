@@ -1,6 +1,6 @@
 # AgentCheck progress
 
-Last updated: 2026-10-28
+Last updated: 2026-12-03
 
 ## Milestone status
 
@@ -15,6 +15,7 @@ Last updated: 2026-10-28
 | M6 | Power analysis and sequential stopping | Done (2026-10-28, 49e89cc): power grid, more-runs advice, sequential looks |
 | M7 | LLM-judge calibration (kappa, position bias) | Done (2026-10-28, 28bb777): gpt-oss-120b kappa 0.933 [0.841, 1.000], no position bias in 32 pairs |
 | M8 | GitHub Action and write-up | Done (2026-10-28): action (f64987c, CI green incl. self-test), docs/WRITEUP.md |
+| M9 | Review and hardening (full code review, offline fixes) | In progress (2026-12-03) |
 
 ### M0 steps
 - [x] Step 1: local scaffold (pyproject, ruff, mypy, pytest, README, PROGRESS), verified on Windows / Python 3.14.8
@@ -62,6 +63,9 @@ Last updated: 2026-10-28
 ### M8 steps
 - [x] Step 1 (f64987c, CI green on all 4 jobs including the action self-test): composite GitHub Action (`action.yml`: installs AgentCheck, runs `compare`, fails on regression, writes the job summary, `verdict` output); `compare --report`; offline demo logs (`python -m agentcheck.demo`); CI job running the action on an A/A pair (must pass) and a 12-broken candidate (must fail); example workflow in `examples/`
 - [x] Step 2: write-up (docs/WRITEUP.md): design, calibration, power, sequential, judge results, what is not established
+
+### M9 steps
+- [x] Step 1: unequal epoch counts (e.g. 5-epoch baseline vs 1-epoch candidate) use a stratified permutation test; sign flipping is kept for equal counts, so all recorded calibration numbers stay valid
 
 ## Key design decisions
 
@@ -138,6 +142,8 @@ Last updated: 2026-10-28
 
 - **Multi-epoch verdict = paired sign-flip permutation test, not the bootstrap p-value** (changed after step 2a): under A/A the runs are exchangeable, so flipping signs of per-sample differences gives the exact null distribution and false alarms <= alpha at any n. Exact enumeration up to 16 non-zero differences, else Monte Carlo with the +1 correction (Phipson & Smyth 2010). On {-1, 0, +1} differences it equals exact McNemar (tested). The bootstrap still provides the reported interval.
 
+- **Unequal epoch counts: stratified permutation test, not sign flipping** (M9): sign flipping needs each per-sample difference to be symmetric about 0 under the null, which holds only when both sides have the same number of epochs (the mean of 1 epoch minus the mean of 5 is skewed). Measured with sign flipping: A/A false alarms up to 0.057 (pool 0.6, 2 vs 5 epochs). The stratified test re-splits each sample's pooled epochs at random between the two sides (one hypergeometric draw per sample), which is exact under A/A for any epoch counts; samples are the strata. Monte Carlo with the +1 correction. Checked against exact enumeration (Hypothesis). Equal counts keep sign flipping, so recorded numbers are unchanged.
+
 - **Power by simulation, not a closed formula**: injected regressions break whole samples, so the effect is concentrated and the realised drop varies run to run; normal-approximation formulas assume an evenly spread effect and overstate power at 60 samples. Bigger suites are simulated by resampling the pool's samples.
 - **"Cheapest design" requires the whole 95% interval of the detection rate to clear the target**, not just the point estimate.
 - **NumPy for the permutation sign matrix** (runtime dependency, already pulled in by inspect-ai): ~2.5 ms per 2,000-resample test at 480 samples versus ~0.5 s in pure Python. Exact-path results are unchanged; Monte Carlo p-values use a different random stream than commit 775a340, so recorded calibration numbers are tied to that commit.
@@ -198,6 +204,23 @@ Verdict for multi-epoch runs = **sign-flip permutation test** (current, commit 7
 Status against the acceptance targets (synthetic pools): false alarms <= 5% is **met** in
 all 6 settings. Detection >= 80% of a 10-point drop is **not met** with 60 samples at 1
 or 5 epochs (best 0.723). M6 measures what sample count and epoch count reach it.
+
+### Unequal epoch counts, synthetic pools (2026-12-03, 60 samples, 1,000 A/A reps, alpha 0.05, 2,000 resamples)
+
+Pool: synthetic Beta(mean, spread), 60 samples x 5 epochs, seed 0; simulation RNG seed 1.
+
+| Pool (mean, spread) | Baseline / candidate epochs | Sign flip (before) | Stratified permutation (now) |
+|---|---|---|---|
+| 0.95, 1 | 1 / 5, 5 / 1, 2 / 5 | 0.000 [0.000, 0.004] each | not rerun (no false alarms possible to fix) |
+| 0.8, 4 | 1 / 5 | 0.038 [0.028, 0.052] | 0.034 [0.024, 0.047] |
+| 0.8, 4 | 5 / 1 | 0.036 [0.026, 0.049] | 0.028 [0.019, 0.040] |
+| 0.8, 4 | 2 / 5 | 0.050 [0.038, 0.065] | 0.050 [0.038, 0.065] |
+| 0.6, 4 | 1 / 5 | 0.043 [0.032, 0.057] | 0.038 [0.028, 0.052] |
+| 0.6, 4 | 5 / 1 | 0.050 [0.038, 0.065] | 0.041 [0.030, 0.055] |
+| 0.6, 4 | 2 / 5 | **0.057** [0.044, 0.073] | 0.044 [0.033, 0.059] |
+
+Sign flipping was not badly off here, but nothing guaranteed it; the stratified test is
+exact by construction and measured <= 0.05 in every setting.
 
 ### Power, synthetic pools (2026-10-28, commit 1981881, 300 reps per cell, alpha 0.05, -0.10 drop)
 

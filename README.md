@@ -134,7 +134,7 @@ changes between runs (a live API, a clock) is not mistaken for an agent regressi
 1. Run the task suite in Inspect with one or more epochs per sample.
 2. Pair per-sample results from the baseline and candidate logs.
 3. Decide with a paired test (exact McNemar for one epoch, sign-flip permutation for
-   several), report a paired cluster-bootstrap interval, and explain by category
+   several, stratified permutation if the epoch counts differ), report a paired cluster-bootstrap interval, and explain by category
    (Benjamini–Hochberg).
 4. When inconclusive, estimate by simulation how many more epochs are needed; optionally
    stop early with planned sequential looks.
@@ -149,7 +149,10 @@ The full write-up, with calibration and power results: [docs/WRITEUP.md](docs/WR
 - **One epoch: exact McNemar** on discordant pairs. Exact, but discrete: with 5 or fewer
   discordant samples no result can reach p < 0.05, so small changes are inconclusive.
 - **Several epochs: paired sign-flip permutation test** on per-sample differences, exact
-  under exchangeability (A/A false alarms <= alpha at any sample count). The reported
+  under exchangeability (A/A false alarms <= alpha at any sample count). If the two sides
+  have different epoch counts, a stratified permutation test re-splits each sample's
+  pooled epochs between them instead, because a difference of means over unequal counts
+  is not symmetric and sign flipping would lose its guarantee. The reported
   interval is a paired cluster bootstrap (percentile, 10,000 resamples), which can
   under-cover with few samples; it is descriptive and does not decide the verdict.
 - **Sequential looks** spend alpha with the Lan-DeMets O'Brien-Fleming function and test

@@ -2,9 +2,15 @@
 
 Primary test (decides the verdict):
 - one epoch per sample in both logs: exact McNemar on the paired pass/fail table;
-- otherwise: paired sign-flip permutation test on per-sample differences (exact under
-  exchangeability, so A/A false alarms stay <= alpha); the interval comes from the
-  paired cluster bootstrap. Samples are the unit; epochs are never resampled alone.
+- the same number of epochs on both sides for every sample: paired sign-flip permutation
+  test on per-sample differences (exact under exchangeability, so A/A false alarms stay
+  <= alpha);
+- different epoch counts (e.g. a 5-epoch baseline against a 1-epoch candidate): stratified
+  permutation test that re-splits each sample's pooled epochs between the two sides,
+  because a difference of means over unequal epoch counts is not symmetric and sign
+  flipping loses its guarantee.
+The interval comes from the paired cluster bootstrap. Samples are the unit; epochs are
+never resampled alone.
 Per-category tests use the same method and are adjusted with Benjamini-Hochberg; they
 explain where a change happened but do not change the verdict.
 """
@@ -19,7 +25,7 @@ from inspect_ai.log import EvalLog
 from agentcheck.stats.bootstrap import paired_bootstrap, per_sample_differences
 from agentcheck.stats.mcnemar import exact_mcnemar_p, paired_counts
 from agentcheck.stats.multiple import bh_adjust
-from agentcheck.stats.permutation import sign_flip_p
+from agentcheck.stats.permutation import sign_flip_p, stratified_permutation_p
 from agentcheck.stats.sequential import look_alphas
 from agentcheck.summary import SampleRecord, per_sample
 
@@ -32,7 +38,7 @@ class Verdict(StrEnum):
 
 @dataclass(frozen=True)
 class TestResult:
-    method: str  # "mcnemar" or "permutation"
+    method: str  # "mcnemar", "permutation" or "stratified permutation"
     n_samples: int
     baseline_rate: float
     candidate_rate: float
@@ -58,6 +64,33 @@ class Comparison:
     alpha: float
 
 
+def primary_test(
+    base: Mapping[str, Sequence[bool]],
+    cand: Mapping[str, Sequence[bool]],
+    *,
+    n_resamples: int,
+    seed: int,
+) -> tuple[str, float, float]:
+    """The test that decides the verdict: (method, p-value, sum of per-sample differences).
+
+    Both sides must cover the same samples (checked).
+    """
+    diffs = per_sample_differences(base, cand)  # also checks that the samples match
+    if all(len(v) == 1 for v in (*base.values(), *cand.values())):
+        counts = paired_counts(
+            {k: v[0] for k, v in base.items()}, {k: v[0] for k, v in cand.items()}
+        )
+        p = exact_mcnemar_p(counts.baseline_only, counts.candidate_only)
+        return "mcnemar", p, sum(diffs)
+    if all(len(base[k]) == len(cand[k]) for k in base):
+        return "permutation", sign_flip_p(diffs, n_resamples=n_resamples, seed=seed), sum(diffs)
+    keys = sorted(base)
+    p = stratified_permutation_p(
+        [base[k] for k in keys], [cand[k] for k in keys], n_resamples=n_resamples, seed=seed
+    )
+    return "stratified permutation", p, sum(diffs)
+
+
 def _rate(records: Mapping[str, SampleRecord]) -> float:
     """Mean over samples of each sample's pass rate (each sample weighs the same)."""
     return sum(sum(r.passes) / len(r.passes) for r in records.values()) / len(records)
@@ -75,17 +108,7 @@ def _test(
     boot = paired_bootstrap(
         base_passes, cand_passes, n_resamples=n_resamples, confidence=1 - alpha, seed=seed
     )
-    single_epoch = all(len(v) == 1 for v in (*base_passes.values(), *cand_passes.values()))
-    if single_epoch:
-        counts = paired_counts(
-            {k: v[0] for k, v in base_passes.items()}, {k: v[0] for k, v in cand_passes.items()}
-        )
-        p = exact_mcnemar_p(counts.baseline_only, counts.candidate_only)
-        method = "mcnemar"
-    else:
-        diffs = per_sample_differences(base_passes, cand_passes)
-        p = sign_flip_p(diffs, n_resamples=n_resamples, seed=seed)
-        method = "permutation"
+    method, p, _ = primary_test(base_passes, cand_passes, n_resamples=n_resamples, seed=seed)
     return TestResult(
         method=method,
         n_samples=boot.n_samples,
@@ -107,16 +130,7 @@ def decide(
     seed: int = 0,
 ) -> Verdict:
     """The primary test only, without the report: same verdict as compare_records, faster."""
-    if all(len(v) == 1 for v in (*base.values(), *cand.values())):
-        counts = paired_counts(
-            {k: v[0] for k, v in base.items()}, {k: v[0] for k, v in cand.items()}
-        )
-        p = exact_mcnemar_p(counts.baseline_only, counts.candidate_only)
-        diff = float(counts.candidate_only - counts.baseline_only)
-    else:
-        diffs = per_sample_differences(base, cand)
-        p = sign_flip_p(diffs, n_resamples=n_resamples, seed=seed)
-        diff = sum(diffs)
+    _, p, diff = primary_test(base, cand, n_resamples=n_resamples, seed=seed)
     if p >= alpha:
         return Verdict.INCONCLUSIVE
     return Verdict.REGRESSION if diff < 0 else Verdict.IMPROVEMENT
