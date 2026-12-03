@@ -47,7 +47,8 @@ Last updated: 2026-12-03
 - [x] Step 1: `agentcheck calibrate` (pool resampling, A/A false alarms, injected sample-level drop, Wilson CIs), synthetic Beta pools, `decide()` fast path proven equal to `compare_records`
 - [x] Step 2a: synthetic results with the bootstrap verdict (below): multi-epoch A/A false alarms 0.054 and 0.060, over target
 - [x] Step 2b: rerun with the sign-flip permutation verdict (775a340): all A/A false-alarm rates <= 0.05; detection 0.55-0.72 at 5 epochs, below the 0.80 target
-- [ ] Step 3: real pool: qwen3.8-27b 60 x 5 (when the daily-resumed run completes)
+- [x] Step 3a (provisional, M9): real pool from qwen3.8-27b's finished epochs so far: the v3 60 x 1 run (2026-10-22) plus the 160 finished sample-epochs of the interrupted 60 x 5 run, 220 sample-epochs, 3-4 per sample; results below
+- [ ] Step 3: real pool: qwen3.8-27b 60 x 5 (when the daily-resumed run completes); rerun step 3a's commands on the finished log
 - [ ] Step 4: real pool: gpt-oss-20b 60 x 5 (noisy regime)
 
 ### M6 steps
@@ -213,6 +214,40 @@ Verdict for multi-epoch runs = **sign-flip permutation test** (current, commit 7
 Status against the acceptance targets (synthetic pools): false alarms <= 5% is **met** in
 all 6 settings. Detection >= 80% of a 10-point drop is **not met** with 60 samples at 1
 or 5 epochs (best 0.723). M6 measures what sample count and epoch count reach it.
+
+### Calibration, real pool (provisional), qwen3.8-27b on v3 (2026-12-03, commit 86fe295+)
+
+Pool: `logs/2026-10-22T05-43-03-..._7QyxgbPrCKrRxSs2xASWgj.eval` (60 x 1, finished) and
+`logs/2026-10-29T17-28-22-..._mKwattajyJxFUhD5ouz4hx.eval` (60 x 5, cancelled at 160/300
+finished sample-epochs; every sample has 2 or 3), with `--partial`. 220 sample-epochs,
+pass rate 0.979. 1,000 reps, alpha 0.05, -0.10 drop, seed 0, 2,000 resamples. No model
+calls (resampling only), $0.
+
+`agentcheck summary` on the 60 x 5 log so far: 157/160 (0.981); every category 1.000
+except reorder 21/24 (0.875); 2 flaky samples (reorder-0 1/3, reorder-3 2/3); none always failing.
+
+| Epochs/run | Test | A/A false alarms (95% CI) | Detect -0.10 (95% CI) |
+|---|---|---|---|
+| 1 | McNemar | 0/1000 = 0.000 [0.000, 0.004] | 502/1000 = 0.502 [0.471, 0.533] |
+| 5 | permutation | 0/1000 = 0.000 [0.000, 0.004] | 709/1000 = 0.709 [0.680, 0.736] |
+| 5, 5 sequential looks | permutation | 0/1000 = 0.000 [0.000, 0.004] | 534/1000 = 0.534 [0.503, 0.565]; mean epochs 5.00 (A/A), 4.11 (drop) |
+
+Power on the same pool (300 reps per cell; larger suites resample the 60 questions):
+
+| samples | 1 ep | 3 ep | 5 ep | 10 ep |
+|---|---|---|---|---|
+| 60 | 0.443 | 0.670 | 0.713 | 0.747 |
+| 120 | 0.927 | 0.993 | 1.000 | 0.997 |
+| 240 | 0.997 | 1.000 | 1.000 | 1.000 |
+
+Cheapest design reaching 80%: 120 x 1 (0.927, 95% CI [0.891, 0.951]).
+
+Findings: the real qwen pool behaves like the synthetic near-ceiling pool (0.95, 1): no
+false alarms, detection 0.50 at 60 x 1 and 0.71 at 60 x 5 against 0.48 and 0.72
+synthetic, and 120 samples reach the target. With only 2 flaky samples the A/A check is
+close to vacuous: almost every simulated pair is identical. A meaningful real A/A
+calibration needs the noisier gpt-oss-20b pool (step 4). Caveats: provisional (partial
+pool), and the 120/240 rows are 60 real questions resampled, not v4's new questions.
 
 ### Unequal epoch counts, synthetic pools (2026-12-03, 60 samples, 1,000 A/A reps, alpha 0.05, 2,000 resamples)
 

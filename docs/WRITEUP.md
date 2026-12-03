@@ -73,6 +73,13 @@ Synthetic pools, 60 questions, 1,000 comparisons each, alpha 0.05, 10-point drop
 
 False alarms stay under 5% everywhere. Detection at 60 questions does not reach 80%.
 
+**First real pool (provisional).** qwen3.8-27b's logged epochs so far (220 sample-epochs:
+one finished 60 × 1 run and 160 finished epochs of the interrupted 60 × 5 run, pass rate
+0.979) give 0 false alarms in 1,000 A/A comparisons at 1 and 5 epochs, and detect a
+10-point drop 0.502 [0.471, 0.533] of the time at 1 epoch and 0.709 [0.680, 0.736] at 5,
+close to the synthetic 0.963 pool. With only 2 flaky questions the A/A check is nearly
+vacuous; the noisier gpt-oss-20b pool is still needed.
+
 ## Power: what it takes to see a 10-point drop
 
 Detection rate by suite size and epochs (pool mean 0.8, 300 comparisons per cell):
@@ -127,9 +134,10 @@ mock logs: an A/A pair must pass and a candidate with 12 of 60 questions broken 
 
 ## What is not established
 
-- **Real-pool calibration.** All calibration so far uses synthetic Beta pools. Pools from
-  real logged runs (qwen3.8-27b and gpt-oss-20b) are pending; the qwen 60 × 5 run is being
-  resumed daily under the free-tier token limit.
+- **Real-pool calibration.** Only one real pool so far, and a provisional one: qwen3.8-27b,
+  near the ceiling, from a run still 140 sample-epochs short of 60 × 5. The noisy regime
+  (gpt-oss-20b, about 0.43-0.6) needs at least 2 epochs per question, which have not been
+  run yet.
 - **The plug-in assumption.** Resampling treats each question's pooled pass rate as its
   true rate, so calibration cannot reveal drift the pool never saw: provider changes, new
   failure modes, rate-limit artefacts.
