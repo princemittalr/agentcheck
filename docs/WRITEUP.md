@@ -112,6 +112,25 @@ difference -0.533, 95% CI [-0.667, -0.400], exact McNemar p = 4.657e-10. Flagged
 categories: most, portfolio, total. This is two different models run days apart, so it
 checks the pipeline end to end; it is not a calibration result.
 
+## A regression nobody made
+
+The 60 × 5 qwen3.8-27b run was resumed on 2026-12-03, a month after its first 160 epochs.
+Nothing on our side had changed apart from error handling. Comparing each question's
+October epochs with its December epochs (different counts per question, so the stratified
+permutation test applies) gives **REGRESSION**: −0.283, 95% CI [−0.358, −0.208],
+p = 0.0001, flagged in four categories.
+
+All of the drop is in tool calls that Groq rejected (`tool_use_failed`, 32 of 108 December
+epochs, none in October). The rejected calls are garbled: invented tool names such as
+`look_up_stock` or `penetre`, and broken parameter tags. Leaving them out, December
+passes 75 of 76 and the comparison is inconclusive (+0.003, p = 1.0).
+
+The same model name served different behaviour a month apart. Under the error policy, a
+broken tool call counts as a failure, and an agent in production would have failed the same
+way, so the verdict is right. It also shows what `compare` cannot do: it cannot tell
+provider drift from an agent change. Baselines and candidates have to be run close
+together, and calibration pools taken from one period only.
+
 ## Can an LLM judge stand in for the scorer?
 
 gpt-oss-120b graded gpt-oss-20b's 60 replies against the deterministic scorer: kappa

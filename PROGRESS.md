@@ -7,7 +7,7 @@ Last updated: 2026-12-03
 | Milestone | Description | Status |
 |---|---|---|
 | M0 | Repo scaffold: pyproject, ruff, mypy, pytest, CI, README, PROGRESS | Done (2026-10-22) |
-| M1 | Inspect task suite, 30+ samples, epochs >= 5 | In progress (step 5: 60 x 5 run resuming daily) |
+| M1 | Inspect task suite, 30+ samples, epochs >= 5 | In progress (step 5: 60 x 5 run at 268/300, resuming daily) |
 | M2 | Statistics core, verified against SciPy/statsmodels | Done (2026-10-28): Wilson, exact McNemar, cluster bootstrap, Benjamini-Hochberg; power/sequential in M6, kappa in M7 |
 | M3 | Log reader and `agentcheck compare` | Done (2026-10-28): first real verdict recorded |
 | M4 | Tool record/replay | Done (2026-10-28, efcd2f3): cassette record/replay, runner `--tools/--cassette` |
@@ -28,7 +28,7 @@ Last updated: 2026-12-03
 - [ ] Step 3: 36-sample suite (5 categories, 2 tools, ANSWER-line scorer); 1-epoch difficulty check
 - [x] Step 3 difficulty check on 3 models (see results); gpt-oss-20b dominated by Groq parse errors, the other two at ceiling
 - [x] Step 4: suite v3, 60 samples (3 harder categories, reorder-level tool); difficulty check on qwen3.8-27b: 58/60
-- [ ] Step 5: `agentcheck.summary` log reader (done); 60 x 5 epoch run on qwen3.8-27b, **160/300** finished sample-epochs as of the 2026-10-29 log (157 passed), resumed daily under the 200k tokens/day limit (closes M1). Daily command (M9): `python -m agentcheck.run --resume-latest --model groq/qwen/qwen3.8-27b --epochs 5 --max-calls 1540 --max-tokens 2240000`, then `python -m agentcheck.summary`
+- [ ] Step 5: `agentcheck.summary` log reader (done); 60 x 5 epoch run on qwen3.8-27b, **268/300** finished sample-epochs as of 2026-12-03 (232 passed; 160 epochs from 2026-10-28/29, 108 from 2026-12-03; see "Drift" below), resumed daily under the 200k tokens/day limit (closes M1). Daily command (M9): `python -m agentcheck.run --resume-latest --model groq/qwen/qwen3.8-27b --epochs 5 --max-calls 1540 --max-tokens 2240000`, then `python -m agentcheck.summary`
 
 ### M2 steps (tests written first)
 - [x] Step 1: `wilson_interval` (stats/intervals.py) against Newcombe (1998) Table I, closed forms at k=0 and k=n, and SciPy `binomtest(...).proportion_ci(method="wilson")` on random inputs
@@ -78,6 +78,8 @@ Last updated: 2026-12-03
 - [x] Step 5: MIT license, package metadata (authors, URLs, classifiers), version 0.1.0 and CHANGELOG.md
 - [x] Step 6: README status and results summary refreshed; docs/RUNBOOK.md lists every remaining model run with its exact command, worst-case budget and expected tokens
 - [x] Step 7: Groq 400 `tool_use_failed` is scored as a wrong answer like `output_parse_failed`. The 2026-12-03 M1 resume stopped on it before finishing any new sample-epoch: qwen3.8-27b called a non-existent tool `loopback_history` on a `total` question. That is the model's output, not an infrastructure failure, so stopping the run (and later dropping the sample) would bias the pass rate upward. Also: the `--resume-latest` test compared path strings and failed on Windows (Inspect joins log paths with "/")
+- [x] Step 8: Groq rate limits are retried by the Groq SDK client (40 retries) because inspect_ai 0.3.283 never retries them itself (root cause traced and reproduced offline; see the corrected max_retries decision). CI installs the `groq` extra so the regression test runs there
+- [x] Step 9: drift check, October vs December epochs of the same qwen3.8-27b run (results below)
 
 ## Key design decisions
 
@@ -110,7 +112,7 @@ Last updated: 2026-12-03
 - **`--resume LOG` in the runner, with the same budget check**: resuming keeps finished samples instead of paying for them twice; the bound is computed for the remaining sample-epochs.
 - **The runner loads `.env` itself** (python-dotenv, never overriding real env vars): Inspect loads it in `eval()` but not in `eval_retry()`.
 - **Free-tier daily budget shapes the plan**: qwen3.8-27b allows 200,000 tokens/day (about 125 sample-epochs of suite v3). Long runs are resumed across days, and M5's calibration must resample from a fixed pool of logged epochs rather than make thousands of fresh runs.
-- **max_retries 8 -> 40**: qwen3.8-27b's free-tier limit is 1,000 output tokens per minute and 8 retries ran out; rejected requests cost nothing.
+- **max_retries 8 -> 40**: qwen3.8-27b's free-tier limit is 1,000 output tokens per minute and 8 retries ran out; rejected requests cost nothing. **Correction (M9, 2026-12-03): on Groq this setting never took effect.** inspect_ai 0.3.283 hands its retry check a `ModelGenerateError` that the Groq provider's classifier does not recognise, so Inspect never retries a Groq 429. The only retries were the Groq SDK's own 2 (all 449 model calls on 2026-12-03 show 1 or 2 retries, never more), and the run stopped on an output-tokens/minute 429. The runner now passes `max_retries=40` to the Groq SDK client through `model_args` (fresh runs, resumes of older logs, judge and labels), whose own loop honours `retry-after`. Reproduced and tested offline against a local server returning 429s (`tests/test_groq_retries.py`); upstream draft: docs/upstream/inspect-ai-issues.md, issue 3.
 - **`--seed` refused with `--epochs > 1`**: the same seed goes to every epoch, which could replay identical outputs and hide the run-to-run variance we're measuring.
 - **Fictional tool data**: the model can only answer by calling the tool, so the task measures tool use, not memorised facts.
 - **`ToolError` for bad tool input, nothing else caught**: the model sees a recoverable error; real bugs still fail the sample loudly.
@@ -220,6 +222,40 @@ Verdict for multi-epoch runs = **sign-flip permutation test** (current, commit 7
 Status against the acceptance targets (synthetic pools): false alarms <= 5% is **met** in
 all 6 settings. Detection >= 80% of a 10-point drop is **not met** with 60 samples at 1
 or 5 epochs (best 0.723). M6 measures what sample count and epoch count reach it.
+
+### Drift: qwen3.8-27b on v3, October vs December (2026-12-03)
+
+The 60 x 5 run's log (`logs/2026-12-03T14-17-32-..._mKwattajyJxFUhD5ouz4hx.eval`, 268/300
+finished) holds 160 sample-epochs run on 2026-10-28/29 and 108 run on 2026-12-03, and
+every one of the 60 questions has epochs from both periods (October 2-3 each, December
+1-2 each). Same model name, prompts, tools, suite and code (apart from the M9 error
+handling), so this is as close to a real A/A pair a month apart as the free tier allows.
+No model calls (analysis of the log), $0.
+
+| Period | Sample-epochs | Passed | Model-output errors |
+|---|---|---|---|
+| 2026-10-28/29 | 160 | 157 (0.981) | 0 |
+| 2026-12-03 | 108 | 75 (0.694) | 32, all Groq 400 `tool_use_failed` |
+
+All 32 rejected tool calls are garbled generations, not a stricter validator: invented
+tool names (`look_up_stock` x7, `lookup_reorder.Fragment`, `locale`, `loopuotack_kstoock`,
+`penetre`, ...) and malformed parameter tags. Without them, December passes 75/76 (0.987).
+
+`compare_records(October epochs, December epochs)` (unequal epoch counts, so the
+stratified permutation test): **REGRESSION**, difference -0.283, 95% CI [-0.358, -0.208],
+p = 0.0001 (the Monte Carlo floor at 10,000 re-splits). BH-flagged categories (FDR 0.05):
+most, portfolio, total, value (p_BH 0.0214 each). Without the `tool_use_failed`
+epochs (57 questions keep a December epoch): inconclusive, +0.003 [-0.026, 0.035], p = 1.0.
+
+Findings: (1) the regression is entirely the provider's tool-call failures; answer
+quality is unchanged. (2) The serving behind one model name changed between Oct 29 and
+Dec 3, so a baseline recorded on one day and a candidate on another can differ for
+reasons unrelated to the agent. Baseline and candidate should be run close together, and
+`compare` cannot tell provider drift from an agent regression. (3) The 60 x 5 log mixes
+two regimes, so epochs are not exchangeable across the whole log. Calibration pools must
+come from one period: October (160 epochs, >= 2 per question) and, once the run finishes,
+December (>= 2 per question), each on its own. Pooling both would make every question
+look flakier than it is in either period.
 
 ### Calibration, real pool (provisional), qwen3.8-27b on v3 (2026-12-03, commit 86fe295+)
 
@@ -337,6 +373,7 @@ only bounds the inconsistency rate (Wilson 95% upper bound about 0.11). One mode
 suite, 60 replies: the deterministic scorer stays the only pass/fail path.
 
 ## Open questions
+- Provider drift (2026-12-03): Groq's qwen3.8-27b started emitting invalid tool calls (about 30% of December sample-epochs) without a model-name change. Does it persist? Re-measure on the next resumes; the December-only pool records the new regime.
 
 - inspect_ai 0.3.283 emits a tenacity DeprecationWarning and an unclosed anyio stream warning in tests. Both traced and drafted as upstream issues (docs/upstream/inspect-ai-issues.md); remove the pytest filters once fixed upstream.
 - Groq free-tier limits seen in 429 messages: gpt-oss-20b 8,000 tokens/minute; qwen3.8-27b 1,000 output tokens/minute and 200,000 tokens/day. Other limits unknown.

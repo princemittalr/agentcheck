@@ -207,6 +207,11 @@ The full write-up, with calibration and power results: [docs/WRITEUP.md](docs/WR
 
 ## Limitations
 
+- A comparison only holds if the baseline and candidate ran under the same conditions.
+  Providers change what they serve behind a model name. Measured here: qwen3.8-27b on Groq
+  went from 0 rejected tool calls in October to 30% of sample-epochs in December, which
+  `compare` reports as a significant regression. Run the baseline and candidate close
+  together. `compare` cannot tell provider drift from an agent change.
 - The task suite is synthetic warehouse questions in 8 categories: v3 has 60, v4 adds 60 more
   (120) on the same catalog because 60 samples cannot reliably detect a 10-point drop
   (see PROGRESS.md, power results).
