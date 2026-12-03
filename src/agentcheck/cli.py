@@ -15,7 +15,7 @@ from inspect_ai.model import get_model
 
 from agentcheck import calibrate, judge, labels, power, summary
 from agentcheck.compare import Verdict, compare_logs, merged_records, render
-from agentcheck.run import load_env
+from agentcheck.run import load_env, provider_model_args
 from agentcheck.stats.sequential import look_alphas
 
 
@@ -228,7 +228,9 @@ def run_judge(args: argparse.Namespace) -> int:
         )
         return 2
     load_env()
-    report = judge.judge(get_model(args.model), graded_items, pairs)
+    report = judge.judge(
+        get_model(args.model, **provider_model_args(args.model)), graded_items, pairs
+    )
     print(judge.render(report, args.model))
     return 0
 
@@ -285,7 +287,9 @@ def run_labels(args: argparse.Namespace) -> int:
             )
             return 2
         load_env()
-        report = judge.judge(get_model(args.judge_model), items, [])
+        report = judge.judge(
+            get_model(args.judge_model, **provider_model_args(args.judge_model)), items, []
+        )
         verdicts = {g.sample_id: g.judge for g in report.graded}
         parsed = [r for r in rows if verdicts[r.item] is not None]
         if not parsed:

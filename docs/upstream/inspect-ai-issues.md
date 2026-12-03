@@ -1,9 +1,9 @@
 # Draft issues for inspect_ai (M8: contact maintainers before any upstream contribution)
 
-Both were found because AgentCheck runs pytest with `filterwarnings = error`, and both are
-suppressed there with exact-message filters (see `pyproject.toml`). Reproduced on
-2026-12-03 with inspect_ai 0.3.283, anyio 4.15.1 and tenacity 9.2.1, on Python 3.13
-(Linux) and 3.14 (Windows).
+Issues 1 and 2 were found because AgentCheck runs pytest with `filterwarnings = error`,
+and both are suppressed there with exact-message filters (see `pyproject.toml`). Issue 3
+stopped a real run. All three reproduced on 2026-12-03 with inspect_ai 0.3.283, anyio
+4.15.1, tenacity 9.2.1 and groq 1.7.0, on Python 3.13 (Linux) and 3.14 (Windows).
 
 Before posting: check the latest inspect_ai release and the open issues at
 https://github.com/UKGovernmentBEIS/inspect_ai/issues. If either is already fixed, bump
@@ -71,3 +71,28 @@ receive stream. A possible fix is `async with receive:` around the loop, or
 `multiplier=3` gives the same schedule. inspect_ai does not pin tenacity, though, so
 older tenacity versions without `multiplier` would need either a lower bound on tenacity
 or a fallback. Which do you prefer?
+
+## Issue 3: Groq 429s are never retried by Inspect (`max_retries` has no effect)
+
+**Title:** Groq provider: rate-limit 429s are not retried because `should_retry` receives
+`ModelGenerateError`
+
+With `max_retries=40`, a Groq 429 ("Rate limit reached ... output tokens per minute")
+fails the sample after the Groq SDK's own 2 retries, which is 3 requests in total.
+Observed in a real run on 2026-12-03. In the log, the retry counts of all 449 model calls
+are 1 or 2, never more.
+
+Instrumenting `GroqAPI.should_retry` shows it is called with Inspect's
+`ModelGenerateError` (`status_code=429`), not with the SDK's `APIStatusError`. The
+`isinstance(ex, APIStatusError)` branch is skipped, the remaining checks don't match,
+and it returns `RetryDecision.no()`.
+
+Offline reproduction: run `eval(..., model="groq/<any>", max_retries=40)` with
+`GROQ_BASE_URL` pointing at a local HTTP server that answers 429 six times. The server
+receives 3 requests and the eval fails. Our test suite has this as
+`tests/test_groq_retries.py`.
+
+Workaround: pass `max_retries=N` in `model_args`. Inspect forwards it to `AsyncGroq`,
+whose own retry loop honours `retry-after`. Possible fixes: classify `ModelGenerateError`
+by its `status_code` in `should_retry`, or run the retry check before the exception is
+wrapped.

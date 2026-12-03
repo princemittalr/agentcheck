@@ -10,6 +10,7 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from dotenv import find_dotenv, load_dotenv
 from inspect_ai import eval as inspect_eval
@@ -27,6 +28,25 @@ PROMPT_MESSAGES = 2  # system + user, present before the first model call
 # per-minute window always clears well within 40 attempts.
 MAX_RETRIES = 40
 MAX_CONNECTIONS = 1
+
+# inspect_ai 0.3.283 never retries a Groq 429 itself: the error reaches its retry check
+# already wrapped in ModelGenerateError, which the Groq provider's classifier does not
+# recognise, so it answers "do not retry" and MAX_RETRIES has no effect on Groq. The
+# only retries are the Groq SDK's own (2 by default, backoff 0.5 s doubling to 8 s,
+# honouring retry-after), and those ran out on qwen's 1,000 output tokens/min limit
+# (2026-12-03). Inspect passes model_args to the SDK client, so the SDK gets the
+# same retry allowance. See docs/upstream/inspect-ai-issues.md (issue 3).
+GROQ_SDK_MAX_RETRIES = MAX_RETRIES
+
+
+def provider_model_args(model: str | Model) -> dict[str, Any]:
+    """Model args that make a provider's own client retry rate limits.
+
+    Only for a model given by name: a `Model` object already has its client.
+    """
+    if isinstance(model, str) and model.startswith("groq/"):
+        return {"max_retries": GROQ_SDK_MAX_RETRIES}
+    return {}
 
 
 class BudgetExceededError(Exception):
@@ -58,6 +78,11 @@ class Budget:
     @property
     def max_http_requests(self) -> int:
         return self.max_model_calls * (1 + MAX_RETRIES)
+
+    def max_http_requests_for(self, model: str) -> int:
+        """Including a provider client's own retries inside each attempt (Groq)."""
+        sdk_retries = int(provider_model_args(model).get("max_retries", 0))
+        return self.max_http_requests * (1 + sdk_retries)
 
     @property
     def max_tokens(self) -> int:
@@ -102,6 +127,7 @@ def run_capped(
     [log] = inspect_eval(
         inventory_lookup(tools=tools, cassette=cassette, suite=suite),
         model=model,
+        model_args=provider_model_args(model),
         epochs=budget.epochs,
         limit=budget.samples,
         token_limit=budget.token_limit_per_sample,
@@ -201,6 +227,8 @@ def resume(args: argparse.Namespace) -> int:
     except BudgetExceededError as e:
         print(f"REFUSED: {e}. Nothing was sent.", file=sys.stderr)
         return 2
+    # eval_retry has no model_args parameter; it rebuilds the model from the log's.
+    old.eval.model_args = {**old.eval.model_args, **provider_model_args(old.eval.model)}
     [log] = eval_retry(
         old,
         log_dir=args.log_dir,
@@ -256,7 +284,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(
         f"Plan: {budget.samples} samples ({args.suite}) x {budget.epochs} epochs on {args.model}\n"
         f"  worst case: {budget.max_model_calls} model calls "
-        f"({budget.max_http_requests} HTTP requests with retries), {budget.max_tokens} tokens"
+        f"({budget.max_http_requests_for(args.model)} HTTP requests with retries), "
+        f"{budget.max_tokens} tokens"
     )
     if args.seed is not None and args.epochs > 1:
         # The same seed is sent for every epoch, so epochs could be identical replays:
