@@ -6,7 +6,7 @@ from math import comb
 
 import numpy as np
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from scipy.stats import permutation_test
 
@@ -132,6 +132,13 @@ def test_stratified_hand_checked() -> None:
     assert stratified_permutation_p([[False, False]], [[False]]) == 1.0
 
 
+@example(  # exact p summed to 1.0000000000000002 (found by Hypothesis)
+    pairs=[
+        ([True, True, True], [False, True]),
+        ([False], [False, True]),
+        ([True], [False, True, True]),
+    ]
+)
 @settings(max_examples=25, deadline=None)
 @given(
     st.lists(
@@ -146,7 +153,8 @@ def test_stratified_hand_checked() -> None:
 def test_stratified_matches_exact_enumeration(pairs: list[tuple[list[bool], list[bool]]]) -> None:
     base = [b for b, _ in pairs]
     cand = [c for _, c in pairs]
-    exact = _exact_stratified_p(base, cand)
+    # Summed float weights can land an ulp above 1 (found by Hypothesis).
+    exact = min(1.0, _exact_stratified_p(base, cand))
     n = 20_000
     mc = stratified_permutation_p(base, cand, n_resamples=n, seed=7)
     # Monte Carlo error plus the +1 correction: well within 5 standard errors
