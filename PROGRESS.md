@@ -67,6 +67,8 @@ Last updated: 2026-12-03
 ### M8 steps
 - [x] Step 1 (f64987c, CI green on all 4 jobs including the action self-test): composite GitHub Action (`action.yml`: installs AgentCheck, runs `compare`, fails on regression, writes the job summary, `verdict` output); `compare --report`; offline demo logs (`python -m agentcheck.demo`); CI job running the action on an A/A pair (must pass) and a 12-broken candidate (must fail); example workflow in `examples/`
 - [x] Step 2: write-up (docs/WRITEUP.md): design, calibration, power, sequential, judge results, what is not established
+- [x] Step 3 (M9): maintainer contact prepared: both suppressed inspect_ai warnings reproduced offline and traced (unclosed receive stream in `hooks/_hooks.py` `start_sample_event_emitter`; tenacity `initial=` in `model/_retry.py`), with a verified repro script and two issue drafts in `docs/upstream/inspect-ai-issues.md`
+- [ ] Step 4: MNV posts the issues (after checking the latest inspect_ai release), before any upstream PR
 
 ### M9 steps
 - [x] Step 1: unequal epoch counts (e.g. 5-epoch baseline vs 1-epoch candidate) use a stratified permutation test; sign flipping is kept for equal counts, so all recorded calibration numbers stay valid
@@ -333,7 +335,7 @@ suite, 60 replies: the deterministic scorer stays the only pass/fail path.
 
 ## Open questions
 
-- inspect_ai 0.3.283 emits a tenacity DeprecationWarning and an unclosed anyio stream warning in tests. Check after upgrades; possibly worth an upstream issue (M8 contact).
+- inspect_ai 0.3.283 emits a tenacity DeprecationWarning and an unclosed anyio stream warning in tests. Both traced and drafted as upstream issues (docs/upstream/inspect-ai-issues.md); remove the pytest filters once fixed upstream.
 - Groq free-tier limits seen in 429 messages: gpt-oss-20b 8,000 tokens/minute; qwen3.8-27b 1,000 output tokens/minute and 200,000 tokens/day. Other limits unknown.
 - Inspect prints "Control server failed to start ... no attribute 'AF_UNIX'" on Windows. Harmless (optional feature), evals run normally.
 - License for the repo (MIT is a common default).

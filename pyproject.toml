@@ -74,8 +74,11 @@ filterwarnings = [
     "error",
     # inspect_ai 0.3.283 calls tenacity.wait_exponential_jitter(initial=...), deprecated
     # in recent tenacity. Not our code; remove once inspect_ai updates.
+    # Root cause and draft upstream issue: docs/upstream/inspect-ai-issues.md (issue 2).
     "ignore:The 'initial' parameter is deprecated:DeprecationWarning",
     # An anyio memory stream inside inspect_ai's eval loop is garbage-collected unclosed;
     # pytest reports it as an unraisable exception. Not our code; revisit on upgrade.
+    # Traced to inspect_ai/hooks/_hooks.py start_sample_event_emitter (receive stream never
+    # closed): docs/upstream/inspect-ai-issues.md (issue 1).
     "ignore:Exception ignored .*MemoryObjectReceiveStream:pytest.PytestUnraisableExceptionWarning",
 ]
