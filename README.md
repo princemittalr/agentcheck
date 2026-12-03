@@ -7,9 +7,18 @@ AgentCheck is a statistical decision layer for LLM agent evaluations, built on
 for a baseline and a candidate agent, it answers one question: **regression, improvement,
 or inconclusive**, and if inconclusive, roughly how many more runs are needed to decide.
 
-> Status: statistics core and `compare` implemented (M3); calibration (M5) not yet run,
-> so the false-alarm and detection rates are not measured yet.
-> See [PROGRESS.md](PROGRESS.md) for current status and measured results.
+> **Status:** feature-complete. Calibrated on synthetic pools and on one provisional real
+> pool. The remaining work is model runs on the Groq free tier, listed with budgets in
+> [docs/RUNBOOK.md](docs/RUNBOOK.md). Every number below comes from a recorded run; see
+> [PROGRESS.md](PROGRESS.md).
+
+## Results at a glance
+
+| Target | Measured |
+|---|---|
+| A/A false alarms <= 5% at alpha 0.05 | Met in every setting tested: 6 synthetic pools, 0/1000 on the real qwen3.8-27b pool, and <= 0.050 with unequal epoch counts |
+| >= 80% detection of a 10-point drop | Not reachable with 60 questions (best 0.72). Simulated 120-question suites reach it: 0.940 [0.907, 0.962] at 120 x 5 (synthetic 0.8 pool) and 0.927 [0.891, 0.951] at 120 x 1 (real qwen pool) |
+| Sequential stopping | 5 looks use about 32% fewer epochs on a real drop, with false alarms of 0.038 |
 
 ## Usage
 
@@ -201,10 +210,13 @@ The full write-up, with calibration and power results: [docs/WRITEUP.md](docs/WR
 - The task suite is synthetic warehouse questions in 8 categories: v3 has 60, v4 adds 60 more
   (120) on the same catalog because 60 samples cannot reliably detect a 10-point drop
   (see PROGRESS.md, power results).
-- False-alarm and detection rates are measured on synthetic pools only; real pools from
-  logged runs are pending (PROGRESS.md, M5).
-- The LLM judge was calibrated once (one judge, one graded model, 60 replies); it is not
-  part of the verdict.
+- False-alarm and detection rates are measured on synthetic pools and on one real pool:
+  qwen3.8-27b, near the ceiling (0.979), from a run that is not finished yet. The noisy
+  real regime (gpt-oss-20b at 2+ epochs) and real 120-question pools are still to be run
+  (docs/RUNBOOK.md).
+- The LLM judge was calibrated once against the deterministic scorer (one judge, one graded
+  model, 60 replies). It is not part of the verdict. The hand-labelled reference set is
+  exported (`data/hand-labels/`) but not yet labelled.
 - The GitHub Action needs both logs in the workspace; it does not run evals or cache
   baselines, and it is tested only on ubuntu-latest.
 - "How many more runs" (printed when inconclusive) needs a baseline with at least 2 epochs per sample, and only varies epochs at the current suite size; it is a simulation on the baseline's own outcomes, so it inherits that log's noise.
@@ -212,6 +224,22 @@ The full write-up, with calibration and power results: [docs/WRITEUP.md](docs/WR
   arguments. An agent that calls a tool with arguments never recorded fails in replay mode;
   re-record when the suite or the tools change.
 - Groq's free tier limits a model to about 125 sample-epochs a day on this suite.
+
+## Project layout
+
+```
+src/agentcheck/
+  compare.py      verdict, intervals, per-category table
+  stats/          Wilson, exact McNemar, cluster bootstrap, sign-flip and stratified
+                  permutation, Benjamini-Hochberg, alpha spending, Cohen's kappa
+  calibrate.py    A/A and injected-drop calibration by pool resampling
+  power.py        power grid and "more epochs" advice
+  judge.py        LLM-judge calibration;  labels.py  hand labels
+  run.py          capped runner (budget check, resume, record/replay)
+  tasks/          the warehouse inventory suite (v3: 60 questions, v4: 120)
+docs/             WRITEUP.md (the write-up), RUNBOOK.md (remaining runs), upstream/
+data/hand-labels/ blind labelling sheet
+```
 
 ## Development
 
@@ -221,3 +249,7 @@ python -m venv .venv
 pip install -e ".[dev,groq]"
 ruff check . ; ruff format --check . ; mypy ; pytest
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

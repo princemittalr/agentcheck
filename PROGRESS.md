@@ -76,6 +76,7 @@ Last updated: 2026-12-03
 - [x] Step 3: `agentcheck summary` shows unfinished logs as PARTIAL with progress (finished / planned sample-epochs) instead of refusing them, so the daily M1 resume can be checked; `calibrate --partial` and `power --partial` build pools from unfinished logs; `--resume` counts planned sample-epochs from the log's own sample selection
 - [x] Step 4: `run --resume-latest` picks the newest log for a model, epoch count and suite by creation time (replaces the hand-written PowerShell one-liner; "newest file in logs" once picked another model's finished run)
 - [x] Step 5: MIT license, package metadata (authors, URLs, classifiers), version 0.1.0 and CHANGELOG.md
+- [x] Step 6: README status and results summary refreshed; docs/RUNBOOK.md lists every remaining model run with its exact command, worst-case budget and expected tokens
 
 ## Key design decisions
 
