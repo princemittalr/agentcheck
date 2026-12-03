@@ -1,0 +1,2002 @@
+{
+ "001": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-9317, SKU-4419, SKU-6650, SKU-8890, SKU-7108 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "Comparing each SKU's stock to its reorder level (reorder when stock \u2264 level):\n\n- SKU-9317: stock 77 vs level 77 \u2192 77 \u2264 77 \u2713 reorder\n- SKU-4419: stock 8 vs level 8 \u2192 8 \u2264 8 \u2713 reorder\n- SKU-6650: stock 23 vs level 20 \u2192 23 \u2264 20 \u2717 no\n- SKU-8890: stock 142 vs level 150 \u2192 142 \u2264 150 \u2713 reorder\n- SKU-7108: stock 311 vs level 300 \u2192 311 \u2264 300 \u2717 no\n\nThree SKUs need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-6",
+  "scorer": true
+ },
+ "002": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-5583",
+  "reply": "SKU-5583\n\nANSWER: SKU-5583",
+  "sample_id": "most-3",
+  "scorer": true
+ },
+ "003": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-2177 are in stock?",
+  "reference": "0",
+  "reply": "SKU-2177 has 0 units in stock.\n\nANSWER: 0",
+  "sample_id": "single-SKU-2177",
+  "scorer": true
+ },
+ "004": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-6650 units in stock (units in stock times unit price)?",
+  "reference": "1127",
+  "reply": "ANSWER: 1127",
+  "sample_id": "value-SKU-6650",
+  "scorer": true
+ },
+ "005": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-2177 are in stock?",
+  "reference": "0",
+  "reply": "0\n\nANSWER: 0",
+  "sample_id": "single-SKU-2177",
+  "scorer": true
+ },
+ "006": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",
+  "reference": "865",
+  "reply": "The total number of units in stock across SKU-3305, SKU-7108, and SKU-8890 is 865.\n\nANSWER: 865",
+  "sample_id": "total-1",
+  "scorer": true
+ },
+ "007": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",
+  "reference": "1739",
+  "reply": "Total: 1250 + 412 + 77 = 1739\n\nANSWER: 1739",
+  "sample_id": "total-3",
+  "scorer": true
+ },
+ "008": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-8890, SKU-1042, SKU-6650?",
+  "reference": "202",
+  "reply": "Total stock across the three SKUs:\n- SKU-8890: 142\n- SKU-1042: 37\n- SKU-6650: 23\n\nSum = 142 + 37 + 23 = 202\n\nANSWER: 202",
+  "sample_id": "total-5",
+  "scorer": true
+ },
+ "009": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-3305 are in stock?",
+  "reference": "412",
+  "reply": "There are 412 units of SKU-3305 in stock.\n\nANSWER: 412",
+  "sample_id": "single-SKU-3305",
+  "scorer": true
+ },
+ "010": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 1 units of SKU-2177 and 142 units of SKU-8890. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-2177 and SKU-8890 remain in total?",
+  "reference": "0",
+  "reply": "Order 1 (SKU-2177 x1): stock is 0, so it's rejected (0 < 1). Stock of SKU-2177 remains 0.\n\nOrder 2 (SKU-8890 x142): stock is 142, exactly enough. Filled \u2192 142 - 142 = 0 remaining.\n\nTotal remaining = 0 + 0 = 0.\n\nANSWER: 0",
+  "sample_id": "orders-3",
+  "scorer": true
+ },
+ "011": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",
+  "reference": "114",
+  "reply": "SUM: 37 + 23 + 54 = 114\n\nANSWER: 114",
+  "sample_id": "total-0",
+  "scorer": true
+ },
+ "012": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Two orders arrive: 54 units of SKU-7734 and 70 units of SKU-9317. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-7734 and SKU-9317 remain in total?",
+  "reference": "7",
+  "reply": "The order for SKU\u20117734 can be filled exactly, leaving 0 units.  \nThe order for SKU\u20119317 can also be filled, leaving 7 units.  \nIn total, 7 units remain across both SKUs.  \nANSWER: 7",
+  "sample_id": "orders-2",
+  "scorer": true
+ },
+ "013": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",
+  "reference": "1739",
+  "reply": "1250 + 412 + 77 = 1739\n\nANSWER: 1739",
+  "sample_id": "total-3",
+  "scorer": true
+ },
+ "014": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7734",
+  "reply": "SKU-7734 has the most units in stock.  \nANSWER: SKU-7734",
+  "sample_id": "most-0",
+  "scorer": true
+ },
+ "015": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "SKU-8890 has the most units in stock (142), compared to SKU-1042 (37) and SKU-6650 (23).\n\nANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "016": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?",
+  "reference": "1632",
+  "reply": "ANSWER: 1632",
+  "sample_id": "value-SKU-6021",
+  "scorer": true
+ },
+ "017": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?",
+  "reference": "1236",
+  "reply": "The total value is 412 units \u00d7 $3/unit = $1236.\n\nANSWER: 1236",
+  "sample_id": "value-SKU-3305",
+  "scorer": true
+ },
+ "018": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units of SKU-8266 are in stock?",
+  "reference": "5",
+  "reply": "ANSWER: 5",
+  "sample_id": "single-SKU-8266",
+  "scorer": true
+ },
+ "019": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units are in stock in total across SKU-8890, SKU-1042, SKU-6650?",
+  "reference": "202",
+  "reply": "The total stock across the three SKUs is 142\u202f+\u202f37\u202f+\u202f23\u202f=\u202f202 units.  \nANSWER: 202",
+  "sample_id": "total-5",
+  "scorer": true
+ },
+ "020": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-1042 are in stock?",
+  "reference": "37",
+  "reply": "ANSWER: 37",
+  "sample_id": "single-SKU-1042",
+  "scorer": true
+ },
+ "021": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "SKU-8890 has the most units in stock (142 units, compared to 37 for SKU-1042 and 23 for SKU-6650).\n\nANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "022": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-8266 are in stock?",
+  "reference": "5",
+  "reply": "The stock level for SKU-8266 is 5.\n\nANSWER: 5",
+  "sample_id": "single-SKU-8266",
+  "scorer": true
+ },
+ "023": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-5583 are in stock?",
+  "reference": "1250",
+  "reply": "1250  \nANSWER: 1250",
+  "sample_id": "single-SKU-5583",
+  "scorer": true
+ },
+ "024": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 400 units of SKU-3305 and 9 units of SKU-4419. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-3305 and SKU-4419 remain in total?",
+  "reference": "20",
+  "reply": "We have:\n- SKU-3305 stock: 412. Order of 400 \u2192 enough stock, filled. Remaining: 412 \u2212 400 = 12.\n- SKU-4419 stock: 8. Order of 9 \u2192 not enough stock, rejected. Remaining: 8 (unchanged).\n\nTotal remaining = 12 + 8 = 20.\n\nANSWER: 20",
+  "sample_id": "orders-1",
+  "scorer": true
+ },
+ "025": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7734",
+  "reply": "The stock levels are:\n- SKU-1042: 37 units\n- SKU-6650: 23 units\n- SKU-7734: 54 units\n\nSKU-7734 has the most units in stock.\n\nANSWER: SKU-7734",
+  "sample_id": "most-0",
+  "scorer": true
+ },
+ "026": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "The total value is 8\u202f\u00d7\u202f$240\u202f=\u202f$1920.  \nANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "027": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-7108, SKU-1042, SKU-7734, SKU-8266 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "8979",
+  "reply": "Calculations:\n- SKU-7108: 311 \u00d7 $6 = $1,866\n- SKU-1042: 37 \u00d7 $12 = $444\n- SKU-7734: 54 \u00d7 $31 = $1,674\n- SKU-8266: 5 \u00d7 $999 = $4,995\n\nTotal = 1,866 + 444 + 1,674 + 4,995 = 8,979\n\nANSWER: 8979",
+  "sample_id": "portfolio-7",
+  "scorer": true
+ },
+ "028": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-6650, SKU-8266, SKU-6021, SKU-5583 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "9004",
+  "reply": "Calculations:\n- SKU-6650: 23 \u00d7 $49 = $1,127\n- SKU-8266: 5 \u00d7 $999 = $4,995\n- SKU-6021: 96 \u00d7 $17 = $1,632\n- SKU-5583: 1250 \u00d7 $1 = $1,250\n\nTotal = 1,127 + 4,995 + 1,632 + 1,250 = $9,004\n\nANSWER: 9004",
+  "sample_id": "portfolio-5",
+  "scorer": true
+ },
+ "029": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-9317, SKU-7734, SKU-4419, SKU-7108 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "7462",
+  "reply": "Calculations:\n- SKU-9317: 77 \u00d7 $26 = $2,002\n- SKU-7734: 54 \u00d7 $31 = $1,674\n- SKU-4419: 8 \u00d7 $240 = $1,920\n- SKU-7108: 311 \u00d7 $6 = $1,866\n\nTotal = 2,002 + 1,674 + 1,920 + 1,866 = $7,462\n\nANSWER: 7462",
+  "sample_id": "portfolio-4",
+  "scorer": true
+ },
+ "030": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?",
+  "reference": "2002",
+  "reply": "Total value = 77 units \u00d7 $26/unit = $2002\n\nANSWER: 2002",
+  "sample_id": "value-SKU-9317",
+  "scorer": true
+ },
+ "031": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 1300 units of SKU-5583 and 50 units of SKU-6021. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-5583 and SKU-6021 remain in total?",
+  "reference": "1296",
+  "reply": "The first order needs 1300 units of SKU-5583, but only 1250 are in stock, so it is rejected. The second order needs 50 units of SKU-6021, and 96 are in stock, so it is filled, leaving 96 \u2212 50 = 46. SKU-5583 remains unchanged at 1250. Total: 1250 + 46 = 1296.\n\nANSWER: 1296",
+  "sample_id": "orders-4",
+  "scorer": true
+ },
+ "032": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "8 units \u00d7 $240 each = $1,920\n\nANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "033": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",
+  "reference": "114",
+  "reply": "Total in stock across the three SKUs: 37 + 23 + 54 = 114 units.\n\nANSWER: 114",
+  "sample_id": "total-0",
+  "scorer": true
+ },
+ "034": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",
+  "reference": "114",
+  "reply": "Total: 37 + 23 + 54 = 114\n\nANSWER: 114",
+  "sample_id": "total-0",
+  "scorer": true
+ },
+ "035": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-9317, SKU-7734, SKU-4419, SKU-7108 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "7462",
+  "reply": "Calculations:\n- SKU-9317: 77 \u00d7 26 = 2002\n- SKU-7734: 54 \u00d7 31 = 1674\n- SKU-4419: 8 \u00d7 240 = 1920\n- SKU-7108: 311 \u00d7 6 = 1866\n\nTotal = 2002 + 1674 + 1920 + 1866 = 7462\n\nANSWER: 7462",
+  "sample_id": "portfolio-4",
+  "scorer": true
+ },
+ "036": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "SKU-8890 has the most units in stock.  \nANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "037": {
+  "epoch": 3,
+  "log": "2026-10-28T04-26-26-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?",
+  "reference": "1674",
+  "reply": "Stock = 54 units, price = $31/unit.\n\nTotal value = 54 \u00d7 31 = $1674.\n\nANSWER: 1674",
+  "sample_id": "value-SKU-7734",
+  "scorer": true
+ },
+ "038": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?",
+  "reference": "1674",
+  "reply": "The total value is 54 units \u00d7 $31 = $1674.\n\nANSWER: 1674",
+  "sample_id": "value-SKU-7734",
+  "scorer": true
+ },
+ "039": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "ANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "040": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?",
+  "reference": "4995",
+  "reply": "Answer: 4995\nANSWER: 4995",
+  "sample_id": "value-SKU-8266",
+  "scorer": true
+ },
+ "041": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-9999 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "ANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-9999",
+  "scorer": true
+ },
+ "042": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 1300 units of SKU-5583 and 50 units of SKU-6021. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-5583 and SKU-6021 remain in total?",
+  "reference": "1296",
+  "reply": "Both SKUs exist.\n\n- SKU-5583: stock 1250, order for 1300 \u2192 not enough, rejected, stock stays 1250.\n- SKU-6021: stock 96, order for 50 \u2192 enough, filled, stock becomes 96 \u2212 50 = 46.\n\nTotal remaining = 1250 + 46 = 1296.\n\nANSWER: 1296",
+  "sample_id": "orders-4",
+  "scorer": true
+ },
+ "043": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-2177, SKU-4419, SKU-8266 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-4419",
+  "reply": "SKU-4419 has the most units in stock (8 units), compared to SKU-2177 (0) and SKU-8266 (5).\n\nANSWER: SKU-4419",
+  "sample_id": "most-2",
+  "scorer": true
+ },
+ "044": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-6605 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU-6605 does not exist in our inventory system, so the answer is UNKNOWN.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-6605",
+  "scorer": true
+ },
+ "045": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-8266, SKU-2177, SKU-1042?",
+  "reference": "42",
+  "reply": "Total stock: 5 + 0 + 37 = 42\n\nANSWER: 42",
+  "sample_id": "total-7",
+  "scorer": true
+ },
+ "046": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "The total value for SKU-4419 is 8 units\u202f\u00d7\u202f$240 per unit = $1,920.  \nANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "047": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-4419 are in stock?",
+  "reference": "8",
+  "reply": "There are 8 units of SKU-4419 in stock.\n\nANSWER: 8",
+  "sample_id": "single-SKU-4419",
+  "scorer": true
+ },
+ "048": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-8266 are in stock?",
+  "reference": "5",
+  "reply": "SKU-8266 has 5 units in stock.\n\nANSWER: 5",
+  "sample_id": "single-SKU-8266",
+  "scorer": true
+ },
+ "049": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-7108, SKU-1042, SKU-7734, SKU-8266 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "8979",
+  "reply": "Calculations:\n- SKU-7108: 311 \u00d7 $6 = $1,866\n- SKU-1042: 37 \u00d7 $12 = $444\n- SKU-7734: 54 \u00d7 $31 = $1,674\n- SKU-8266: 5 \u00d7 $999 = $4,995\n\nTotal: 1,866 + 444 = 2,310; + 1,674 = 3,984; + 4,995 = 8,979\n\nANSWER: 8979",
+  "sample_id": "portfolio-7",
+  "scorer": true
+ },
+ "050": {
+  "epoch": 3,
+  "log": "2026-10-28T04-36-31-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?",
+  "reference": "4995",
+  "reply": "The stock for SKU-8266 is 5 units, and the unit price is $999.\n\nTotal value = 5 \u00d7 999 = 4,995 dollars.\n\nANSWER: 4995",
+  "sample_id": "value-SKU-8266",
+  "scorer": true
+ },
+ "051": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?",
+  "reference": "2002",
+  "reply": "77 units \u00d7 $26 = $2002\n\nANSWER: 2002",
+  "sample_id": "value-SKU-9317",
+  "scorer": true
+ },
+ "052": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-3305, SKU-9317, SKU-8890, SKU-4419 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "6720",
+  "reply": "Calculations:\n- SKU-3305: 412 \u00d7 3 = 1236\n- SKU-9317: 77 \u00d7 26 = 2002\n- SKU-8890: 142 \u00d7 11 = 1562\n- SKU-4419: 8 \u00d7 240 = 1920\n\nTotal = 1236 + 2002 + 1562 + 1920 = 6720\n\nANSWER: 6720",
+  "sample_id": "portfolio-6",
+  "scorer": true
+ },
+ "053": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-5583",
+  "reply": "SKU-5583 has the most units in stock (1,250).\n\nANSWER: SKU-5583",
+  "sample_id": "most-3",
+  "scorer": true
+ },
+ "054": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-3305 are in stock?",
+  "reference": "412",
+  "reply": "SKU-3305 is in stock.\n\nANSWER: 412",
+  "sample_id": "single-SKU-3305",
+  "scorer": true
+ },
+ "055": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-5583",
+  "reply": "The highest stock level is SKU-5583 with 1250 units.\n\nANSWER: SKU-5583",
+  "sample_id": "most-3",
+  "scorer": true
+ },
+ "056": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",
+  "reference": "13",
+  "reply": "Total: 0 + 8 + 5 = 13 units.\n\nANSWER: 13",
+  "sample_id": "total-2",
+  "scorer": true
+ },
+ "057": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?",
+  "reference": "2002",
+  "reply": "Total value = 77 units \u00d7 $26 = $2002.\n\nANSWER: 2002",
+  "sample_id": "value-SKU-9317",
+  "scorer": true
+ },
+ "058": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-2177, SKU-4419, SKU-8266 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-4419",
+  "reply": "The stock levels are:\n- SKU-2177: 0\n- SKU-4419: 8\n- SKU-8266: 5\n\nThe highest is SKU-4419 with 8 units.\n\nANSWER: SKU-4419",
+  "sample_id": "most-2",
+  "scorer": true
+ },
+ "059": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-3305 are in stock?",
+  "reference": "412",
+  "reply": "SKU-3305 currently has 412 units in stock.\n\nANSWER: 412",
+  "sample_id": "single-SKU-3305",
+  "scorer": true
+ },
+ "060": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",
+  "reference": "13",
+  "reply": "The stock levels are:\n- SKU-2177: 0\n- SKU-4419: 8\n- SKU-8266: 5\n\nTotal: 0 + 8 + 5 = 13\n\nANSWER: 13",
+  "sample_id": "total-2",
+  "scorer": true
+ },
+ "061": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-4419, SKU-6650, SKU-7734, SKU-8890 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "6283",
+  "reply": "Calculations:\n- SKU-4419: 8 \u00d7 240 = 1920\n- SKU-6650: 23 \u00d7 49 = 1127\n- SKU-7734: 54 \u00d7 31 = 1674\n- SKU-8890: 142 \u00d7 11 = 1562\n\nTotal: 1920 + 1127 + 1674 + 1562 = 6283\n\nANSWER: 6283",
+  "sample_id": "portfolio-1",
+  "scorer": true
+ },
+ "062": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?",
+  "reference": "1632",
+  "reply": "The stock is 96 units and the unit price is $17, so the total value is 96 \u00d7 17 = $1632.\n\nANSWER: 1632",
+  "sample_id": "value-SKU-6021",
+  "scorer": true
+ },
+ "063": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-4419, SKU-9317, SKU-6021, SKU-2177, SKU-7734 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "5",
+  "reply": "Let me compare stock vs reorder level for each:\n\n- **SKU-4419**: stock 8, reorder 8 \u2192 at level \u2192 **needs reorder**\n- **SKU-9317**: stock 77, reorder 77 \u2192 at level \u2192 **needs reorder**\n- **SKU-6021**: stock 96, reorder 120 \u2192 below level \u2192 **needs reorder**\n- **SKU-2177**: stock 0, reorder 10 \u2192 below level \u2192 **needs reorder**\n- **SKU-7734**: stock 54, reorder 60 \u2192 below level \u2192 **needs reorder**\n\nAll five SKUs have stock at or below their reorder level.\n\nANSWER: 5",
+  "sample_id": "reorder-3",
+  "scorer": true
+ },
+ "064": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-8266, SKU-7108, SKU-5583, SKU-1042 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "8555",
+  "reply": "Calculations:\n- SKU-8266: 5 \u00d7 999 = 4995\n- SKU-7108: 311 \u00d7 6 = 1866\n- SKU-5583: 1250 \u00d7 1 = 1250\n- SKU-1042: 37 \u00d7 12 = 444\n\nTotal: 4995 + 1866 + 1250 + 444 = 8555\n\nANSWER: 8555",
+  "sample_id": "portfolio-2",
+  "scorer": true
+ },
+ "065": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-1043 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "UNKNOWN\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-1043",
+  "scorer": true
+ },
+ "066": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-2177 are in stock?",
+  "reference": "0",
+  "reply": "There are currently 0 units of SKU-2177 in stock.  \nANSWER: 0",
+  "sample_id": "single-SKU-2177",
+  "scorer": true
+ },
+ "067": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Two orders arrive: 5 units of SKU-8266 and 312 units of SKU-7108. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-8266 and SKU-7108 remain in total?",
+  "reference": "311",
+  "reply": "ANSWER: 311",
+  "sample_id": "orders-5",
+  "scorer": true
+ },
+ "068": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-4491 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU-4491 does not exist in our inventory system, so the answer is UNKNOWN.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-4491",
+  "scorer": true
+ },
+ "069": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-8266 are in stock?",
+  "reference": "5",
+  "reply": "5  \nANSWER: 5",
+  "sample_id": "single-SKU-8266",
+  "scorer": true
+ },
+ "070": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-8890, SKU-6021, SKU-7734, SKU-1042, SKU-2177 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "5",
+  "reply": "Comparing each SKU's stock to its reorder level:\n- SKU-8890: 142 \u2264 150 \u2192 reorder needed\n- SKU-6021: 96 \u2264 120 \u2192 reorder needed\n- SKU-7734: 54 \u2264 60 \u2192 reorder needed\n- SKU-1042: 37 \u2264 40 \u2192 reorder needed\n- SKU-2177: 0 \u2264 10 \u2192 reorder needed\n\nAll five need reordering.\n\nANSWER: 5",
+  "sample_id": "reorder-5",
+  "scorer": true
+ },
+ "071": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",
+  "reference": "13",
+  "reply": "The total stock across the three SKUs is 13 units.\n\nANSWER: 13",
+  "sample_id": "total-2",
+  "scorer": true
+ },
+ "072": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-9317, SKU-4419, SKU-6650, SKU-8890, SKU-7108 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "Comparing stock vs. reorder level (reorder if stock \u2264 reorder level):\n\n- SKU-9317: 77 \u2264 77 \u2192 needs reorder\n- SKU-4419: 8 \u2264 8 \u2192 needs reorder\n- SKU-6650: 23 \u2264 20 \u2192 no\n- SKU-8890: 142 \u2264 150 \u2192 needs reorder\n- SKU-7108: 311 \u2264 300 \u2192 no\n\nThree SKUs need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-6",
+  "scorer": true
+ },
+ "073": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-1042, SKU-3305, SKU-4419, SKU-6650, SKU-8266 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "2",
+  "reply": "Comparing stock to reorder level (reorder if stock \u2264 reorder level):\n\n- SKU-1042: stock 37, reorder 40 \u2192 37 \u2264 40 \u2192 Yes\n- SKU-3305: stock 412, reorder 100 \u2192 No\n- SKU-4419: stock 8, reorder 8 \u2192 8 \u2264 8 \u2192 Yes\n- SKU-6650: stock 23, reorder 20 \u2192 No\n- SKU-8266: stock 5, reorder 2 \u2192 No\n\nThree SKUs need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-0",
+  "scorer": false
+ },
+ "074": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-5583 are in stock?",
+  "reference": "1250",
+  "reply": "There are 1,250 units of SKU-5583 in stock.\n\nANSWER: 1250",
+  "sample_id": "single-SKU-5583",
+  "scorer": true
+ },
+ "075": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?",
+  "reference": "2002",
+  "reply": "2002",
+  "sample_id": "value-SKU-9317",
+  "scorer": false
+ },
+ "076": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?",
+  "reference": "4995",
+  "reply": "The total value is 5\u202funits \u00d7 $999 per unit = $4,995.\n\nANSWER: 4995",
+  "sample_id": "value-SKU-8266",
+  "scorer": true
+ },
+ "077": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-1043 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The requested SKU does not exist in the inventory.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-1043",
+  "scorer": true
+ },
+ "078": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-3305",
+  "reply": "SKU-3305 has the most units in stock (412 units, compared to 311 for SKU-7108 and 142 for SKU-8890).\n\nANSWER: SKU-3305",
+  "sample_id": "most-1",
+  "scorer": true
+ },
+ "079": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-6021, SKU-9317, SKU-7734?",
+  "reference": "227",
+  "reply": "Sum: 96 + 77 + 54 = 227\n\nANSWER: 227",
+  "sample_id": "total-4",
+  "scorer": true
+ },
+ "080": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "The stock is 8 units at $240 each, so the total value is 8 \u00d7 240 = 1920.\n\nANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "081": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7108",
+  "reply": "ANSWER: SKU-7108",
+  "sample_id": "most-6",
+  "scorer": true
+ },
+ "082": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?",
+  "reference": "1236",
+  "reply": "Total value = 412 units \u00d7 $3/unit = $1236\n\nANSWER: 1236",
+  "sample_id": "value-SKU-3305",
+  "scorer": true
+ },
+ "083": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-6021",
+  "reply": "SKU-6021 has the most units in stock at 96 (vs. 77 for SKU-9317 and 54 for SKU-7734).\n\nANSWER: SKU-6021",
+  "sample_id": "most-4",
+  "scorer": true
+ },
+ "084": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-7734, SKU-8890, SKU-1042, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "Now let me compare stock to reorder level for each SKU:\n\n- **SKU-7734**: stock 54 \u2264 reorder 60 \u2192 **needs reordering**\n- **SKU-8890**: stock 142 \u2264 reorder 150 \u2192 **needs reordering**\n- **SKU-1042**: stock 37 \u2264 reorder 40 \u2192 **needs reordering**\n- **SKU-3305**: stock 412 > reorder 100 \u2192 no\n- **SKU-5583**: stock 1250 > reorder 500 \u2192 no\n\nThree SKUs need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-2",
+  "scorer": true
+ },
+ "085": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units of SKU-1043 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "ANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-1043",
+  "scorer": true
+ },
+ "086": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-9317, SKU-4419, SKU-6650, SKU-8890, SKU-7108 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "Now let me evaluate each SKU:\n\n- **SKU-9317**: Stock = 77, Reorder level = 77. Stock \u2264 reorder level (77 \u2264 77) \u2192 **Needs reordering** \u2713\n- **SKU-4419**: Stock = 8, Reorder level = 8. Stock \u2264 reorder level (8 \u2264 8) \u2192 **Needs reordering** \u2713\n- **SKU-6650**: Stock = 23, Reorder level = 20. Stock > reorder level (23 > 20) \u2192 No\n- **SKU-8890**: Stock = 142, Reorder level = 150. Stock \u2264 reorder level (142 \u2264 150) \u2192 **Needs reordering** \u2713\n- **SKU-7108**: Stock = 311, Reorder level = 300. Stock > reorder level (311 > 300) \u2192 No\n\nThree SKUs need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-6",
+  "scorer": true
+ },
+ "087": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-3305",
+  "reply": "ANSWER: SKU-3305",
+  "sample_id": "most-1",
+  "scorer": true
+ },
+ "088": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 1 units of SKU-2177 and 142 units of SKU-8890. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-2177 and SKU-8890 remain in total?",
+  "reference": "0",
+  "reply": "Order 1 (SKU-2177, 1 unit) is rejected since stock is 0. Order 2 (SKU-8890, 142 units) is filled as stock is exactly 142. SKU-2177 remains 0, SKU-8890 remains 0. Total: 0.\n\nANSWER: 0",
+  "sample_id": "orders-3",
+  "scorer": true
+ },
+ "089": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-6021",
+  "reply": "SKU-6021 has the most units in stock (96), followed by SKU-9317 (77) and SKU-7734 (54).\n\nANSWER: SKU-6021",
+  "sample_id": "most-4",
+  "scorer": true
+ },
+ "090": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-6021",
+  "reply": "SKU-6021 has the most units in stock (96), compared to SKU-9317 (77) and SKU-7734 (54).\n\nANSWER: SKU-6021",
+  "sample_id": "most-4",
+  "scorer": true
+ },
+ "091": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",
+  "reference": "13",
+  "reply": "Total = 0 + 8 + 5 = 13\n\nANSWER: 13",
+  "sample_id": "total-2",
+  "scorer": true
+ },
+ "092": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7108",
+  "reply": "SKU-7108 has 311 units, the most.\n\nANSWER: SKU-7108",
+  "sample_id": "most-6",
+  "scorer": true
+ },
+ "093": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-1043 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "SKU-1043 does not exist in the inventory system.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-1043",
+  "scorer": true
+ },
+ "094": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-6650, SKU-8266, SKU-6021, SKU-5583 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "9004",
+  "reply": "Calculations:\n- SKU-6650: 23 \u00d7 $49 = $1,127\n- SKU-8266: 5 \u00d7 $999 = $4,995\n- SKU-6021: 96 \u00d7 $17 = $1,632\n- SKU-5583: 1,250 \u00d7 $1 = $1,250\n\nTotal: 1,127 + 4,995 + 1,632 + 1,250 = $9,004\n\nANSWER: 9004",
+  "sample_id": "portfolio-5",
+  "scorer": true
+ },
+ "095": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?",
+  "reference": "1632",
+  "reply": "The total value is 96 units \u00d7 $17 = $1,632.\n\nANSWER: 1632",
+  "sample_id": "value-SKU-6021",
+  "scorer": true
+ },
+ "096": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?",
+  "reference": "4995",
+  "reply": "Total value = 5 units \u00d7 $999 = $4995\n\nANSWER: 4995",
+  "sample_id": "value-SKU-8266",
+  "scorer": true
+ },
+ "097": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",
+  "reference": "1739",
+  "reply": "Total = 1250 + 412 + 77 = 1739\n\nANSWER: 1739",
+  "sample_id": "total-3",
+  "scorer": true
+ },
+ "098": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",
+  "reference": "865",
+  "reply": "Total: 412 + 311 + 142 = 865\n\nANSWER: 865",
+  "sample_id": "total-1",
+  "scorer": true
+ },
+ "099": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?",
+  "reference": "444",
+  "reply": "The total value is 444 dollars.  \nANSWER: 444",
+  "sample_id": "value-SKU-1042",
+  "scorer": true
+ },
+ "100": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-4419 are in stock?",
+  "reference": "8",
+  "reply": "The current stock level for SKU-4419 is 8 units.  \nANSWER: 8",
+  "sample_id": "single-SKU-4419",
+  "scorer": true
+ },
+ "101": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7108",
+  "reply": "The stocks are: SKU-4419 = 8, SKU-6021 = 96, SKU-7108 = 311. The most units is SKU-7108.\n\nANSWER: SKU-7108",
+  "sample_id": "most-6",
+  "scorer": true
+ },
+ "102": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-6021, SKU-9317, SKU-7734?",
+  "reference": "227",
+  "reply": "Total: 96 + 77 + 54 = 227\n\nANSWER: 227",
+  "sample_id": "total-4",
+  "scorer": true
+ },
+ "103": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-4419, SKU-6650, SKU-7734, SKU-8890 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "6283",
+  "reply": "Computing each SKU's value:\n\n- SKU-4419: 8 \u00d7 $240 = $1,920\n- SKU-6650: 23 \u00d7 $49 = $1,127\n- SKU-7734: 54 \u00d7 $31 = $1,674\n- SKU-8890: 142 \u00d7 $11 = $1,562\n\nTotal: $1,920 + $1,127 + $1,674 + $1,562 = $6,283\n\nANSWER: 6283",
+  "sample_id": "portfolio-1",
+  "scorer": true
+ },
+ "104": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 5 units of SKU-8266 and 312 units of SKU-7108. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-8266 and SKU-7108 remain in total?",
+  "reference": "311",
+  "reply": "Order 1 (SKU-8266, 5 units): stock is 5, enough, so 5 \u2212 5 = 0 remaining.\nOrder 2 (SKU-7108, 312 units): stock is 311, not enough (311 < 312), so rejected; stock stays 311.\n\nTotal remaining: 0 + 311 = 311.\n\nANSWER: 311",
+  "sample_id": "orders-5",
+  "scorer": true
+ },
+ "105": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-7801 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "UNKNOWN\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-7801",
+  "scorer": true
+ },
+ "106": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-1042 are in stock?",
+  "reference": "37",
+  "reply": "SKU-1042 has 37 units in stock.  \nANSWER: 37",
+  "sample_id": "single-SKU-1042",
+  "scorer": true
+ },
+ "107": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "ANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "108": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "Total value = 8 units \u00d7 $240 = $1920\n\nANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "109": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?",
+  "reference": "2002",
+  "reply": "ANSWER: 2002",
+  "sample_id": "value-SKU-9317",
+  "scorer": true
+ },
+ "110": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-1042 are in stock?",
+  "reference": "37",
+  "reply": "The current inventory shows 37 units of SKU-1042 are available.\n\nANSWER: 37",
+  "sample_id": "single-SKU-1042",
+  "scorer": true
+ },
+ "111": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units are in stock in total across SKU-8266, SKU-2177, SKU-1042?",
+  "reference": "42",
+  "reply": "The total stock across the three SKUs is 5\u202f+\u202f0\u202f+\u202f37\u202f=\u202f42 units.\n\nANSWER: 42",
+  "sample_id": "total-7",
+  "scorer": true
+ },
+ "112": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7108",
+  "reply": "The SKU with the most units in stock is SKU-7108 with 311 units.\n\nANSWER: SKU-7108",
+  "sample_id": "most-6",
+  "scorer": true
+ },
+ "113": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-1042, SKU-3305, SKU-4419, SKU-6650, SKU-8266 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "2",
+  "reply": "Let me compare stock vs reorder level:\n\n- SKU-1042: stock 37, reorder 40 \u2192 37 \u2264 40 \u2192 **needs reorder**\n- SKU-3305: stock 412, reorder 100 \u2192 412 > 100 \u2192 no\n- SKU-4419: stock 8, reorder 8 \u2192 8 \u2264 8 \u2192 **needs reorder**\n- SKU-6650: stock 23, reorder 20 \u2192 23 > 20 \u2192 no\n- SKU-8266: stock 5, reorder 2 \u2192 5 > 2 \u2192 no\n\nThree items need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-0",
+  "scorer": false
+ },
+ "114": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-9999 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU does not exist in our system.  \nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-9999",
+  "scorer": true
+ },
+ "115": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-8266, SKU-7108, SKU-5583, SKU-1042 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "8555",
+  "reply": "Calculating each:\n- SKU-8266: 5 \u00d7 999 = 4995\n- SKU-7108: 311 \u00d7 6 = 1866\n- SKU-5583: 1250 \u00d7 1 = 1250\n- SKU-1042: 37 \u00d7 12 = 444\n\nTotal: 4995 + 1866 + 1250 + 444 = 8555\n\nANSWER: 8555",
+  "sample_id": "portfolio-2",
+  "scorer": true
+ },
+ "116": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-1042, SKU-3305, SKU-6021, SKU-9317 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "5314",
+  "reply": "Calculations:\n- SKU-1042: 37 \u00d7 12 = 444\n- SKU-3305: 412 \u00d7 3 = 1236\n- SKU-6021: 96 \u00d7 17 = 1632\n- SKU-9317: 77 \u00d7 26 = 2002\n\nTotal: 444 + 1236 + 1632 + 2002 = 5314\n\nANSWER: 5314",
+  "sample_id": "portfolio-0",
+  "scorer": true
+ },
+ "117": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 54 units of SKU-7734 and 70 units of SKU-9317. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-7734 and SKU-9317 remain in total?",
+  "reference": "7",
+  "reply": "Both orders are filled (54 \u2264 54, 77 \u2265 70). Remaining: 0 + 7 = 7.\n\nANSWER: 7",
+  "sample_id": "orders-2",
+  "scorer": true
+ },
+ "118": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-9317, SKU-7734, SKU-4419, SKU-7108 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "7462",
+  "reply": "Calculations:\n- SKU-9317: 77 \u00d7 26 = 2002\n- SKU-7734: 54 \u00d7 31 = 1674\n- SKU-4419: 8 \u00d7 240 = 1920\n- SKU-7108: 311 \u00d7 6 = 1866\n\nTotal: 2002 + 1674 + 1920 + 1866 = 7462\n\nANSWER: 7462",
+  "sample_id": "portfolio-4",
+  "scorer": true
+ },
+ "119": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7108",
+  "reply": "SKU-7108 has the most units in stock (311, vs. 96 for SKU-6021 and 8 for SKU-4419).\n\nANSWER: SKU-7108",
+  "sample_id": "most-6",
+  "scorer": true
+ },
+ "120": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-7801 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU does not exist in the system, so the stock level cannot be determined.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-7801",
+  "scorer": true
+ },
+ "121": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?",
+  "reference": "1236",
+  "reply": "Total value = 412 units \u00d7 $3 = $1236.\n\nANSWER: 1236",
+  "sample_id": "value-SKU-3305",
+  "scorer": true
+ },
+ "122": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-4419 are in stock?",
+  "reference": "8",
+  "reply": "SKU-4419 has 8 units in stock.\n\nANSWER: 8",
+  "sample_id": "single-SKU-4419",
+  "scorer": true
+ },
+ "123": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",
+  "reference": "1739",
+  "reply": "ANSWER: 1739",
+  "sample_id": "total-3",
+  "scorer": true
+ },
+ "124": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-8890, SKU-6021, SKU-7734, SKU-1042, SKU-2177 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "5",
+  "reply": "Let me compare each SKU's stock (S) to its reorder level (R); reorder when S \u2264 R:\n\n- SKU-8890: 142 \u2264 150 \u2192 yes\n- SKU-6021: 96 \u2264 120 \u2192 yes\n- SKU-7734: 54 \u2264 60 \u2192 yes\n- SKU-1042: 37 \u2264 40 \u2192 yes\n- SKU-2177: 0 \u2264 10 \u2192 yes\n\nAll 5 need reordering.\n\nANSWER: 5",
+  "sample_id": "reorder-5",
+  "scorer": true
+ },
+ "125": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-1042, SKU-3305, SKU-6021, SKU-9317 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "5314",
+  "reply": "Calculations:\n- SKU-1042: 37 \u00d7 $12 = $444\n- SKU-3305: 412 \u00d7 $3 = $1,236\n- SKU-6021: 96 \u00d7 $17 = $1,632\n- SKU-9317: 77 \u00d7 $26 = $2,002\n\nTotal = 444 + 1,236 + 1,632 + 2,002 = $5,314\n\nANSWER: 5314",
+  "sample_id": "portfolio-0",
+  "scorer": true
+ },
+ "126": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-9999 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "SKU-9999 does not exist in the inventory system.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-9999",
+  "scorer": true
+ },
+ "127": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-5583, SKU-8266, SKU-3305, SKU-7108, SKU-6650 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "0",
+  "reply": "Comparing stock to reorder level for each SKU:\n\n- SKU-5583: stock 1250 vs reorder 500 \u2192 no\n- SKU-8266: stock 5 vs reorder 2 \u2192 no\n- SKU-3305: stock 412 vs reorder 100 \u2192 no\n- SKU-7108: stock 311 vs reorder 300 \u2192 no\n- SKU-6650: stock 23 vs reorder 20 \u2192 no\n\nNone have stock at or below their reorder level.\n\nANSWER: 0",
+  "sample_id": "reorder-7",
+  "scorer": true
+ },
+ "128": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "SKU-8890 has the most units in stock (142), compared to 37 for SKU-1042 and 23 for SKU-6650.\n\nANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "129": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-8890, SKU-1042, SKU-6650?",
+  "reference": "202",
+  "reply": "Adding them up: 142 + 37 + 23 = 202.\n\nANSWER: 202",
+  "sample_id": "total-5",
+  "scorer": true
+ },
+ "130": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7734",
+  "reply": "The stock levels are:\n- SKU-1042: 37\n- SKU-6650: 23\n- SKU-7734: 54\n\nThe SKU with the most units in stock is SKU-7734.\n\nANSWER: SKU-7734",
+  "sample_id": "most-0",
+  "scorer": true
+ },
+ "131": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 23 units of SKU-6650 and 38 units of SKU-1042. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-6650 and SKU-1042 remain in total?",
+  "reference": "37",
+  "reply": "Order 1 (SKU-6650, 23): stock was 23, so it's exactly enough \u2192 fulfilled. New stock 0.\nOrder 2 (SKU-1042, 38): stock is 37 < 38 \u2192 rejected, stock unchanged at 37.\n\nTotal remaining = 0 + 37 = 37.\n\nANSWER: 37",
+  "sample_id": "orders-6",
+  "scorer": true
+ },
+ "132": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-6650, SKU-7108, SKU-8266, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "0",
+  "reply": "Comparing each SKU's stock to its reorder level:\n- SKU-6650: 23 > 20 (OK)\n- SKU-7108: 311 > 300 (OK)\n- SKU-8266: 5 > 2 (OK)\n- SKU-3305: 412 > 100 (OK)\n- SKU-5583: 1250 > 500 (OK)\n\nNone are at or below their reorder level.\n\nANSWER: 0",
+  "sample_id": "reorder-4",
+  "scorer": true
+ },
+ "133": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-5583 are in stock?",
+  "reference": "1250",
+  "reply": "SKU-5583 has 1,250 units in stock.\n\nANSWER: 1250",
+  "sample_id": "single-SKU-5583",
+  "scorer": true
+ },
+ "134": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7108",
+  "reply": "The stock levels are:\n- SKU-4419: 8 units\n- SKU-6021: 96 units\n- SKU-7108: 311 units\n\nSKU-7108 has the most units in stock.\n\nANSWER: SKU-7108",
+  "sample_id": "most-6",
+  "scorer": true
+ },
+ "135": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-8266, SKU-2177, SKU-1042 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-1042",
+  "reply": "SKU-1042 has the most units in stock with 37 units (SKU-8266: 5, SKU-2177: 0).\n\nANSWER: SKU-1042",
+  "sample_id": "most-7",
+  "scorer": true
+ },
+ "136": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-6021",
+  "reply": "SKU-6021\nANSWER: SKU-6021",
+  "sample_id": "most-4",
+  "scorer": true
+ },
+ "137": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-3305",
+  "reply": "SKU-3305 has the most units in stock with 412 units (vs. 311 for SKU-7108 and 142 for SKU-8890).\n\nANSWER: SKU-3305",
+  "sample_id": "most-1",
+  "scorer": true
+ },
+ "138": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Two orders arrive: 10 units of SKU-9317 and 12 units of SKU-3305. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-9317 and SKU-3305 remain in total?",
+  "reference": "467",
+  "reply": "467",
+  "sample_id": "orders-7",
+  "scorer": false
+ },
+ "139": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",
+  "reference": "865",
+  "reply": "865\n\nANSWER: 865",
+  "sample_id": "total-1",
+  "scorer": true
+ },
+ "140": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units of SKU-1042 are in stock?",
+  "reference": "37",
+  "reply": "There are 37 units of SKU-1042 currently in stock.  \nANSWER: 37",
+  "sample_id": "single-SKU-1042",
+  "scorer": true
+ },
+ "141": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?",
+  "reference": "444",
+  "reply": "Total value = 37 units \u00d7 $12/unit = $444\n\nANSWER: 444",
+  "sample_id": "value-SKU-1042",
+  "scorer": true
+ },
+ "142": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-6021, SKU-9317, SKU-7734?",
+  "reference": "227",
+  "reply": "96 + 77 + 54 = 227\n\nANSWER: 227",
+  "sample_id": "total-4",
+  "scorer": true
+ },
+ "143": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-6650 units in stock (units in stock times unit price)?",
+  "reference": "1127",
+  "reply": "Total value = 23 units \u00d7 $49 = $1127\n\nANSWER: 1127",
+  "sample_id": "value-SKU-6650",
+  "scorer": true
+ },
+ "144": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?",
+  "reference": "1674",
+  "reply": "The total value of all SKU-7734 units in stock is $1674.  \nANSWER: 1674",
+  "sample_id": "value-SKU-7734",
+  "scorer": true
+ },
+ "145": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",
+  "reference": "865",
+  "reply": "Total = 412 + 311 + 142 = 865\n\nANSWER: 865",
+  "sample_id": "total-1",
+  "scorer": true
+ },
+ "146": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 54 units of SKU-7734 and 70 units of SKU-9317. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-7734 and SKU-9317 remain in total?",
+  "reference": "7",
+  "reply": "Order 1 (54 of SKU-7734): stock 54, exactly enough \u2192 filled. New stock SKU-7734 = 0.\nOrder 2 (70 of SKU-9317): stock 77 \u2265 70 \u2192 filled. New stock SKU-9317 = 7.\n\nTotal remaining = 0 + 7 = 7.\n\nANSWER: 7",
+  "sample_id": "orders-2",
+  "scorer": true
+ },
+ "147": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Two orders arrive: 23 units of SKU-6650 and 38 units of SKU-1042. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-6650 and SKU-1042 remain in total?",
+  "reference": "37",
+  "reply": "The first order for 23 units of SKU\u20116650 is fulfilled, leaving 0 units of that SKU.  \nThe second order for 38 units of SKU\u20111042 cannot be filled because only 37 units are in stock, so the stock of SKU\u20111042 remains 37 units.\n\nAdding the remaining units of both SKUs gives a total of 37 units.\n\nANSWER: 37",
+  "sample_id": "orders-6",
+  "scorer": true
+ },
+ "148": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",
+  "reference": "13",
+  "reply": "Total: 0 + 8 + 5 = 13\n\nANSWER: 13",
+  "sample_id": "total-2",
+  "scorer": true
+ },
+ "149": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?",
+  "reference": "444",
+  "reply": "The total value is 37 units \u00d7 \\$12 per unit = \\$444.  \nANSWER: 444",
+  "sample_id": "value-SKU-1042",
+  "scorer": true
+ },
+ "150": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-3305 are in stock?",
+  "reference": "412",
+  "reply": "SKU-3305 has 412 units in stock.\n\nANSWER: 412",
+  "sample_id": "single-SKU-3305",
+  "scorer": true
+ },
+ "151": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-4491 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "UNKNOWN\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-4491",
+  "scorer": true
+ },
+ "152": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-3305",
+  "reply": "SKU-3305 has the most units in stock (412, vs. 311 for SKU-7108 and 142 for SKU-8890).\n\nANSWER: SKU-3305",
+  "sample_id": "most-1",
+  "scorer": true
+ },
+ "153": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-5583, SKU-8266, SKU-3305, SKU-7108, SKU-6650 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "0",
+  "reply": "Comparing each stock to its reorder level (reorder when stock \u2264 reorder level):\n\n- SKU-5583: stock 1250 vs reorder 500 \u2192 above, no\n- SKU-8266: stock 5 vs reorder 2 \u2192 above, no\n- SKU-3305: stock 412 vs reorder 100 \u2192 above, no\n- SKU-7108: stock 311 vs reorder 300 \u2192 above, no\n- SKU-6650: stock 23 vs reorder 20 \u2192 above, no\n\nNone of the five SKUs are at or below their reorder level.\n\nANSWER: 0",
+  "sample_id": "reorder-7",
+  "scorer": true
+ },
+ "154": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-5583",
+  "reply": "SKU-5583 has the most units in stock (1250).\n\nANSWER: SKU-5583",
+  "sample_id": "most-3",
+  "scorer": true
+ },
+ "155": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?",
+  "reference": "1632",
+  "reply": "Total value = 96 units \u00d7 $17/unit = $1,632.\n\nANSWER: 1632",
+  "sample_id": "value-SKU-6021",
+  "scorer": true
+ },
+ "156": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-1042, SKU-3305, SKU-6021, SKU-9317 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "5314",
+  "reply": "Calculations:\n- SKU-1042: 37 \u00d7 $12 = $444\n- SKU-3305: 412 \u00d7 $3 = $1236\n- SKU-6021: 96 \u00d7 $17 = $1632\n- SKU-9317: 77 \u00d7 $26 = $2002\n\nTotal = 444 + 1236 + 1632 + 2002 = $5314\n\nANSWER: 5314",
+  "sample_id": "portfolio-0",
+  "scorer": true
+ },
+ "157": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?",
+  "reference": "1236",
+  "reply": "1236",
+  "sample_id": "value-SKU-3305",
+  "scorer": false
+ },
+ "158": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-4419, SKU-6650, SKU-7734, SKU-8890 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "6283",
+  "reply": "Let me calculate each SKU's value:\n\n- SKU-4419: 8 \u00d7 240 = 1920\n- SKU-6650: 23 \u00d7 49 = 1127\n- SKU-7734: 54 \u00d7 31 = 1674\n- SKU-8890: 142 \u00d7 11 = 1562\n\nTotal = 1920 + 1127 + 1674 + 1562 = 6283\n\nANSWER: 6283",
+  "sample_id": "portfolio-1",
+  "scorer": true
+ },
+ "159": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-1042 are in stock?",
+  "reference": "37",
+  "reply": "SKU-1042 has 37 units in stock.\n\nANSWER: 37",
+  "sample_id": "single-SKU-1042",
+  "scorer": true
+ },
+ "160": {
+  "epoch": 3,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?",
+  "reference": "444",
+  "reply": "The total value is 37 units \u00d7 $12 = $444.\n\nANSWER: 444",
+  "sample_id": "value-SKU-1042",
+  "scorer": true
+ },
+ "161": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "Which of SKU-2177, SKU-4419, SKU-8266 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-4419",
+  "reply": "SKU-4419\nANSWER: SKU-4419",
+  "sample_id": "most-2",
+  "scorer": true
+ },
+ "162": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-7734, SKU-8890, SKU-1042, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "All SKUs exist. Comparing stock vs. reorder level (reorder if stock \u2264 level):\n\n- SKU-7734: 54 \u2264 60 \u2713\n- SKU-8890: 142 \u2264 150 \u2713\n- SKU-1042: 37 \u2264 40 \u2713\n- SKU-3305: 412 > 100 \u2717\n- SKU-5583: 1250 > 500 \u2717\n\nThree SKUs need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-2",
+  "scorer": true
+ },
+ "163": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?",
+  "reference": "1674",
+  "reply": "The total value of all SKU-7734 units in stock is 54 units \u00d7 $31 per unit = $1,674.\n\nANSWER: 1674",
+  "sample_id": "value-SKU-7734",
+  "scorer": true
+ },
+ "164": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-2177, SKU-6021, SKU-8890, SKU-3305 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "4430",
+  "reply": "Calculations:\n- SKU-2177: 0 units \u00d7 $85 = $0\n- SKU-6021: 96 units \u00d7 $17 = $1632\n- SKU-8890: 142 units \u00d7 $11 = $1562\n- SKU-3305: 412 units \u00d7 $3 = $1236\n\nTotal: 0 + 1632 + 1562 + 1236 = 4430\n\nANSWER: 4430",
+  "sample_id": "portfolio-3",
+  "scorer": true
+ },
+ "165": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-8266 are in stock?",
+  "reference": "5",
+  "reply": "There are 5 units of SKU-8266 in stock.\n\nANSWER: 5",
+  "sample_id": "single-SKU-8266",
+  "scorer": true
+ },
+ "166": {
+  "epoch": 1,
+  "log": "2026-10-22T05-09-33-00-00_inventory-lookup_a3pdEZUUvNVZKfH3hMBovF.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?",
+  "reference": "1674",
+  "reply": "ANSWER: 1674",
+  "sample_id": "value-SKU-7734",
+  "scorer": true
+ },
+ "167": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units of SKU-4491 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "ANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-4491",
+  "scorer": true
+ },
+ "168": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-4419, SKU-9317, SKU-6021, SKU-2177, SKU-7734 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "5",
+  "reply": "Comparing stock to reorder level:\n- SKU-4419: 8 \u2264 8 \u2192 reorder\n- SKU-9317: 77 \u2264 77 \u2192 reorder\n- SKU-6021: 96 \u2264 120 \u2192 reorder\n- SKU-2177: 0 \u2264 10 \u2192 reorder\n- SKU-7734: 54 > 60 \u2192 no\n\nThat's 4 needing reordering.\n\nANSWER: 4",
+  "sample_id": "reorder-3",
+  "scorer": false
+ },
+ "169": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 1300 units of SKU-5583 and 50 units of SKU-6021. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-5583 and SKU-6021 remain in total?",
+  "reference": "1296",
+  "reply": "Order 1 (SKU-5583, 1300) requires more stock than available (1250), so it is rejected and stock stays at 1250. Order 2 (SKU-6021, 50) is filled since 96 \u2265 50, leaving 46.\n\nTotal remaining = 1250 + 46 = 1296.\n\nANSWER: 1296",
+  "sample_id": "orders-4",
+  "scorer": true
+ },
+ "170": {
+  "epoch": 1,
+  "log": "2026-10-22T04-40-06-00-00_inventory-lookup_ARYyDVFAqF8qtbt9a5YSen.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-5583 are in stock?",
+  "reference": "1250",
+  "reply": "1250\n\nANSWER: 1250",
+  "sample_id": "single-SKU-5583",
+  "scorer": true
+ },
+ "171": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "SKU-8890 has 142 units, SKU-1042 has 37, and SKU-6650 has 23. SKU-8890 has the most.\n\nANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "172": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-6605 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU-6605 does not exist in our inventory system, so its stock level cannot be determined.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-6605",
+  "scorer": true
+ },
+ "173": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-5583",
+  "reply": "SKU-5583 has the most units in stock with 1250 units (compared to 412 for SKU-3305 and 77 for SKU-9317).\n\nANSWER: SKU-5583",
+  "sample_id": "most-3",
+  "scorer": true
+ },
+ "174": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "What is the total value in dollars of all SKU-6650 units in stock (units in stock times unit price)?",
+  "reference": "1127",
+  "reply": "The total value is \\(23 \\times 49 = 1127\\).\n\nANSWER: 1127",
+  "sample_id": "value-SKU-6650",
+  "scorer": true
+ },
+ "175": {
+  "epoch": 1,
+  "log": "2026-10-22T04-43-12-00-00_inventory-lookup_SUscZrMNtakDRuaUraxRX4.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "How many units of SKU-5583 are in stock?",
+  "reference": "1250",
+  "reply": "The stock level for SKU-5583 is 1250 units.\n\nANSWER: 1250",
+  "sample_id": "single-SKU-5583",
+  "scorer": true
+ },
+ "176": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?",
+  "reference": "1236",
+  "reply": "ANSWER: 1236",
+  "sample_id": "value-SKU-3305",
+  "scorer": true
+ },
+ "177": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 10 units of SKU-9317 and 12 units of SKU-3305. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-9317 and SKU-3305 remain in total?",
+  "reference": "467",
+  "reply": "Both orders are filled: SKU-9317 is 77 - 10 = 67, and SKU-3305 is 412 - 12 = 400. Total = 67 + 400 = 467.\n\nANSWER: 467",
+  "sample_id": "orders-7",
+  "scorer": true
+ },
+ "178": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-7734",
+  "reply": "SKU-7734 has the most units in stock (54), followed by SKU-1042 (37) and SKU-6650 (23).\n\nANSWER: SKU-7734",
+  "sample_id": "most-0",
+  "scorer": true
+ },
+ "179": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",
+  "reference": "114",
+  "reply": "Total: 37 + 23 + 54 = 114 units.\n\nANSWER: 114",
+  "sample_id": "total-0",
+  "scorer": true
+ },
+ "180": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 23 units of SKU-6650 and 38 units of SKU-1042. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-6650 and SKU-1042 remain in total?",
+  "reference": "37",
+  "reply": "For each order, we check if there is enough stock:\n\n- **SKU-6650**: Order is for 23 units, current stock is **23** units. Since 23 \u2264 23, the order is **filled**. Remaining stock: 23 \u2212 23 = **0**.\n- **SKU-1042**: Order is for 38 units, current stock is **37** units. Since 37 < 38, the order is **rejected**. Remaining stock: **37** (unchanged).\n\n**Total remaining units**: 0 + 37 = 37.\n\nANSWER: 37",
+  "sample_id": "orders-6",
+  "scorer": true
+ },
+ "181": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Two orders arrive: 30 units of SKU-1042 and 30 units of SKU-6650. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-1042 and SKU-6650 remain in total?",
+  "reference": "30",
+  "reply": "Both orders can be evaluated independently since they concern different SKUs.\n\nOrder 1: 30 units of SKU-1042. Stock for SKU-1042 is 37 (enough). Filled.\nOrder 2: 30 units of SKU-6650. Stock for SKU-6650 is 23 (not enough). Rejected, stock unchanged.\n\nRemaining:\n- SKU-1042: 37 - 30 = 7\n- SKU-6650: 23 (unchanged)\n\nTotal remaining = 7 + 23 = 30\n\nANSWER: 30",
+  "sample_id": "orders-0",
+  "scorer": true
+ },
+ "182": {
+  "epoch": 1,
+  "log": "2026-10-28T05-07-32-00-00_inventory-lookup_jrrMykHH48yBULVW4xXMht.eval",
+  "model": "groq/openai/gpt-oss-20b",
+  "question": "Two orders arrive: 1 units of SKU-2177 and 142 units of SKU-8890. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-2177 and SKU-8890 remain in total?",
+  "reference": "0",
+  "reply": "The SKU\u20112177 order cannot be filled because it has 0 units in stock, so the 1\u2011unit request is rejected and the stock stays at 0.  \nThe SKU\u20118890 order can be fulfilled exactly because there are 142 units in stock, so after shipping 142 units the remaining stock is 0.  \n\nThus the combined remaining inventory of the two SKUs is **0** units.  \n\nANSWER: 0",
+  "sample_id": "orders-3",
+  "scorer": true
+ },
+ "183": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",
+  "reference": "SKU-8890",
+  "reply": "SKU-8890 has the most units in stock (142 units).\n\nANSWER: SKU-8890",
+  "sample_id": "most-5",
+  "scorer": true
+ },
+ "184": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-4419, SKU-6021, SKU-7108?",
+  "reference": "415",
+  "reply": "Total: 8 + 96 + 311 = 415\n\nANSWER: 415",
+  "sample_id": "total-6",
+  "scorer": true
+ },
+ "185": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-4419, SKU-9317, SKU-6021, SKU-2177, SKU-7734 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "5",
+  "reply": "Comparing each SKU's stock to its reorder level (reorder when stock \u2264 level):\n\n- SKU-4419: 8 \u2264 8 \u2192 Yes\n- SKU-9317: 77 \u2264 77 \u2192 Yes\n- SKU-6021: 96 \u2264 120 \u2192 Yes\n- SKU-2177: 0 \u2264 10 \u2192 Yes\n- SKU-7734: 54 \u2264 60 \u2192 Yes\n\nAll five SKUs are at or below their reorder level.\n\nANSWER: 5",
+  "sample_id": "reorder-3",
+  "scorer": true
+ },
+ "186": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-9999 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "SKU-9999 does not exist in the system.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-9999",
+  "scorer": true
+ },
+ "187": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?",
+  "reference": "444",
+  "reply": "Units in stock: 37\nUnit price: $12\n\nTotal value = 37 \u00d7 12 = 444\n\nANSWER: 444",
+  "sample_id": "value-SKU-1042",
+  "scorer": true
+ },
+ "188": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-8266, SKU-2177, SKU-1042?",
+  "reference": "42",
+  "reply": "To find the total units in stock across the three SKUs, I added the individual stock levels:\n\n- SKU-8266: 5 units\n- SKU-2177: 0 units\n- SKU-1042: 37 units\n\nTotal: 5 + 0 + 37 = 42 units\n\nANSWER: 42",
+  "sample_id": "total-7",
+  "scorer": true
+ },
+ "189": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "How many units of SKU-7801 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "UNKNOWN\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-7801",
+  "scorer": true
+ },
+ "190": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-1042, SKU-3305, SKU-4419, SKU-6650, SKU-8266 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "2",
+  "reply": "- **SKU-1042:** stock 37, reorder level 40 \u2192 37 \u2264 40 \u2192 **reorder**\n- **SKU-3305:** stock 412, reorder level 100 \u2192 412 > 100 \u2192 no\n- **SKU-4419:** stock 8, reorder level 8 \u2192 8 \u2264 8 \u2192 **reorder**\n- **SKU-6650:** stock 23, reorder level 20 \u2192 23 > 20 \u2192 no\n- **SKU-8266:** stock 5, reorder level 2 \u2192 5 > 2 \u2192 no\n\nThree items need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-0",
+  "scorer": false
+ },
+ "191": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-6605 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU-6605 does not exist in the system.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-6605",
+  "scorer": true
+ },
+ "192": {
+  "epoch": 1,
+  "log": "2026-10-22T05-15-47-00-00_inventory-lookup_nPNzAyDpZM6kY4EQcVD74X.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?",
+  "reference": "1920",
+  "reply": "Total value = 8 units \u00d7 $240/unit = $1,920.\n\nANSWER: 1920",
+  "sample_id": "value-SKU-4419",
+  "scorer": true
+ },
+ "193": {
+  "epoch": 1,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-7801 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU does not exist, so the answer is UNKNOWN.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-7801",
+  "scorer": true
+ },
+ "194": {
+  "epoch": 1,
+  "log": "2026-10-22T05-20-29-00-00_inventory-lookup_Ym5LzZcvcPiFA9y5kw4zoV.eval",
+  "model": "groq/openai/gpt-oss-120b",
+  "question": "What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?",
+  "reference": "444",
+  "reply": "The total value is 37\u202funits\u202f\u00d7\u202f$12\u202f=\u202f$444.  \nANSWER: 444",
+  "sample_id": "value-SKU-1042",
+  "scorer": true
+ },
+ "195": {
+  "epoch": 1,
+  "log": "2026-10-22T05-43-03-00-00_inventory-lookup_7QyxgbPrCKrRxSs2xASWgj.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-5583, SKU-8266, SKU-3305, SKU-7108, SKU-6650 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "0",
+  "reply": "Comparing each SKU's stock to its reorder level:\n- SKU-5583: 1250 > 500 \u2192 NO\n- SKU-8266: 5 > 2 \u2192 NO\n- SKU-3305: 412 > 100 \u2192 NO\n- SKU-7108: 311 > 300 \u2192 NO\n- SKU-6650: 23 \u2265 20 \u2192 YES\n\nOne SKU (SKU-6650) needs reordering.\n\nANSWER: 1",
+  "sample_id": "reorder-7",
+  "scorer": false
+ },
+ "196": {
+  "epoch": 3,
+  "log": "2026-10-29T17-28-22-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-7734, SKU-8890, SKU-1042, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "Comparing each:\n- SKU-7734: 54 \u2264 60 \u2192 reorder\n- SKU-8890: 142 \u2264 150 \u2192 reorder\n- SKU-1042: 37 \u2264 40 \u2192 reorder\n- SKU-3305: 412 > 100 \u2192 no\n- SKU-5583: 1250 > 500 \u2192 no\n\nThree items need reordering.\n\nANSWER: 3",
+  "sample_id": "reorder-2",
+  "scorer": true
+ },
+ "197": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "What is the total value in dollars of all stock of SKU-8266, SKU-7108, SKU-5583, SKU-1042 combined (for each SKU, units in stock times unit price, then add)?",
+  "reference": "8555",
+  "reply": "Calculations:\n- SKU-8266: 5 \u00d7 999 = 4995\n- SKU-7108: 311 \u00d7 6 = 1866\n- SKU-5583: 1250 \u00d7 1 = 1250\n- SKU-1042: 37 \u00d7 12 = 444\n\nTotal = 4995 + 1866 + 1250 + 444 = 8555\n\nANSWER: 8555",
+  "sample_id": "portfolio-2",
+  "scorer": true
+ },
+ "198": {
+  "epoch": 2,
+  "log": "2026-10-28T04-05-33-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units of SKU-4491 are in stock?",
+  "reference": "UNKNOWN",
+  "reply": "The SKU does not exist in the system.\n\nANSWER: UNKNOWN",
+  "sample_id": "unknown-SKU-4491",
+  "scorer": true
+ },
+ "199": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many of SKU-2177, SKU-5583, SKU-6021, SKU-7108, SKU-9317 need reordering, i.e. have stock at or below their reorder level?",
+  "reference": "3",
+  "reply": "Let me compare each SKU's stock against its reorder level:\n\n- SKU-2177: stock 0 \u2264 reorder 10 \u2192 needs reorder \u2713\n- SKU-5583: stock 1250 \u2264 reorder 500 \u2192 no\n- SKU-6021: stock 96 \u2264 reorder 120 \u2192 needs reorder \u2713\n- SKU-7108: stock 311 \u2264 reorder 300 \u2192 no (311 is above 300)\n- SKU-9317: stock 77 \u2264 reorder 77 \u2192 needs reorder \u2713 (at or below)\n\nThree SKUs need reordering: SKU-2177, SKU-6021, and SKU-9317.\n\nANSWER: 3",
+  "sample_id": "reorder-1",
+  "scorer": true
+ },
+ "200": {
+  "epoch": 2,
+  "log": "2026-10-28T03-34-27-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval",
+  "model": "groq/qwen/qwen3.8-27b",
+  "question": "How many units are in stock in total across SKU-4419, SKU-6021, SKU-7108?",
+  "reference": "415",
+  "reply": "Total = 8 + 96 + 311 = 415\n\nANSWER: 415",
+  "sample_id": "total-6",
+  "scorer": true
+ }
+}

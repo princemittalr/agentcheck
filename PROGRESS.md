@@ -60,7 +60,8 @@ Last updated: 2026-12-03
 - [x] Step 1: Cohen's kappa with Fleiss-Cohen-Everitt SE (checked against statsmodels), exact position-bias test, `agentcheck judge` (grades a log's replies against the deterministic scorer; pairwise position test against a second log; exact call count and token bound before sending)
 - [x] Step 2: real judge run (gpt-oss-120b judging gpt-oss-20b's v3 replies, position test against qwen's); results below
 - [x] Step 3 (M9): `agentcheck labels export/score`: blind labelling sheet from logged replies (scorer verdicts kept in a separate key file), kappa of the scorer vs the hand labels, and of a judge vs the hand labels with the same call/token caps
-- [ ] Step 4: MNV labels the sheet (~200 replies); record scorer-vs-human and judge-vs-human kappa
+- [x] Step 3b: sheet exported to `data/hand-labels/` (200 replies, seed 0): 289 distinct non-empty replies were available in the logs, of which 8 scored wrong (all kept); 78 empty replies and 725 duplicates left out. Mix: qwen3.8-27b 140 (5 wrong), gpt-oss-20b 40 (3 wrong), gpt-oss-120b 20 (0 wrong)
+- [ ] Step 4: MNV labels the sheet; record scorer-vs-human kappa (offline) and judge-vs-human kappa (gpt-oss-120b: exactly 200 calls, worst case 255,439 tokens, $0 on the free tier)
 
 ### M8 steps
 - [x] Step 1 (f64987c, CI green on all 4 jobs including the action self-test): composite GitHub Action (`action.yml`: installs AgentCheck, runs `compare`, fails on regression, writes the job summary, `verdict` output); `compare --report`; offline demo logs (`python -m agentcheck.demo`); CI job running the action on an A/A pair (must pass) and a 12-broken candidate (must fail); example workflow in `examples/`

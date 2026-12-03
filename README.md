@@ -107,7 +107,7 @@ Measured once (gpt-oss-120b judging gpt-oss-20b on v3): kappa 0.933, 95% CI [0.8
 ```
 agentcheck labels export logs\*.eval --out data\hand-labels --n 200
 agentcheck labels score data\hand-labels
-agentcheck labels score data\hand-labels --judge-model groq/openai/gpt-oss-120b --max-calls 200 --max-tokens 300000
+agentcheck labels score data\hand-labels --judge-model groq/openai/gpt-oss-120b --max-calls 200 --max-tokens 260000
 ```
 
 `export` writes `labels.csv` with question, reference answer and reply for each item,

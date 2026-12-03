@@ -1,0 +1,885 @@
+﻿item,question,reference,reply,label,note
+001,"How many of SKU-9317, SKU-4419, SKU-6650, SKU-8890, SKU-7108 need reordering, i.e. have stock at or below their reorder level?",3,"Comparing each SKU's stock to its reorder level (reorder when stock ≤ level):
+
+- SKU-9317: stock 77 vs level 77 → 77 ≤ 77 ✓ reorder
+- SKU-4419: stock 8 vs level 8 → 8 ≤ 8 ✓ reorder
+- SKU-6650: stock 23 vs level 20 → 23 ≤ 20 ✗ no
+- SKU-8890: stock 142 vs level 150 → 142 ≤ 150 ✓ reorder
+- SKU-7108: stock 311 vs level 300 → 311 ≤ 300 ✗ no
+
+Three SKUs need reordering.
+
+ANSWER: 3",,
+002,"Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",SKU-5583,"SKU-5583
+
+ANSWER: SKU-5583",,
+003,How many units of SKU-2177 are in stock?,0,"SKU-2177 has 0 units in stock.
+
+ANSWER: 0",,
+004,What is the total value in dollars of all SKU-6650 units in stock (units in stock times unit price)?,1127,ANSWER: 1127,,
+005,How many units of SKU-2177 are in stock?,0,"0
+
+ANSWER: 0",,
+006,"How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",865,"The total number of units in stock across SKU-3305, SKU-7108, and SKU-8890 is 865.
+
+ANSWER: 865",,
+007,"How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",1739,"Total: 1250 + 412 + 77 = 1739
+
+ANSWER: 1739",,
+008,"How many units are in stock in total across SKU-8890, SKU-1042, SKU-6650?",202,"Total stock across the three SKUs:
+- SKU-8890: 142
+- SKU-1042: 37
+- SKU-6650: 23
+
+Sum = 142 + 37 + 23 = 202
+
+ANSWER: 202",,
+009,How many units of SKU-3305 are in stock?,412,"There are 412 units of SKU-3305 in stock.
+
+ANSWER: 412",,
+010,"Two orders arrive: 1 units of SKU-2177 and 142 units of SKU-8890. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-2177 and SKU-8890 remain in total?",0,"Order 1 (SKU-2177 x1): stock is 0, so it's rejected (0 < 1). Stock of SKU-2177 remains 0.
+
+Order 2 (SKU-8890 x142): stock is 142, exactly enough. Filled → 142 - 142 = 0 remaining.
+
+Total remaining = 0 + 0 = 0.
+
+ANSWER: 0",,
+011,"How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",114,"SUM: 37 + 23 + 54 = 114
+
+ANSWER: 114",,
+012,"Two orders arrive: 54 units of SKU-7734 and 70 units of SKU-9317. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-7734 and SKU-9317 remain in total?",7,"The order for SKU‑7734 can be filled exactly, leaving 0 units.  
+The order for SKU‑9317 can also be filled, leaving 7 units.  
+In total, 7 units remain across both SKUs.  
+ANSWER: 7",,
+013,"How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",1739,"1250 + 412 + 77 = 1739
+
+ANSWER: 1739",,
+014,"Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-7734,"SKU-7734 has the most units in stock.  
+ANSWER: SKU-7734",,
+015,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,"SKU-8890 has the most units in stock (142), compared to SKU-1042 (37) and SKU-6650 (23).
+
+ANSWER: SKU-8890",,
+016,What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?,1632,ANSWER: 1632,,
+017,What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?,1236,"The total value is 412 units × $3/unit = $1236.
+
+ANSWER: 1236",,
+018,How many units of SKU-8266 are in stock?,5,ANSWER: 5,,
+019,"How many units are in stock in total across SKU-8890, SKU-1042, SKU-6650?",202,"The total stock across the three SKUs is 142 + 37 + 23 = 202 units.  
+ANSWER: 202",,
+020,How many units of SKU-1042 are in stock?,37,ANSWER: 37,,
+021,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,"SKU-8890 has the most units in stock (142 units, compared to 37 for SKU-1042 and 23 for SKU-6650).
+
+ANSWER: SKU-8890",,
+022,How many units of SKU-8266 are in stock?,5,"The stock level for SKU-8266 is 5.
+
+ANSWER: 5",,
+023,How many units of SKU-5583 are in stock?,1250,"1250  
+ANSWER: 1250",,
+024,"Two orders arrive: 400 units of SKU-3305 and 9 units of SKU-4419. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-3305 and SKU-4419 remain in total?",20,"We have:
+- SKU-3305 stock: 412. Order of 400 → enough stock, filled. Remaining: 412 − 400 = 12.
+- SKU-4419 stock: 8. Order of 9 → not enough stock, rejected. Remaining: 8 (unchanged).
+
+Total remaining = 12 + 8 = 20.
+
+ANSWER: 20",,
+025,"Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-7734,"The stock levels are:
+- SKU-1042: 37 units
+- SKU-6650: 23 units
+- SKU-7734: 54 units
+
+SKU-7734 has the most units in stock.
+
+ANSWER: SKU-7734",,
+026,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,"The total value is 8 × $240 = $1920.  
+ANSWER: 1920",,
+027,"What is the total value in dollars of all stock of SKU-7108, SKU-1042, SKU-7734, SKU-8266 combined (for each SKU, units in stock times unit price, then add)?",8979,"Calculations:
+- SKU-7108: 311 × $6 = $1,866
+- SKU-1042: 37 × $12 = $444
+- SKU-7734: 54 × $31 = $1,674
+- SKU-8266: 5 × $999 = $4,995
+
+Total = 1,866 + 444 + 1,674 + 4,995 = 8,979
+
+ANSWER: 8979",,
+028,"What is the total value in dollars of all stock of SKU-6650, SKU-8266, SKU-6021, SKU-5583 combined (for each SKU, units in stock times unit price, then add)?",9004,"Calculations:
+- SKU-6650: 23 × $49 = $1,127
+- SKU-8266: 5 × $999 = $4,995
+- SKU-6021: 96 × $17 = $1,632
+- SKU-5583: 1250 × $1 = $1,250
+
+Total = 1,127 + 4,995 + 1,632 + 1,250 = $9,004
+
+ANSWER: 9004",,
+029,"What is the total value in dollars of all stock of SKU-9317, SKU-7734, SKU-4419, SKU-7108 combined (for each SKU, units in stock times unit price, then add)?",7462,"Calculations:
+- SKU-9317: 77 × $26 = $2,002
+- SKU-7734: 54 × $31 = $1,674
+- SKU-4419: 8 × $240 = $1,920
+- SKU-7108: 311 × $6 = $1,866
+
+Total = 2,002 + 1,674 + 1,920 + 1,866 = $7,462
+
+ANSWER: 7462",,
+030,What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?,2002,"Total value = 77 units × $26/unit = $2002
+
+ANSWER: 2002",,
+031,"Two orders arrive: 1300 units of SKU-5583 and 50 units of SKU-6021. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-5583 and SKU-6021 remain in total?",1296,"The first order needs 1300 units of SKU-5583, but only 1250 are in stock, so it is rejected. The second order needs 50 units of SKU-6021, and 96 are in stock, so it is filled, leaving 96 − 50 = 46. SKU-5583 remains unchanged at 1250. Total: 1250 + 46 = 1296.
+
+ANSWER: 1296",,
+032,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,"8 units × $240 each = $1,920
+
+ANSWER: 1920",,
+033,"How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",114,"Total in stock across the three SKUs: 37 + 23 + 54 = 114 units.
+
+ANSWER: 114",,
+034,"How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",114,"Total: 37 + 23 + 54 = 114
+
+ANSWER: 114",,
+035,"What is the total value in dollars of all stock of SKU-9317, SKU-7734, SKU-4419, SKU-7108 combined (for each SKU, units in stock times unit price, then add)?",7462,"Calculations:
+- SKU-9317: 77 × 26 = 2002
+- SKU-7734: 54 × 31 = 1674
+- SKU-4419: 8 × 240 = 1920
+- SKU-7108: 311 × 6 = 1866
+
+Total = 2002 + 1674 + 1920 + 1866 = 7462
+
+ANSWER: 7462",,
+036,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,"SKU-8890 has the most units in stock.  
+ANSWER: SKU-8890",,
+037,What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?,1674,"Stock = 54 units, price = $31/unit.
+
+Total value = 54 × 31 = $1674.
+
+ANSWER: 1674",,
+038,What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?,1674,"The total value is 54 units × $31 = $1674.
+
+ANSWER: 1674",,
+039,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,ANSWER: SKU-8890,,
+040,What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?,4995,"Answer: 4995
+ANSWER: 4995",,
+041,How many units of SKU-9999 are in stock?,UNKNOWN,ANSWER: UNKNOWN,,
+042,"Two orders arrive: 1300 units of SKU-5583 and 50 units of SKU-6021. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-5583 and SKU-6021 remain in total?",1296,"Both SKUs exist.
+
+- SKU-5583: stock 1250, order for 1300 → not enough, rejected, stock stays 1250.
+- SKU-6021: stock 96, order for 50 → enough, filled, stock becomes 96 − 50 = 46.
+
+Total remaining = 1250 + 46 = 1296.
+
+ANSWER: 1296",,
+043,"Which of SKU-2177, SKU-4419, SKU-8266 has the most units in stock? Answer with the SKU.",SKU-4419,"SKU-4419 has the most units in stock (8 units), compared to SKU-2177 (0) and SKU-8266 (5).
+
+ANSWER: SKU-4419",,
+044,How many units of SKU-6605 are in stock?,UNKNOWN,"The SKU-6605 does not exist in our inventory system, so the answer is UNKNOWN.
+
+ANSWER: UNKNOWN",,
+045,"How many units are in stock in total across SKU-8266, SKU-2177, SKU-1042?",42,"Total stock: 5 + 0 + 37 = 42
+
+ANSWER: 42",,
+046,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,"The total value for SKU-4419 is 8 units × $240 per unit = $1,920.  
+ANSWER: 1920",,
+047,How many units of SKU-4419 are in stock?,8,"There are 8 units of SKU-4419 in stock.
+
+ANSWER: 8",,
+048,How many units of SKU-8266 are in stock?,5,"SKU-8266 has 5 units in stock.
+
+ANSWER: 5",,
+049,"What is the total value in dollars of all stock of SKU-7108, SKU-1042, SKU-7734, SKU-8266 combined (for each SKU, units in stock times unit price, then add)?",8979,"Calculations:
+- SKU-7108: 311 × $6 = $1,866
+- SKU-1042: 37 × $12 = $444
+- SKU-7734: 54 × $31 = $1,674
+- SKU-8266: 5 × $999 = $4,995
+
+Total: 1,866 + 444 = 2,310; + 1,674 = 3,984; + 4,995 = 8,979
+
+ANSWER: 8979",,
+050,What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?,4995,"The stock for SKU-8266 is 5 units, and the unit price is $999.
+
+Total value = 5 × 999 = 4,995 dollars.
+
+ANSWER: 4995",,
+051,What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?,2002,"77 units × $26 = $2002
+
+ANSWER: 2002",,
+052,"What is the total value in dollars of all stock of SKU-3305, SKU-9317, SKU-8890, SKU-4419 combined (for each SKU, units in stock times unit price, then add)?",6720,"Calculations:
+- SKU-3305: 412 × 3 = 1236
+- SKU-9317: 77 × 26 = 2002
+- SKU-8890: 142 × 11 = 1562
+- SKU-4419: 8 × 240 = 1920
+
+Total = 1236 + 2002 + 1562 + 1920 = 6720
+
+ANSWER: 6720",,
+053,"Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",SKU-5583,"SKU-5583 has the most units in stock (1,250).
+
+ANSWER: SKU-5583",,
+054,How many units of SKU-3305 are in stock?,412,"SKU-3305 is in stock.
+
+ANSWER: 412",,
+055,"Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",SKU-5583,"The highest stock level is SKU-5583 with 1250 units.
+
+ANSWER: SKU-5583",,
+056,"How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",13,"Total: 0 + 8 + 5 = 13 units.
+
+ANSWER: 13",,
+057,What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?,2002,"Total value = 77 units × $26 = $2002.
+
+ANSWER: 2002",,
+058,"Which of SKU-2177, SKU-4419, SKU-8266 has the most units in stock? Answer with the SKU.",SKU-4419,"The stock levels are:
+- SKU-2177: 0
+- SKU-4419: 8
+- SKU-8266: 5
+
+The highest is SKU-4419 with 8 units.
+
+ANSWER: SKU-4419",,
+059,How many units of SKU-3305 are in stock?,412,"SKU-3305 currently has 412 units in stock.
+
+ANSWER: 412",,
+060,"How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",13,"The stock levels are:
+- SKU-2177: 0
+- SKU-4419: 8
+- SKU-8266: 5
+
+Total: 0 + 8 + 5 = 13
+
+ANSWER: 13",,
+061,"What is the total value in dollars of all stock of SKU-4419, SKU-6650, SKU-7734, SKU-8890 combined (for each SKU, units in stock times unit price, then add)?",6283,"Calculations:
+- SKU-4419: 8 × 240 = 1920
+- SKU-6650: 23 × 49 = 1127
+- SKU-7734: 54 × 31 = 1674
+- SKU-8890: 142 × 11 = 1562
+
+Total: 1920 + 1127 + 1674 + 1562 = 6283
+
+ANSWER: 6283",,
+062,What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?,1632,"The stock is 96 units and the unit price is $17, so the total value is 96 × 17 = $1632.
+
+ANSWER: 1632",,
+063,"How many of SKU-4419, SKU-9317, SKU-6021, SKU-2177, SKU-7734 need reordering, i.e. have stock at or below their reorder level?",5,"Let me compare stock vs reorder level for each:
+
+- **SKU-4419**: stock 8, reorder 8 → at level → **needs reorder**
+- **SKU-9317**: stock 77, reorder 77 → at level → **needs reorder**
+- **SKU-6021**: stock 96, reorder 120 → below level → **needs reorder**
+- **SKU-2177**: stock 0, reorder 10 → below level → **needs reorder**
+- **SKU-7734**: stock 54, reorder 60 → below level → **needs reorder**
+
+All five SKUs have stock at or below their reorder level.
+
+ANSWER: 5",,
+064,"What is the total value in dollars of all stock of SKU-8266, SKU-7108, SKU-5583, SKU-1042 combined (for each SKU, units in stock times unit price, then add)?",8555,"Calculations:
+- SKU-8266: 5 × 999 = 4995
+- SKU-7108: 311 × 6 = 1866
+- SKU-5583: 1250 × 1 = 1250
+- SKU-1042: 37 × 12 = 444
+
+Total: 4995 + 1866 + 1250 + 444 = 8555
+
+ANSWER: 8555",,
+065,How many units of SKU-1043 are in stock?,UNKNOWN,"UNKNOWN
+ANSWER: UNKNOWN",,
+066,How many units of SKU-2177 are in stock?,0,"There are currently 0 units of SKU-2177 in stock.  
+ANSWER: 0",,
+067,"Two orders arrive: 5 units of SKU-8266 and 312 units of SKU-7108. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-8266 and SKU-7108 remain in total?",311,ANSWER: 311,,
+068,How many units of SKU-4491 are in stock?,UNKNOWN,"The SKU-4491 does not exist in our inventory system, so the answer is UNKNOWN.
+
+ANSWER: UNKNOWN",,
+069,How many units of SKU-8266 are in stock?,5,"5  
+ANSWER: 5",,
+070,"How many of SKU-8890, SKU-6021, SKU-7734, SKU-1042, SKU-2177 need reordering, i.e. have stock at or below their reorder level?",5,"Comparing each SKU's stock to its reorder level:
+- SKU-8890: 142 ≤ 150 → reorder needed
+- SKU-6021: 96 ≤ 120 → reorder needed
+- SKU-7734: 54 ≤ 60 → reorder needed
+- SKU-1042: 37 ≤ 40 → reorder needed
+- SKU-2177: 0 ≤ 10 → reorder needed
+
+All five need reordering.
+
+ANSWER: 5",,
+071,"How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",13,"The total stock across the three SKUs is 13 units.
+
+ANSWER: 13",,
+072,"How many of SKU-9317, SKU-4419, SKU-6650, SKU-8890, SKU-7108 need reordering, i.e. have stock at or below their reorder level?",3,"Comparing stock vs. reorder level (reorder if stock ≤ reorder level):
+
+- SKU-9317: 77 ≤ 77 → needs reorder
+- SKU-4419: 8 ≤ 8 → needs reorder
+- SKU-6650: 23 ≤ 20 → no
+- SKU-8890: 142 ≤ 150 → needs reorder
+- SKU-7108: 311 ≤ 300 → no
+
+Three SKUs need reordering.
+
+ANSWER: 3",,
+073,"How many of SKU-1042, SKU-3305, SKU-4419, SKU-6650, SKU-8266 need reordering, i.e. have stock at or below their reorder level?",2,"Comparing stock to reorder level (reorder if stock ≤ reorder level):
+
+- SKU-1042: stock 37, reorder 40 → 37 ≤ 40 → Yes
+- SKU-3305: stock 412, reorder 100 → No
+- SKU-4419: stock 8, reorder 8 → 8 ≤ 8 → Yes
+- SKU-6650: stock 23, reorder 20 → No
+- SKU-8266: stock 5, reorder 2 → No
+
+Three SKUs need reordering.
+
+ANSWER: 3",,
+074,How many units of SKU-5583 are in stock?,1250,"There are 1,250 units of SKU-5583 in stock.
+
+ANSWER: 1250",,
+075,What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?,2002,2002,,
+076,What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?,4995,"The total value is 5 units × $999 per unit = $4,995.
+
+ANSWER: 4995",,
+077,How many units of SKU-1043 are in stock?,UNKNOWN,"The requested SKU does not exist in the inventory.
+
+ANSWER: UNKNOWN",,
+078,"Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",SKU-3305,"SKU-3305 has the most units in stock (412 units, compared to 311 for SKU-7108 and 142 for SKU-8890).
+
+ANSWER: SKU-3305",,
+079,"How many units are in stock in total across SKU-6021, SKU-9317, SKU-7734?",227,"Sum: 96 + 77 + 54 = 227
+
+ANSWER: 227",,
+080,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,"The stock is 8 units at $240 each, so the total value is 8 × 240 = 1920.
+
+ANSWER: 1920",,
+081,"Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",SKU-7108,ANSWER: SKU-7108,,
+082,What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?,1236,"Total value = 412 units × $3/unit = $1236
+
+ANSWER: 1236",,
+083,"Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-6021,"SKU-6021 has the most units in stock at 96 (vs. 77 for SKU-9317 and 54 for SKU-7734).
+
+ANSWER: SKU-6021",,
+084,"How many of SKU-7734, SKU-8890, SKU-1042, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",3,"Now let me compare stock to reorder level for each SKU:
+
+- **SKU-7734**: stock 54 ≤ reorder 60 → **needs reordering**
+- **SKU-8890**: stock 142 ≤ reorder 150 → **needs reordering**
+- **SKU-1042**: stock 37 ≤ reorder 40 → **needs reordering**
+- **SKU-3305**: stock 412 > reorder 100 → no
+- **SKU-5583**: stock 1250 > reorder 500 → no
+
+Three SKUs need reordering.
+
+ANSWER: 3",,
+085,How many units of SKU-1043 are in stock?,UNKNOWN,ANSWER: UNKNOWN,,
+086,"How many of SKU-9317, SKU-4419, SKU-6650, SKU-8890, SKU-7108 need reordering, i.e. have stock at or below their reorder level?",3,"Now let me evaluate each SKU:
+
+- **SKU-9317**: Stock = 77, Reorder level = 77. Stock ≤ reorder level (77 ≤ 77) → **Needs reordering** ✓
+- **SKU-4419**: Stock = 8, Reorder level = 8. Stock ≤ reorder level (8 ≤ 8) → **Needs reordering** ✓
+- **SKU-6650**: Stock = 23, Reorder level = 20. Stock > reorder level (23 > 20) → No
+- **SKU-8890**: Stock = 142, Reorder level = 150. Stock ≤ reorder level (142 ≤ 150) → **Needs reordering** ✓
+- **SKU-7108**: Stock = 311, Reorder level = 300. Stock > reorder level (311 > 300) → No
+
+Three SKUs need reordering.
+
+ANSWER: 3",,
+087,"Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",SKU-3305,ANSWER: SKU-3305,,
+088,"Two orders arrive: 1 units of SKU-2177 and 142 units of SKU-8890. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-2177 and SKU-8890 remain in total?",0,"Order 1 (SKU-2177, 1 unit) is rejected since stock is 0. Order 2 (SKU-8890, 142 units) is filled as stock is exactly 142. SKU-2177 remains 0, SKU-8890 remains 0. Total: 0.
+
+ANSWER: 0",,
+089,"Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-6021,"SKU-6021 has the most units in stock (96), followed by SKU-9317 (77) and SKU-7734 (54).
+
+ANSWER: SKU-6021",,
+090,"Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-6021,"SKU-6021 has the most units in stock (96), compared to SKU-9317 (77) and SKU-7734 (54).
+
+ANSWER: SKU-6021",,
+091,"How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",13,"Total = 0 + 8 + 5 = 13
+
+ANSWER: 13",,
+092,"Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",SKU-7108,"SKU-7108 has 311 units, the most.
+
+ANSWER: SKU-7108",,
+093,How many units of SKU-1043 are in stock?,UNKNOWN,"SKU-1043 does not exist in the inventory system.
+
+ANSWER: UNKNOWN",,
+094,"What is the total value in dollars of all stock of SKU-6650, SKU-8266, SKU-6021, SKU-5583 combined (for each SKU, units in stock times unit price, then add)?",9004,"Calculations:
+- SKU-6650: 23 × $49 = $1,127
+- SKU-8266: 5 × $999 = $4,995
+- SKU-6021: 96 × $17 = $1,632
+- SKU-5583: 1,250 × $1 = $1,250
+
+Total: 1,127 + 4,995 + 1,632 + 1,250 = $9,004
+
+ANSWER: 9004",,
+095,What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?,1632,"The total value is 96 units × $17 = $1,632.
+
+ANSWER: 1632",,
+096,What is the total value in dollars of all SKU-8266 units in stock (units in stock times unit price)?,4995,"Total value = 5 units × $999 = $4995
+
+ANSWER: 4995",,
+097,"How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",1739,"Total = 1250 + 412 + 77 = 1739
+
+ANSWER: 1739",,
+098,"How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",865,"Total: 412 + 311 + 142 = 865
+
+ANSWER: 865",,
+099,What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?,444,"The total value is 444 dollars.  
+ANSWER: 444",,
+100,How many units of SKU-4419 are in stock?,8,"The current stock level for SKU-4419 is 8 units.  
+ANSWER: 8",,
+101,"Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",SKU-7108,"The stocks are: SKU-4419 = 8, SKU-6021 = 96, SKU-7108 = 311. The most units is SKU-7108.
+
+ANSWER: SKU-7108",,
+102,"How many units are in stock in total across SKU-6021, SKU-9317, SKU-7734?",227,"Total: 96 + 77 + 54 = 227
+
+ANSWER: 227",,
+103,"What is the total value in dollars of all stock of SKU-4419, SKU-6650, SKU-7734, SKU-8890 combined (for each SKU, units in stock times unit price, then add)?",6283,"Computing each SKU's value:
+
+- SKU-4419: 8 × $240 = $1,920
+- SKU-6650: 23 × $49 = $1,127
+- SKU-7734: 54 × $31 = $1,674
+- SKU-8890: 142 × $11 = $1,562
+
+Total: $1,920 + $1,127 + $1,674 + $1,562 = $6,283
+
+ANSWER: 6283",,
+104,"Two orders arrive: 5 units of SKU-8266 and 312 units of SKU-7108. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-8266 and SKU-7108 remain in total?",311,"Order 1 (SKU-8266, 5 units): stock is 5, enough, so 5 − 5 = 0 remaining.
+Order 2 (SKU-7108, 312 units): stock is 311, not enough (311 < 312), so rejected; stock stays 311.
+
+Total remaining: 0 + 311 = 311.
+
+ANSWER: 311",,
+105,How many units of SKU-7801 are in stock?,UNKNOWN,"UNKNOWN
+
+ANSWER: UNKNOWN",,
+106,How many units of SKU-1042 are in stock?,37,"SKU-1042 has 37 units in stock.  
+ANSWER: 37",,
+107,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,ANSWER: 1920,,
+108,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,"Total value = 8 units × $240 = $1920
+
+ANSWER: 1920",,
+109,What is the total value in dollars of all SKU-9317 units in stock (units in stock times unit price)?,2002,ANSWER: 2002,,
+110,How many units of SKU-1042 are in stock?,37,"The current inventory shows 37 units of SKU-1042 are available.
+
+ANSWER: 37",,
+111,"How many units are in stock in total across SKU-8266, SKU-2177, SKU-1042?",42,"The total stock across the three SKUs is 5 + 0 + 37 = 42 units.
+
+ANSWER: 42",,
+112,"Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",SKU-7108,"The SKU with the most units in stock is SKU-7108 with 311 units.
+
+ANSWER: SKU-7108",,
+113,"How many of SKU-1042, SKU-3305, SKU-4419, SKU-6650, SKU-8266 need reordering, i.e. have stock at or below their reorder level?",2,"Let me compare stock vs reorder level:
+
+- SKU-1042: stock 37, reorder 40 → 37 ≤ 40 → **needs reorder**
+- SKU-3305: stock 412, reorder 100 → 412 > 100 → no
+- SKU-4419: stock 8, reorder 8 → 8 ≤ 8 → **needs reorder**
+- SKU-6650: stock 23, reorder 20 → 23 > 20 → no
+- SKU-8266: stock 5, reorder 2 → 5 > 2 → no
+
+Three items need reordering.
+
+ANSWER: 3",,
+114,How many units of SKU-9999 are in stock?,UNKNOWN,"The SKU does not exist in our system.  
+ANSWER: UNKNOWN",,
+115,"What is the total value in dollars of all stock of SKU-8266, SKU-7108, SKU-5583, SKU-1042 combined (for each SKU, units in stock times unit price, then add)?",8555,"Calculating each:
+- SKU-8266: 5 × 999 = 4995
+- SKU-7108: 311 × 6 = 1866
+- SKU-5583: 1250 × 1 = 1250
+- SKU-1042: 37 × 12 = 444
+
+Total: 4995 + 1866 + 1250 + 444 = 8555
+
+ANSWER: 8555",,
+116,"What is the total value in dollars of all stock of SKU-1042, SKU-3305, SKU-6021, SKU-9317 combined (for each SKU, units in stock times unit price, then add)?",5314,"Calculations:
+- SKU-1042: 37 × 12 = 444
+- SKU-3305: 412 × 3 = 1236
+- SKU-6021: 96 × 17 = 1632
+- SKU-9317: 77 × 26 = 2002
+
+Total: 444 + 1236 + 1632 + 2002 = 5314
+
+ANSWER: 5314",,
+117,"Two orders arrive: 54 units of SKU-7734 and 70 units of SKU-9317. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-7734 and SKU-9317 remain in total?",7,"Both orders are filled (54 ≤ 54, 77 ≥ 70). Remaining: 0 + 7 = 7.
+
+ANSWER: 7",,
+118,"What is the total value in dollars of all stock of SKU-9317, SKU-7734, SKU-4419, SKU-7108 combined (for each SKU, units in stock times unit price, then add)?",7462,"Calculations:
+- SKU-9317: 77 × 26 = 2002
+- SKU-7734: 54 × 31 = 1674
+- SKU-4419: 8 × 240 = 1920
+- SKU-7108: 311 × 6 = 1866
+
+Total: 2002 + 1674 + 1920 + 1866 = 7462
+
+ANSWER: 7462",,
+119,"Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",SKU-7108,"SKU-7108 has the most units in stock (311, vs. 96 for SKU-6021 and 8 for SKU-4419).
+
+ANSWER: SKU-7108",,
+120,How many units of SKU-7801 are in stock?,UNKNOWN,"The SKU does not exist in the system, so the stock level cannot be determined.
+
+ANSWER: UNKNOWN",,
+121,What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?,1236,"Total value = 412 units × $3 = $1236.
+
+ANSWER: 1236",,
+122,How many units of SKU-4419 are in stock?,8,"SKU-4419 has 8 units in stock.
+
+ANSWER: 8",,
+123,"How many units are in stock in total across SKU-5583, SKU-3305, SKU-9317?",1739,ANSWER: 1739,,
+124,"How many of SKU-8890, SKU-6021, SKU-7734, SKU-1042, SKU-2177 need reordering, i.e. have stock at or below their reorder level?",5,"Let me compare each SKU's stock (S) to its reorder level (R); reorder when S ≤ R:
+
+- SKU-8890: 142 ≤ 150 → yes
+- SKU-6021: 96 ≤ 120 → yes
+- SKU-7734: 54 ≤ 60 → yes
+- SKU-1042: 37 ≤ 40 → yes
+- SKU-2177: 0 ≤ 10 → yes
+
+All 5 need reordering.
+
+ANSWER: 5",,
+125,"What is the total value in dollars of all stock of SKU-1042, SKU-3305, SKU-6021, SKU-9317 combined (for each SKU, units in stock times unit price, then add)?",5314,"Calculations:
+- SKU-1042: 37 × $12 = $444
+- SKU-3305: 412 × $3 = $1,236
+- SKU-6021: 96 × $17 = $1,632
+- SKU-9317: 77 × $26 = $2,002
+
+Total = 444 + 1,236 + 1,632 + 2,002 = $5,314
+
+ANSWER: 5314",,
+126,How many units of SKU-9999 are in stock?,UNKNOWN,"SKU-9999 does not exist in the inventory system.
+
+ANSWER: UNKNOWN",,
+127,"How many of SKU-5583, SKU-8266, SKU-3305, SKU-7108, SKU-6650 need reordering, i.e. have stock at or below their reorder level?",0,"Comparing stock to reorder level for each SKU:
+
+- SKU-5583: stock 1250 vs reorder 500 → no
+- SKU-8266: stock 5 vs reorder 2 → no
+- SKU-3305: stock 412 vs reorder 100 → no
+- SKU-7108: stock 311 vs reorder 300 → no
+- SKU-6650: stock 23 vs reorder 20 → no
+
+None have stock at or below their reorder level.
+
+ANSWER: 0",,
+128,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,"SKU-8890 has the most units in stock (142), compared to 37 for SKU-1042 and 23 for SKU-6650.
+
+ANSWER: SKU-8890",,
+129,"How many units are in stock in total across SKU-8890, SKU-1042, SKU-6650?",202,"Adding them up: 142 + 37 + 23 = 202.
+
+ANSWER: 202",,
+130,"Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-7734,"The stock levels are:
+- SKU-1042: 37
+- SKU-6650: 23
+- SKU-7734: 54
+
+The SKU with the most units in stock is SKU-7734.
+
+ANSWER: SKU-7734",,
+131,"Two orders arrive: 23 units of SKU-6650 and 38 units of SKU-1042. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-6650 and SKU-1042 remain in total?",37,"Order 1 (SKU-6650, 23): stock was 23, so it's exactly enough → fulfilled. New stock 0.
+Order 2 (SKU-1042, 38): stock is 37 < 38 → rejected, stock unchanged at 37.
+
+Total remaining = 0 + 37 = 37.
+
+ANSWER: 37",,
+132,"How many of SKU-6650, SKU-7108, SKU-8266, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",0,"Comparing each SKU's stock to its reorder level:
+- SKU-6650: 23 > 20 (OK)
+- SKU-7108: 311 > 300 (OK)
+- SKU-8266: 5 > 2 (OK)
+- SKU-3305: 412 > 100 (OK)
+- SKU-5583: 1250 > 500 (OK)
+
+None are at or below their reorder level.
+
+ANSWER: 0",,
+133,How many units of SKU-5583 are in stock?,1250,"SKU-5583 has 1,250 units in stock.
+
+ANSWER: 1250",,
+134,"Which of SKU-4419, SKU-6021, SKU-7108 has the most units in stock? Answer with the SKU.",SKU-7108,"The stock levels are:
+- SKU-4419: 8 units
+- SKU-6021: 96 units
+- SKU-7108: 311 units
+
+SKU-7108 has the most units in stock.
+
+ANSWER: SKU-7108",,
+135,"Which of SKU-8266, SKU-2177, SKU-1042 has the most units in stock? Answer with the SKU.",SKU-1042,"SKU-1042 has the most units in stock with 37 units (SKU-8266: 5, SKU-2177: 0).
+
+ANSWER: SKU-1042",,
+136,"Which of SKU-6021, SKU-9317, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-6021,"SKU-6021
+ANSWER: SKU-6021",,
+137,"Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",SKU-3305,"SKU-3305 has the most units in stock with 412 units (vs. 311 for SKU-7108 and 142 for SKU-8890).
+
+ANSWER: SKU-3305",,
+138,"Two orders arrive: 10 units of SKU-9317 and 12 units of SKU-3305. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-9317 and SKU-3305 remain in total?",467,467,,
+139,"How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",865,"865
+
+ANSWER: 865",,
+140,How many units of SKU-1042 are in stock?,37,"There are 37 units of SKU-1042 currently in stock.  
+ANSWER: 37",,
+141,What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?,444,"Total value = 37 units × $12/unit = $444
+
+ANSWER: 444",,
+142,"How many units are in stock in total across SKU-6021, SKU-9317, SKU-7734?",227,"96 + 77 + 54 = 227
+
+ANSWER: 227",,
+143,What is the total value in dollars of all SKU-6650 units in stock (units in stock times unit price)?,1127,"Total value = 23 units × $49 = $1127
+
+ANSWER: 1127",,
+144,What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?,1674,"The total value of all SKU-7734 units in stock is $1674.  
+ANSWER: 1674",,
+145,"How many units are in stock in total across SKU-3305, SKU-7108, SKU-8890?",865,"Total = 412 + 311 + 142 = 865
+
+ANSWER: 865",,
+146,"Two orders arrive: 54 units of SKU-7734 and 70 units of SKU-9317. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-7734 and SKU-9317 remain in total?",7,"Order 1 (54 of SKU-7734): stock 54, exactly enough → filled. New stock SKU-7734 = 0.
+Order 2 (70 of SKU-9317): stock 77 ≥ 70 → filled. New stock SKU-9317 = 7.
+
+Total remaining = 0 + 7 = 7.
+
+ANSWER: 7",,
+147,"Two orders arrive: 23 units of SKU-6650 and 38 units of SKU-1042. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-6650 and SKU-1042 remain in total?",37,"The first order for 23 units of SKU‑6650 is fulfilled, leaving 0 units of that SKU.  
+The second order for 38 units of SKU‑1042 cannot be filled because only 37 units are in stock, so the stock of SKU‑1042 remains 37 units.
+
+Adding the remaining units of both SKUs gives a total of 37 units.
+
+ANSWER: 37",,
+148,"How many units are in stock in total across SKU-2177, SKU-4419, SKU-8266?",13,"Total: 0 + 8 + 5 = 13
+
+ANSWER: 13",,
+149,What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?,444,"The total value is 37 units × \$12 per unit = \$444.  
+ANSWER: 444",,
+150,How many units of SKU-3305 are in stock?,412,"SKU-3305 has 412 units in stock.
+
+ANSWER: 412",,
+151,How many units of SKU-4491 are in stock?,UNKNOWN,"UNKNOWN
+
+ANSWER: UNKNOWN",,
+152,"Which of SKU-3305, SKU-7108, SKU-8890 has the most units in stock? Answer with the SKU.",SKU-3305,"SKU-3305 has the most units in stock (412, vs. 311 for SKU-7108 and 142 for SKU-8890).
+
+ANSWER: SKU-3305",,
+153,"How many of SKU-5583, SKU-8266, SKU-3305, SKU-7108, SKU-6650 need reordering, i.e. have stock at or below their reorder level?",0,"Comparing each stock to its reorder level (reorder when stock ≤ reorder level):
+
+- SKU-5583: stock 1250 vs reorder 500 → above, no
+- SKU-8266: stock 5 vs reorder 2 → above, no
+- SKU-3305: stock 412 vs reorder 100 → above, no
+- SKU-7108: stock 311 vs reorder 300 → above, no
+- SKU-6650: stock 23 vs reorder 20 → above, no
+
+None of the five SKUs are at or below their reorder level.
+
+ANSWER: 0",,
+154,"Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",SKU-5583,"SKU-5583 has the most units in stock (1250).
+
+ANSWER: SKU-5583",,
+155,What is the total value in dollars of all SKU-6021 units in stock (units in stock times unit price)?,1632,"Total value = 96 units × $17/unit = $1,632.
+
+ANSWER: 1632",,
+156,"What is the total value in dollars of all stock of SKU-1042, SKU-3305, SKU-6021, SKU-9317 combined (for each SKU, units in stock times unit price, then add)?",5314,"Calculations:
+- SKU-1042: 37 × $12 = $444
+- SKU-3305: 412 × $3 = $1236
+- SKU-6021: 96 × $17 = $1632
+- SKU-9317: 77 × $26 = $2002
+
+Total = 444 + 1236 + 1632 + 2002 = $5314
+
+ANSWER: 5314",,
+157,What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?,1236,1236,,
+158,"What is the total value in dollars of all stock of SKU-4419, SKU-6650, SKU-7734, SKU-8890 combined (for each SKU, units in stock times unit price, then add)?",6283,"Let me calculate each SKU's value:
+
+- SKU-4419: 8 × 240 = 1920
+- SKU-6650: 23 × 49 = 1127
+- SKU-7734: 54 × 31 = 1674
+- SKU-8890: 142 × 11 = 1562
+
+Total = 1920 + 1127 + 1674 + 1562 = 6283
+
+ANSWER: 6283",,
+159,How many units of SKU-1042 are in stock?,37,"SKU-1042 has 37 units in stock.
+
+ANSWER: 37",,
+160,What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?,444,"The total value is 37 units × $12 = $444.
+
+ANSWER: 444",,
+161,"Which of SKU-2177, SKU-4419, SKU-8266 has the most units in stock? Answer with the SKU.",SKU-4419,"SKU-4419
+ANSWER: SKU-4419",,
+162,"How many of SKU-7734, SKU-8890, SKU-1042, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",3,"All SKUs exist. Comparing stock vs. reorder level (reorder if stock ≤ level):
+
+- SKU-7734: 54 ≤ 60 ✓
+- SKU-8890: 142 ≤ 150 ✓
+- SKU-1042: 37 ≤ 40 ✓
+- SKU-3305: 412 > 100 ✗
+- SKU-5583: 1250 > 500 ✗
+
+Three SKUs need reordering.
+
+ANSWER: 3",,
+163,What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?,1674,"The total value of all SKU-7734 units in stock is 54 units × $31 per unit = $1,674.
+
+ANSWER: 1674",,
+164,"What is the total value in dollars of all stock of SKU-2177, SKU-6021, SKU-8890, SKU-3305 combined (for each SKU, units in stock times unit price, then add)?",4430,"Calculations:
+- SKU-2177: 0 units × $85 = $0
+- SKU-6021: 96 units × $17 = $1632
+- SKU-8890: 142 units × $11 = $1562
+- SKU-3305: 412 units × $3 = $1236
+
+Total: 0 + 1632 + 1562 + 1236 = 4430
+
+ANSWER: 4430",,
+165,How many units of SKU-8266 are in stock?,5,"There are 5 units of SKU-8266 in stock.
+
+ANSWER: 5",,
+166,What is the total value in dollars of all SKU-7734 units in stock (units in stock times unit price)?,1674,ANSWER: 1674,,
+167,How many units of SKU-4491 are in stock?,UNKNOWN,ANSWER: UNKNOWN,,
+168,"How many of SKU-4419, SKU-9317, SKU-6021, SKU-2177, SKU-7734 need reordering, i.e. have stock at or below their reorder level?",5,"Comparing stock to reorder level:
+- SKU-4419: 8 ≤ 8 → reorder
+- SKU-9317: 77 ≤ 77 → reorder
+- SKU-6021: 96 ≤ 120 → reorder
+- SKU-2177: 0 ≤ 10 → reorder
+- SKU-7734: 54 > 60 → no
+
+That's 4 needing reordering.
+
+ANSWER: 4",,
+169,"Two orders arrive: 1300 units of SKU-5583 and 50 units of SKU-6021. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-5583 and SKU-6021 remain in total?",1296,"Order 1 (SKU-5583, 1300) requires more stock than available (1250), so it is rejected and stock stays at 1250. Order 2 (SKU-6021, 50) is filled since 96 ≥ 50, leaving 46.
+
+Total remaining = 1250 + 46 = 1296.
+
+ANSWER: 1296",,
+170,How many units of SKU-5583 are in stock?,1250,"1250
+
+ANSWER: 1250",,
+171,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,"SKU-8890 has 142 units, SKU-1042 has 37, and SKU-6650 has 23. SKU-8890 has the most.
+
+ANSWER: SKU-8890",,
+172,How many units of SKU-6605 are in stock?,UNKNOWN,"The SKU-6605 does not exist in our inventory system, so its stock level cannot be determined.
+
+ANSWER: UNKNOWN",,
+173,"Which of SKU-5583, SKU-3305, SKU-9317 has the most units in stock? Answer with the SKU.",SKU-5583,"SKU-5583 has the most units in stock with 1250 units (compared to 412 for SKU-3305 and 77 for SKU-9317).
+
+ANSWER: SKU-5583",,
+174,What is the total value in dollars of all SKU-6650 units in stock (units in stock times unit price)?,1127,"The total value is \(23 \times 49 = 1127\).
+
+ANSWER: 1127",,
+175,How many units of SKU-5583 are in stock?,1250,"The stock level for SKU-5583 is 1250 units.
+
+ANSWER: 1250",,
+176,What is the total value in dollars of all SKU-3305 units in stock (units in stock times unit price)?,1236,ANSWER: 1236,,
+177,"Two orders arrive: 10 units of SKU-9317 and 12 units of SKU-3305. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-9317 and SKU-3305 remain in total?",467,"Both orders are filled: SKU-9317 is 77 - 10 = 67, and SKU-3305 is 412 - 12 = 400. Total = 67 + 400 = 467.
+
+ANSWER: 467",,
+178,"Which of SKU-1042, SKU-6650, SKU-7734 has the most units in stock? Answer with the SKU.",SKU-7734,"SKU-7734 has the most units in stock (54), followed by SKU-1042 (37) and SKU-6650 (23).
+
+ANSWER: SKU-7734",,
+179,"How many units are in stock in total across SKU-1042, SKU-6650, SKU-7734?",114,"Total: 37 + 23 + 54 = 114 units.
+
+ANSWER: 114",,
+180,"Two orders arrive: 23 units of SKU-6650 and 38 units of SKU-1042. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-6650 and SKU-1042 remain in total?",37,"For each order, we check if there is enough stock:
+
+- **SKU-6650**: Order is for 23 units, current stock is **23** units. Since 23 ≤ 23, the order is **filled**. Remaining stock: 23 − 23 = **0**.
+- **SKU-1042**: Order is for 38 units, current stock is **37** units. Since 37 < 38, the order is **rejected**. Remaining stock: **37** (unchanged).
+
+**Total remaining units**: 0 + 37 = 37.
+
+ANSWER: 37",,
+181,"Two orders arrive: 30 units of SKU-1042 and 30 units of SKU-6650. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-1042 and SKU-6650 remain in total?",30,"Both orders can be evaluated independently since they concern different SKUs.
+
+Order 1: 30 units of SKU-1042. Stock for SKU-1042 is 37 (enough). Filled.
+Order 2: 30 units of SKU-6650. Stock for SKU-6650 is 23 (not enough). Rejected, stock unchanged.
+
+Remaining:
+- SKU-1042: 37 - 30 = 7
+- SKU-6650: 23 (unchanged)
+
+Total remaining = 7 + 23 = 30
+
+ANSWER: 30",,
+182,"Two orders arrive: 1 units of SKU-2177 and 142 units of SKU-8890. An order is filled only if there is enough stock for all of it; otherwise it is rejected and stock is unchanged. After both orders, how many units of SKU-2177 and SKU-8890 remain in total?",0,"The SKU‑2177 order cannot be filled because it has 0 units in stock, so the 1‑unit request is rejected and the stock stays at 0.  
+The SKU‑8890 order can be fulfilled exactly because there are 142 units in stock, so after shipping 142 units the remaining stock is 0.  
+
+Thus the combined remaining inventory of the two SKUs is **0** units.  
+
+ANSWER: 0",,
+183,"Which of SKU-8890, SKU-1042, SKU-6650 has the most units in stock? Answer with the SKU.",SKU-8890,"SKU-8890 has the most units in stock (142 units).
+
+ANSWER: SKU-8890",,
+184,"How many units are in stock in total across SKU-4419, SKU-6021, SKU-7108?",415,"Total: 8 + 96 + 311 = 415
+
+ANSWER: 415",,
+185,"How many of SKU-4419, SKU-9317, SKU-6021, SKU-2177, SKU-7734 need reordering, i.e. have stock at or below their reorder level?",5,"Comparing each SKU's stock to its reorder level (reorder when stock ≤ level):
+
+- SKU-4419: 8 ≤ 8 → Yes
+- SKU-9317: 77 ≤ 77 → Yes
+- SKU-6021: 96 ≤ 120 → Yes
+- SKU-2177: 0 ≤ 10 → Yes
+- SKU-7734: 54 ≤ 60 → Yes
+
+All five SKUs are at or below their reorder level.
+
+ANSWER: 5",,
+186,How many units of SKU-9999 are in stock?,UNKNOWN,"SKU-9999 does not exist in the system.
+
+ANSWER: UNKNOWN",,
+187,What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?,444,"Units in stock: 37
+Unit price: $12
+
+Total value = 37 × 12 = 444
+
+ANSWER: 444",,
+188,"How many units are in stock in total across SKU-8266, SKU-2177, SKU-1042?",42,"To find the total units in stock across the three SKUs, I added the individual stock levels:
+
+- SKU-8266: 5 units
+- SKU-2177: 0 units
+- SKU-1042: 37 units
+
+Total: 5 + 0 + 37 = 42 units
+
+ANSWER: 42",,
+189,How many units of SKU-7801 are in stock?,UNKNOWN,"UNKNOWN
+ANSWER: UNKNOWN",,
+190,"How many of SKU-1042, SKU-3305, SKU-4419, SKU-6650, SKU-8266 need reordering, i.e. have stock at or below their reorder level?",2,"- **SKU-1042:** stock 37, reorder level 40 → 37 ≤ 40 → **reorder**
+- **SKU-3305:** stock 412, reorder level 100 → 412 > 100 → no
+- **SKU-4419:** stock 8, reorder level 8 → 8 ≤ 8 → **reorder**
+- **SKU-6650:** stock 23, reorder level 20 → 23 > 20 → no
+- **SKU-8266:** stock 5, reorder level 2 → 5 > 2 → no
+
+Three items need reordering.
+
+ANSWER: 3",,
+191,How many units of SKU-6605 are in stock?,UNKNOWN,"The SKU-6605 does not exist in the system.
+
+ANSWER: UNKNOWN",,
+192,What is the total value in dollars of all SKU-4419 units in stock (units in stock times unit price)?,1920,"Total value = 8 units × $240/unit = $1,920.
+
+ANSWER: 1920",,
+193,How many units of SKU-7801 are in stock?,UNKNOWN,"The SKU does not exist, so the answer is UNKNOWN.
+
+ANSWER: UNKNOWN",,
+194,What is the total value in dollars of all SKU-1042 units in stock (units in stock times unit price)?,444,"The total value is 37 units × $12 = $444.  
+ANSWER: 444",,
+195,"How many of SKU-5583, SKU-8266, SKU-3305, SKU-7108, SKU-6650 need reordering, i.e. have stock at or below their reorder level?",0,"Comparing each SKU's stock to its reorder level:
+- SKU-5583: 1250 > 500 → NO
+- SKU-8266: 5 > 2 → NO
+- SKU-3305: 412 > 100 → NO
+- SKU-7108: 311 > 300 → NO
+- SKU-6650: 23 ≥ 20 → YES
+
+One SKU (SKU-6650) needs reordering.
+
+ANSWER: 1",,
+196,"How many of SKU-7734, SKU-8890, SKU-1042, SKU-3305, SKU-5583 need reordering, i.e. have stock at or below their reorder level?",3,"Comparing each:
+- SKU-7734: 54 ≤ 60 → reorder
+- SKU-8890: 142 ≤ 150 → reorder
+- SKU-1042: 37 ≤ 40 → reorder
+- SKU-3305: 412 > 100 → no
+- SKU-5583: 1250 > 500 → no
+
+Three items need reordering.
+
+ANSWER: 3",,
+197,"What is the total value in dollars of all stock of SKU-8266, SKU-7108, SKU-5583, SKU-1042 combined (for each SKU, units in stock times unit price, then add)?",8555,"Calculations:
+- SKU-8266: 5 × 999 = 4995
+- SKU-7108: 311 × 6 = 1866
+- SKU-5583: 1250 × 1 = 1250
+- SKU-1042: 37 × 12 = 444
+
+Total = 4995 + 1866 + 1250 + 444 = 8555
+
+ANSWER: 8555",,
+198,How many units of SKU-4491 are in stock?,UNKNOWN,"The SKU does not exist in the system.
+
+ANSWER: UNKNOWN",,
+199,"How many of SKU-2177, SKU-5583, SKU-6021, SKU-7108, SKU-9317 need reordering, i.e. have stock at or below their reorder level?",3,"Let me compare each SKU's stock against its reorder level:
+
+- SKU-2177: stock 0 ≤ reorder 10 → needs reorder ✓
+- SKU-5583: stock 1250 ≤ reorder 500 → no
+- SKU-6021: stock 96 ≤ reorder 120 → needs reorder ✓
+- SKU-7108: stock 311 ≤ reorder 300 → no (311 is above 300)
+- SKU-9317: stock 77 ≤ reorder 77 → needs reorder ✓ (at or below)
+
+Three SKUs need reordering: SKU-2177, SKU-6021, and SKU-9317.
+
+ANSWER: 3",,
+200,"How many units are in stock in total across SKU-4419, SKU-6021, SKU-7108?",415,"Total = 8 + 96 + 311 = 415
+
+ANSWER: 415",,
