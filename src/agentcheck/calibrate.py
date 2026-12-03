@@ -16,9 +16,10 @@ own difficulty.
 import random
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import date, datetime
 from statistics import fmean
 
-from inspect_ai.log import EvalLog
+from inspect_ai.log import EvalLog, EvalSample
 
 from agentcheck.compare import Verdict, sequential_decide
 from agentcheck.stats.intervals import Interval, wilson_interval
@@ -135,18 +136,54 @@ def calibrate(
     )
 
 
-def pool_from_logs(logs: Sequence[EvalLog], *, partial: bool = False) -> Run:
+def started_on(sample: EvalSample) -> date:
+    """The UTC day a sample-epoch started (its log records when each one ran)."""
+    if sample.started_at is None:
+        raise ValueError(f"sample {sample.id} epoch {sample.epoch} has no start time")
+    return datetime.fromisoformat(sample.started_at).date()
+
+
+def within(log: EvalLog, since: date | None, until: date | None) -> EvalLog:
+    """A copy of `log` keeping only the sample-epochs started in [since, until] (days)."""
+    if since is None and until is None:
+        return log
+    kept = [
+        s
+        for s in log.samples or []
+        if (since is None or started_on(s) >= since) and (until is None or started_on(s) <= until)
+    ]
+    return log.model_copy(update={"samples": kept})
+
+
+def pool_from_logs(
+    logs: Sequence[EvalLog],
+    *,
+    partial: bool = False,
+    since: date | None = None,
+    until: date | None = None,
+) -> Run:
     """Concatenate every epoch of every log, per sample. All logs must cover the same samples.
 
     With `partial`, unfinished logs contribute their finished, error-free epochs. A pool
     only estimates each sample's pass rate, so this is acceptable for calibration as
     long as every sample still has >= 2 epochs; results must be labelled as such.
+
+    `since`/`until` keep only the epochs that started in that window (inclusive UTC days).
+    A run resumed weeks later can mix two provider regimes (see PROGRESS.md, "Drift"),
+    and a pool has to come from one of them. Every sample must keep at least one epoch.
     """
     if not logs:
         raise ValueError("no logs")
     pool: Run = {}
     for log in logs:
-        records = per_sample(log, partial=partial)
+        records = per_sample(within(log, since, until), partial=partial)
+        if since is not None or until is not None:
+            missing = per_sample(log, partial=partial).keys() - records.keys()
+            if missing:
+                raise ValueError(
+                    f"{log.location}: {len(missing)} sample(s) have no epochs in the date "
+                    f"window, e.g. {sorted(missing)[0]}"
+                )
         if pool and records.keys() != pool.keys():
             raise ValueError(f"{log.location} covers different samples from the first log")
         for k, rec in records.items():

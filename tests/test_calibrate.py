@@ -183,3 +183,32 @@ def test_partial_pool_needs_the_flag_and_drops_unfinished_epochs(
     args = ["calibrate", str(path), "--partial", "--reps", "10", "--drop", "0.2"]
     assert main(args) == 0
     assert "5 sample-epochs, partial logs allowed" in capsys.readouterr().out
+
+
+def test_date_window_pools_one_period_of_a_resumed_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A run resumed weeks later mixes provider regimes; a pool must come from one."""
+    from datetime import date
+
+    from inspect_ai.log import write_eval_log
+
+    log = alternating_log(tmp_path / "a", epochs=4)
+    assert log.samples is not None
+    for s in log.samples:  # epochs 1-2 "in October", 3-4 "in December"
+        s.started_at = "2026-10-28T10:00:00+00:00" if s.epoch <= 2 else "2026-12-03T23:30:00+00:00"
+    october = pool_from_logs([log], until=date(2026, 10, 31))
+    december = pool_from_logs([log], since=date(2026, 12, 1))
+    assert {k: len(v) for k, v in october.items()} == {k: 2 for k in october}
+    assert {k: len(v) for k, v in december.items()} == {k: 2 for k in december}
+    assert pool_from_logs([log], since=date(2026, 10, 28), until=date(2026, 12, 3)) == (
+        pool_from_logs([log])
+    )
+    with pytest.raises(ValueError, match="no epochs in the date window"):
+        pool_from_logs([log], since=date(2027, 1, 1))
+
+    path = tmp_path / "resumed.eval"
+    write_eval_log(log, str(path))
+    args = ["calibrate", str(path), "--since", "2026-12-01", "--reps", "10", "--drop", "0.2"]
+    assert main(args) == 0
+    assert "4 sample-epochs, epochs started 2026-12-01 to ..." in capsys.readouterr().out

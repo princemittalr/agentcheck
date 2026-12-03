@@ -8,6 +8,7 @@ a crash for a regression, so input errors are caught and reported with code 2.
 import argparse
 import sys
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 from inspect_ai.log import EvalLog, read_eval_log
@@ -63,11 +64,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     k.add_argument("--resamples", type=int, default=2000, help="bootstrap resamples per test")
     k.add_argument("--seed", type=int, default=0)
     k.add_argument("--looks", type=int, default=1, help="sequential looks (must divide --epochs)")
-    k.add_argument(
-        "--partial",
-        action="store_true",
-        help="allow unfinished pool logs (their finished, error-free epochs are used)",
-    )
+    add_pool_args(k)
 
     w = sub.add_parser("power", help="detection rate over a grid of samples x epochs")
     w.add_argument("logs", nargs="*", help="pool: .eval logs of one agent (>= 2 epochs/sample)")
@@ -82,11 +79,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     w.add_argument("--alpha", type=float, default=0.05)
     w.add_argument("--resamples", type=int, default=2000)
     w.add_argument("--seed", type=int, default=0)
-    w.add_argument(
-        "--partial",
-        action="store_true",
-        help="allow unfinished pool logs (their finished, error-free epochs are used)",
-    )
+    add_pool_args(w)
 
     j = sub.add_parser("judge", help="calibrate an LLM judge against the deterministic scorer")
     j.add_argument("log", help=".eval log whose replies the judge grades")
@@ -191,6 +184,24 @@ def more_runs_advice(baselines: list[EvalLog], min_effect: float, seed: int) -> 
     return power.render_advice(advice, min_effect)
 
 
+def add_pool_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--partial",
+        action="store_true",
+        help="allow unfinished pool logs (their finished, error-free epochs are used)",
+    )
+    p.add_argument(
+        "--since",
+        type=date.fromisoformat,
+        help="only pool epochs that started on or after this UTC day (YYYY-MM-DD)",
+    )
+    p.add_argument(
+        "--until",
+        type=date.fromisoformat,
+        help="only pool epochs that started on or before this UTC day (YYYY-MM-DD)",
+    )
+
+
 def load_pool(args: argparse.Namespace, n_samples: int = 60) -> tuple[calibrate.Run, str]:
     if args.synthetic == bool(args.logs):
         raise ValueError("give pool logs or --synthetic, not both or neither")
@@ -200,10 +211,12 @@ def load_pool(args: argparse.Namespace, n_samples: int = 60) -> tuple[calibrate.
         )
         return pool, f"synthetic (mean {args.mean}, spread {args.spread}, seed {args.seed})"
     logs = read_logs(args.logs)
-    pool = calibrate.pool_from_logs(logs, partial=args.partial)
+    pool = calibrate.pool_from_logs(logs, partial=args.partial, since=args.since, until=args.until)
     epochs = sum(len(v) for v in pool.values())
-    partial = ", partial logs allowed" if args.partial else ""
-    return pool, f"{logs[0].eval.model}, {len(logs)} log(s), {epochs} sample-epochs{partial}"
+    notes = ", partial logs allowed" if args.partial else ""
+    if args.since or args.until:
+        notes += f", epochs started {args.since or '...'} to {args.until or '...'}"
+    return pool, f"{logs[0].eval.model}, {len(logs)} log(s), {epochs} sample-epochs{notes}"
 
 
 def run_judge(args: argparse.Namespace) -> int:
