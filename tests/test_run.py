@@ -217,7 +217,9 @@ def test_resume_latest_picks_the_newest_matching_run(
     budget = ["--max-calls", "1000", "--max-tokens", "10000000", "--log-dir", str(tmp_path)]
     assert main(["--resume-latest", "--model", MOCK, "--epochs", "2", *budget]) == 0
     out = capsys.readouterr().out
-    assert f"Newest matching log: {interrupted.location}" in out
+    # Compare as paths: Inspect joins the log dir with "/", glob uses the OS separator.
+    shown = out.split("Newest matching log: ", 1)[1].split(" (status", 1)[0]
+    assert Path(shown) == Path(interrupted.location)
     assert "Status: success" in out
     # The finished resume is now the newest log of that configuration.
     assert main(["--resume-latest", "--model", MOCK, "--epochs", "2", *budget]) == 0
