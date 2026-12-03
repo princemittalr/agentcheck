@@ -49,7 +49,12 @@ completed samples; the budget check applies to what is left:
 
 ```
 python -m agentcheck.run --resume logs/<interrupted>.eval --max-calls N --max-tokens N
+python -m agentcheck.run --resume-latest --model groq/qwen/qwen3.8-27b --epochs 5 --max-calls N --max-tokens N
 ```
+
+`--resume-latest` finds the newest log in `--log-dir` for that model, epoch count and
+`--suite` (each resume writes a new log holding everything finished so far) and does
+nothing if that run has already finished.
 
 ### Sequential comparisons (stop early)
 

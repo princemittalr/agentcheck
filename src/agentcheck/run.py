@@ -122,10 +122,37 @@ def remaining_samples(log: EvalLog) -> int:
     return planned - done
 
 
+def latest_run(log_dir: Path, model: str, epochs: int, suite: str) -> Path | None:
+    """Newest log in `log_dir` of this task for `model`, `epochs` and `suite`, by creation time.
+
+    Every resume writes a new log that contains all finished sample-epochs so far, so
+    the newest log of a configuration is its current state; "newest file in the folder"
+    can be another model's run. Logs written before the suite option existed have no
+    `suite` task argument and are v3.
+    """
+    found: list[tuple[str, Path]] = []
+    for path in log_dir.glob("*.eval"):
+        h = read_eval_log(str(path), header_only=True)
+        if (
+            h.eval.task.endswith("inventory_lookup")
+            and h.eval.model == model
+            and (h.eval.config.epochs or 1) == epochs
+            and (h.eval.task_args or {}).get("suite", "v3") == suite
+        ):
+            found.append((h.eval.created, path))
+    return max(found)[1] if found else None
+
+
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", help="e.g. groq/qwen/qwen3.8-27b (not used with --resume)")
-    p.add_argument("--resume", help="an interrupted .eval log to finish")
+    resume = p.add_mutually_exclusive_group()
+    resume.add_argument("--resume", help="an interrupted .eval log to finish")
+    resume.add_argument(
+        "--resume-latest",
+        action="store_true",
+        help="finish the newest log in --log-dir for --model, --epochs and --suite",
+    )
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--limit", type=int, default=None, help="first N samples only")
     p.add_argument("--max-calls", type=int, required=True, help="hard cap on model calls")
@@ -196,6 +223,24 @@ def load_env() -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     load_env()
+    if args.resume_latest:
+        if not args.model:
+            print("REFUSED: --resume-latest needs --model (and --epochs).", file=sys.stderr)
+            return 2
+        found = latest_run(Path(args.log_dir), args.model, args.epochs, args.suite)
+        if found is None:
+            print(
+                f"REFUSED: no {args.suite} log for {args.model} with {args.epochs} epoch(s) in "
+                f"{args.log_dir}.",
+                file=sys.stderr,
+            )
+            return 2
+        status = read_eval_log(str(found), header_only=True).status
+        print(f"Newest matching log: {found} (status {status})")
+        if status == "success":
+            print("Nothing to resume: that run is finished.")
+            return 0
+        args.resume = str(found)
     if args.resume:
         return resume(args)
     if not args.model:

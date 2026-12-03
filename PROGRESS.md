@@ -28,7 +28,7 @@ Last updated: 2026-12-03
 - [ ] Step 3: 36-sample suite (5 categories, 2 tools, ANSWER-line scorer); 1-epoch difficulty check
 - [x] Step 3 difficulty check on 3 models (see results); gpt-oss-20b dominated by Groq parse errors, the other two at ceiling
 - [x] Step 4: suite v3, 60 samples (3 harder categories, reorder-level tool); difficulty check on qwen3.8-27b: 58/60
-- [ ] Step 5: `agentcheck.summary` log reader (done); 60 x 5 epoch run on qwen3.8-27b, 131/300 so far, resumed daily under the 200k tokens/day limit (closes M1)
+- [ ] Step 5: `agentcheck.summary` log reader (done); 60 x 5 epoch run on qwen3.8-27b, **160/300** finished sample-epochs as of the 2026-10-29 log (157 passed), resumed daily under the 200k tokens/day limit (closes M1). Daily command (M9): `python -m agentcheck.run --resume-latest --model groq/qwen/qwen3.8-27b --epochs 5 --max-calls 1540 --max-tokens 2240000`, then `python -m agentcheck.summary`
 
 ### M2 steps (tests written first)
 - [x] Step 1: `wilson_interval` (stats/intervals.py) against Newcombe (1998) Table I, closed forms at k=0 and k=n, and SciPy `binomtest(...).proportion_ci(method="wilson")` on random inputs
@@ -72,6 +72,7 @@ Last updated: 2026-12-03
 - [x] Step 1: unequal epoch counts (e.g. 5-epoch baseline vs 1-epoch candidate) use a stratified permutation test; sign flipping is kept for equal counts, so all recorded calibration numbers stay valid
 - [x] Step 2: `agentcheck compare` exits 2 (not 1) on a missing or unreadable log and on an invalid `--alpha`/`--fdr`; before, a missing file crashed with exit code 1, which a CI gate reads as REGRESSION
 - [x] Step 3: `agentcheck summary` shows unfinished logs as PARTIAL with progress (finished / planned sample-epochs) instead of refusing them, so the daily M1 resume can be checked; `calibrate --partial` and `power --partial` build pools from unfinished logs; `--resume` counts planned sample-epochs from the log's own sample selection
+- [x] Step 4: `run --resume-latest` picks the newest log for a model, epoch count and suite by creation time (replaces the hand-written PowerShell one-liner; "newest file in logs" once picked another model's finished run)
 
 ## Key design decisions
 

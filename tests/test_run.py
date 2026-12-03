@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from inspect_ai import eval as inspect_eval
+from inspect_ai.log import EvalLog
 from inspect_ai.model import ChatMessage, ModelOutput, ModelUsage, get_model
 from inspect_ai.model._model import ModelGenerateError  # private: only to simulate API errors
 from inspect_ai.model._providers.mockllm import MockLLM  # private: see test_resume_*
@@ -18,6 +19,7 @@ from agentcheck.run import (
     BudgetExceededError,
     check_budget,
     count_model_calls,
+    latest_run,
     load_env,
     main,
     max_calls_per_sample,
@@ -176,3 +178,49 @@ def test_suite_v4_doubles_the_budget(capsys: pytest.CaptureFixture[str]) -> None
     )
     assert code == 2  # refused before anything runs
     assert "Plan: 120 samples (v4)" in capsys.readouterr().out
+
+
+def test_resume_latest_picks_the_newest_matching_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    async def no_usage(*args: object) -> None:
+        return None
+
+    monkeypatch.setattr(MockLLM, "_ensure_default_usage", no_usage)
+
+    def fail_on_zero_stock(input: Sequence[ChatMessage], *args: object) -> ModelOutput:
+        if "SKU-2177" in str(input):
+            raise ModelGenerateError("x", status_code=503, provider_message="service unavailable")
+        out = ModelOutput.from_content(MOCK, "ANSWER: 37")
+        out.usage = ModelUsage(input_tokens=0, output_tokens=0, total_tokens=0)
+        return out
+
+    def run(epochs: int) -> EvalLog:
+        [log] = inspect_eval(
+            inventory_lookup(),
+            model=get_model(MOCK, custom_outputs=fail_on_zero_stock),
+            sample_id=["single-SKU-1042", "single-SKU-2177"],
+            epochs=epochs,
+            max_retries=0,
+            log_dir=str(tmp_path),
+            display="none",
+        )
+        return log
+
+    interrupted = run(epochs=2)
+    other = run(epochs=1)  # newer file, but a different configuration
+    assert interrupted.status == other.status == "error"
+    assert latest_run(tmp_path, MOCK, 2, "v3") == Path(interrupted.location)
+    assert latest_run(tmp_path, MOCK, 2, "v4") is None
+    assert latest_run(tmp_path, "groq/other", 2, "v3") is None
+
+    budget = ["--max-calls", "1000", "--max-tokens", "10000000", "--log-dir", str(tmp_path)]
+    assert main(["--resume-latest", "--model", MOCK, "--epochs", "2", *budget]) == 0
+    out = capsys.readouterr().out
+    assert f"Newest matching log: {interrupted.location}" in out
+    assert "Status: success" in out
+    # The finished resume is now the newest log of that configuration.
+    assert main(["--resume-latest", "--model", MOCK, "--epochs", "2", *budget]) == 0
+    assert "Nothing to resume: that run is finished." in capsys.readouterr().out
+    assert main(["--resume-latest", "--model", MOCK, "--epochs", "3", *budget]) == 2
+    assert main(["--resume-latest", "--epochs", "2", *budget]) == 2
