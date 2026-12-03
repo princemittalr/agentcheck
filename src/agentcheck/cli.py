@@ -8,11 +8,12 @@ a crash for a regression, so input errors are caught and reported with code 2.
 import argparse
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from inspect_ai.log import EvalLog, read_eval_log
 from inspect_ai.model import get_model
 
-from agentcheck import calibrate, judge, power, summary
+from agentcheck import calibrate, judge, labels, power, summary
 from agentcheck.compare import Verdict, compare_logs, merged_records, render
 from agentcheck.run import load_env
 from agentcheck.stats.sequential import look_alphas
@@ -94,7 +95,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     j.add_argument("--max-calls", type=int, required=True, help="hard cap on judge calls")
     j.add_argument("--max-tokens", type=int, required=True, help="hard cap on total tokens")
 
+    lb = sub.add_parser("labels", help="hand labels: export a blind sheet, then score it")
+    lsub = lb.add_subparsers(dest="action", required=True)
+    le = lsub.add_parser("export", help="write labels.csv (to fill in) and key.json")
+    le.add_argument("logs", nargs="+", help=".eval logs whose replies to label")
+    le.add_argument("--out", required=True, help="directory for labels.csv and key.json")
+    le.add_argument("--n", type=int, default=200, help="replies to label (default 200)")
+    le.add_argument("--seed", type=int, default=0)
+    ls = lsub.add_parser("score", help="kappa of the scorer (and optionally a judge) vs you")
+    ls.add_argument("dir", help="directory with a filled-in labels.csv and its key.json")
+    ls.add_argument("--judge-model", help="also grade the labelled replies with this judge")
+    ls.add_argument("--max-calls", type=int, help="hard cap on judge calls (with --judge-model)")
+    ls.add_argument("--max-tokens", type=int, help="hard cap on judge tokens (with --judge-model)")
+
     args = p.parse_args(argv)
+    if args.command == "labels":
+        return run_labels(args)
     if args.command == "judge":
         return run_judge(args)
     if args.command == "power":
@@ -214,6 +230,79 @@ def run_judge(args: argparse.Namespace) -> int:
     load_env()
     report = judge.judge(get_model(args.model), graded_items, pairs)
     print(judge.render(report, args.model))
+    return 0
+
+
+def run_labels(args: argparse.Namespace) -> int:
+    if args.action == "export":
+        try:
+            pool = labels.candidates(read_logs(args.logs))
+            sel = labels.select(pool, args.n, args.seed)
+            sheet, key = labels.export(sel, Path(args.out))
+        except (OSError, ValueError) as ex:
+            print(f"error: {ex}", file=sys.stderr)
+            return 2
+        print(
+            f"Wrote {len(sel.items)} replies to label: {sheet}\n"
+            f"  key (scorer verdicts; do not open before labelling): {key}\n"
+            f"  {sel.available} distinct non-empty replies available; "
+            f"{sel.scorer_wrong} selected ones are scored wrong (all available are kept)\n"
+            f"  left out: {sel.skipped_empty} empty replies, {sel.skipped_duplicate} duplicates\n"
+            "Fill the `label` column with CORRECT or INCORRECT: is the reply's final answer "
+            "the reference answer?"
+        )
+        return 0
+
+    try:
+        rows, blank = labels.load(Path(args.dir))
+        if not rows:
+            raise ValueError(f"no labels filled in yet ({blank} blank)")
+    except (OSError, ValueError) as ex:
+        print(f"error: {ex}", file=sys.stderr)
+        return 2
+    ids = [r.item for r in rows]
+    human = [r.human for r in rows]
+    out = [
+        f"Hand labels: {len(rows)} labelled ({blank} blank); "
+        f"you marked {human.count(False)} INCORRECT",
+        labels.render_agreement(
+            "scorer vs you", labels.agreement(human, [r.scorer for r in rows], ids)
+        ),
+    ]
+    if args.judge_model:
+        if args.max_calls is None or args.max_tokens is None:
+            print("error: --judge-model needs --max-calls and --max-tokens", file=sys.stderr)
+            return 2
+        items = [r.as_judge_item() for r in rows]
+        calls = judge.calls_needed(len(items), 0)
+        tokens = judge.max_tokens_bound(items, [])
+        print(f"Plan: {calls} judge calls on {args.judge_model}; worst case {tokens} tokens")
+        if calls > args.max_calls or tokens > args.max_tokens:
+            print(
+                f"REFUSED: over the caps ({args.max_calls} calls, {args.max_tokens} tokens). "
+                "Nothing was sent.",
+                file=sys.stderr,
+            )
+            return 2
+        load_env()
+        report = judge.judge(get_model(args.judge_model), items, [])
+        verdicts = {g.sample_id: g.judge for g in report.graded}
+        parsed = [r for r in rows if verdicts[r.item] is not None]
+        if not parsed:
+            out.append(f"  judge {args.judge_model}: no parseable verdicts")
+            print("\n".join(out))
+            return 0
+        out.append(
+            labels.render_agreement(
+                f"judge {args.judge_model} vs you (unparsed {report.unparsed})",
+                labels.agreement(
+                    [r.human for r in parsed],
+                    [bool(verdicts[r.item]) for r in parsed],
+                    [r.item for r in parsed],
+                ),
+            )
+        )
+    print("\n".join(out))
     return 0
 
 

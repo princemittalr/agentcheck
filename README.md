@@ -102,6 +102,20 @@ against the caps before anything is sent.
 Measured once (gpt-oss-120b judging gpt-oss-20b on v3): kappa 0.933, 95% CI [0.841, 1.000];
 2 lenient errors in 60; no position bias in 32 pairs. See PROGRESS.md.
 
+### Hand labels (the reference for scorer and judge)
+
+```
+agentcheck labels export logs\*.eval --out data\hand-labels --n 200
+agentcheck labels score data\hand-labels
+agentcheck labels score data\hand-labels --judge-model groq/openai/gpt-oss-120b --max-calls 200 --max-tokens 300000
+```
+
+`export` writes `labels.csv` with question, reference answer and reply for each item,
+and keeps the scorer's verdicts in a separate `key.json`, so the labelling is blind. Fill
+the `label` column with CORRECT or INCORRECT. `score` reports Cohen's kappa of the
+deterministic scorer against your labels, and with `--judge-model`, of the judge against
+your labels, listing every disagreement by item.
+
 ### GitHub Action
 
 ```yaml

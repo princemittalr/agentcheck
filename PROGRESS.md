@@ -13,7 +13,7 @@ Last updated: 2026-12-03
 | M4 | Tool record/replay | Done (2026-10-28, efcd2f3): cassette record/replay, runner `--tools/--cassette` |
 | M5 | Calibration benchmark (A/A and injected regressions) | In progress (synthetic calibration done; real pools pending) |
 | M6 | Power analysis and sequential stopping | Done (2026-10-28, 49e89cc): power grid, more-runs advice, sequential looks |
-| M7 | LLM-judge calibration (kappa, position bias) | Done (2026-10-28, 28bb777): gpt-oss-120b kappa 0.933 [0.841, 1.000], no position bias in 32 pairs |
+| M7 | LLM-judge calibration (kappa, position bias) | Judge vs scorer done (2026-10-28, 28bb777): gpt-oss-120b kappa 0.933 [0.841, 1.000], no position bias in 32 pairs. Hand-labelled reference: tooling and a 200-reply blind sheet ready (M9); labels pending (MNV) |
 | M8 | GitHub Action and write-up | Done (2026-10-28): action (f64987c, CI green incl. self-test), docs/WRITEUP.md |
 | M9 | Review and hardening (full code review, offline fixes) | In progress (2026-12-03) |
 
@@ -59,6 +59,8 @@ Last updated: 2026-12-03
 ### M7 steps
 - [x] Step 1: Cohen's kappa with Fleiss-Cohen-Everitt SE (checked against statsmodels), exact position-bias test, `agentcheck judge` (grades a log's replies against the deterministic scorer; pairwise position test against a second log; exact call count and token bound before sending)
 - [x] Step 2: real judge run (gpt-oss-120b judging gpt-oss-20b's v3 replies, position test against qwen's); results below
+- [x] Step 3 (M9): `agentcheck labels export/score`: blind labelling sheet from logged replies (scorer verdicts kept in a separate key file), kappa of the scorer vs the hand labels, and of a judge vs the hand labels with the same call/token caps
+- [ ] Step 4: MNV labels the sheet (~200 replies); record scorer-vs-human and judge-vs-human kappa
 
 ### M8 steps
 - [x] Step 1 (f64987c, CI green on all 4 jobs including the action self-test): composite GitHub Action (`action.yml`: installs AgentCheck, runs `compare`, fails on regression, writes the job summary, `verdict` output); `compare --report`; offline demo logs (`python -m agentcheck.demo`); CI job running the action on an A/A pair (must pass) and a 12-broken candidate (must fail); example workflow in `examples/`
@@ -159,6 +161,9 @@ Last updated: 2026-12-03
 - **Judge reference = the deterministic ANSWER-line scorer**: on this suite the truth is known, so the judge's agreement can be measured rather than assumed. Kappa, not raw accuracy, because a lenient judge on a mostly-correct log agrees often by chance (tested: "always CORRECT" gets kappa 0).
 - **Position test only on informative pairs** (exactly one of the two replies correct), asked in both orders; first-position-wins-both vs second-position-wins-both is an exact sign test (McNemar).
 - **Judge at temperature 0, 1,024 output tokens**: reasoning models spend tokens before the one-word verdict; unparseable verdicts are counted and excluded from kappa, never guessed.
+
+- **Hand labels are the reference for both the scorer and the judge** (M9, closes the gap against the brief): the brief asked for ~200 replies labelled by MNV. The labeller sees question, reference answer and reply, never the scorer's verdict (kept in key.json), and the order is shuffled so wrong replies are not grouped.
+- **The labelling sheet keeps every non-empty wrong reply and fills the rest with right ones** (seeded): on these logs wrong replies are rare (about 8 non-empty ones), so a random sample would contain almost none and kappa would be undefined or meaningless. The sheet is therefore enriched for errors; its kappa describes agreement on this mix, not on a typical run. Empty replies (provider parse failures) are left out because any grader gets them right; identical (question, reply) pairs count once.
 
 ## Measured results
 
