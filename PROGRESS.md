@@ -7,11 +7,11 @@ Last updated: 2026-12-03
 | Milestone | Description | Status |
 |---|---|---|
 | M0 | Repo scaffold: pyproject, ruff, mypy, pytest, CI, README, PROGRESS | Done (2026-10-22) |
-| M1 | Inspect task suite, 30+ samples, epochs >= 5 | In progress (step 5: 60 x 5 run at 268/300, resuming daily) |
+| M1 | Inspect task suite, 30+ samples, epochs >= 5 | Done (2026-12-03): v3 60 x 5 on qwen3.8-27b, 255/300 (0.850), 41 sample-epochs scored wrong for Groq `tool_use_failed`; run spans two provider regimes (see "Drift") |
 | M2 | Statistics core, verified against SciPy/statsmodels | Done (2026-10-28): Wilson, exact McNemar, cluster bootstrap, Benjamini-Hochberg; power/sequential in M6, kappa in M7 |
 | M3 | Log reader and `agentcheck compare` | Done (2026-10-28): first real verdict recorded |
 | M4 | Tool record/replay | Done (2026-10-28, efcd2f3): cassette record/replay, runner `--tools/--cassette` |
-| M5 | Calibration benchmark (A/A and injected regressions) | In progress (synthetic calibration done; real pools pending) |
+| M5 | Calibration benchmark (A/A and injected regressions) | Done for v3 (2026-12-03): synthetic pools plus two real pools (qwen3.8-27b October, pass rate 0.983; December, 0.703): A/A false alarms <= 0.05 everywhere; 80% detection needs 120 questions. Open: real 120-question pools (v4) |
 | M6 | Power analysis and sequential stopping | Done (2026-10-28, 49e89cc): power grid, more-runs advice, sequential looks |
 | M7 | LLM-judge calibration (kappa, position bias) | Judge vs scorer done (2026-10-28, 28bb777): gpt-oss-120b kappa 0.933 [0.841, 1.000], no position bias in 32 pairs. Hand-labelled reference: tooling and a 200-reply blind sheet ready (M9); labels pending (MNV) |
 | M8 | GitHub Action and write-up | Done (2026-10-28): action (f64987c, CI green incl. self-test), docs/WRITEUP.md |
@@ -28,7 +28,7 @@ Last updated: 2026-12-03
 - [ ] Step 3: 36-sample suite (5 categories, 2 tools, ANSWER-line scorer); 1-epoch difficulty check
 - [x] Step 3 difficulty check on 3 models (see results); gpt-oss-20b dominated by Groq parse errors, the other two at ceiling
 - [x] Step 4: suite v3, 60 samples (3 harder categories, reorder-level tool); difficulty check on qwen3.8-27b: 58/60
-- [ ] Step 5: `agentcheck.summary` log reader (done); 60 x 5 epoch run on qwen3.8-27b, **268/300** finished sample-epochs as of 2026-12-03 (232 passed; 160 epochs from 2026-10-28/29, 108 from 2026-12-03; see "Drift" below), resumed daily under the 200k tokens/day limit (closes M1). Daily command (M9): `python -m agentcheck.run --resume-latest --model groq/qwen/qwen3.8-27b --epochs 5 --max-calls 1540 --max-tokens 2240000`, then `python -m agentcheck.summary`
+- [x] Step 5: `agentcheck.summary` log reader; 60 x 5 epoch run on qwen3.8-27b finished 2026-12-03 after daily resumes: **255/300 (0.850)**, 41 model-output errors (all Groq `tool_use_failed`, all in December), no infrastructure errors left in the log. Final log `logs/2026-12-03T16-34-47-..._mKwattajyJxFUhD5ouz4hx.eval` (first file 2026-10-28T03-34-27). By category: most 34/40, orders 34/40, portfolio 33/40, reorder 33/40, single 29/30, total 34/40, unknown 23/30, value 35/40; 41 flaky samples, none always failing. The last resume: 47 model calls, 42,253 tokens (bounds 352 and 512,000), $0
 
 ### M2 steps (tests written first)
 - [x] Step 1: `wilson_interval` (stats/intervals.py) against Newcombe (1998) Table I, closed forms at k=0 and k=n, and SciPy `binomtest(...).proportion_ci(method="wilson")` on random inputs
@@ -48,8 +48,9 @@ Last updated: 2026-12-03
 - [x] Step 2a: synthetic results with the bootstrap verdict (below): multi-epoch A/A false alarms 0.054 and 0.060, over target
 - [x] Step 2b: rerun with the sign-flip permutation verdict (775a340): all A/A false-alarm rates <= 0.05; detection 0.55-0.72 at 5 epochs, below the 0.80 target
 - [x] Step 3a (provisional, M9): real pool from qwen3.8-27b's finished epochs so far: the v3 60 x 1 run (2026-10-22) plus the 160 finished sample-epochs of the interrupted 60 x 5 run, 220 sample-epochs, 3-4 per sample; results below
-- [ ] Step 3: real pool: qwen3.8-27b 60 x 5 (when the daily-resumed run completes); rerun step 3a's commands on the finished log
-- [ ] Step 4: real pool: gpt-oss-20b 60 x 5 (noisy regime)
+- [x] Step 3: real pools from the finished qwen3.8-27b 60 x 5 log, one per provider regime (`--until 2026-10-31`, `--since 2026-12-01`); step 3a is superseded (it mixed a 2026-10-22 run into the pool). Results below
+- [x] Step 4: noisy real regime: the December pool (pass rate 0.703) plays the role planned for gpt-oss-20b (0.43-0.6); a gpt-oss-20b pool (>= 2 epochs) remains optional
+- [ ] Step 5: real 120-question pools on suite v4 (docs/RUNBOOK.md), the design power analysis points to
 
 ### M6 steps
 - [x] Step 1: `agentcheck power` (detection over a samples x epochs grid, cheapest design whose 95% CI clears 80%); permutation test vectorised with NumPy (1981881)
@@ -80,6 +81,7 @@ Last updated: 2026-12-03
 - [x] Step 7: Groq 400 `tool_use_failed` is scored as a wrong answer like `output_parse_failed`. The 2026-12-03 M1 resume stopped on it before finishing any new sample-epoch: qwen3.8-27b called a non-existent tool `loopback_history` on a `total` question. That is the model's output, not an infrastructure failure, so stopping the run (and later dropping the sample) would bias the pass rate upward. Also: the `--resume-latest` test compared path strings and failed on Windows (Inspect joins log paths with "/")
 - [x] Step 8: Groq rate limits are retried by the Groq SDK client (40 retries) because inspect_ai 0.3.283 never retries them itself (root cause traced and reproduced offline; see the corrected max_retries decision). CI installs the `groq` extra so the regression test runs there
 - [x] Step 9: drift check, October vs December epochs of the same qwen3.8-27b run (results below)
+- [x] Step 10: resume reports count only the resumed part against its bounds (a resume printed 530 calls against a bound of 352 while making 47); `calibrate/power --since/--until` pool one period; Hypothesis found a float edge in the stratified-permutation test reference (fixed, pinned); M1 closed, M5 real pools recorded
 
 ## Key design decisions
 
@@ -223,29 +225,72 @@ Status against the acceptance targets (synthetic pools): false alarms <= 5% is *
 all 6 settings. Detection >= 80% of a 10-point drop is **not met** with 60 samples at 1
 or 5 epochs (best 0.723). M6 measures what sample count and epoch count reach it.
 
+### Calibration, real pools, qwen3.8-27b on v3 60 x 5, one per provider regime (2026-12-03)
+
+Log: `logs/2026-12-03T16-34-47-00-00_inventory-lookup_mKwattajyJxFUhD5ouz4hx.eval`. 1,000
+reps, alpha 0.05, -0.10 drop, seed 0, 2,000 resamples; power 300 reps per cell. No model
+calls, $0. Commands: `agentcheck calibrate LOG --until 2026-10-31 --epochs 1|5 [--looks 5]`,
+`agentcheck power LOG --until 2026-10-31 --samples 60,120,240 --epochs 1,3,5,10`, and the
+same with `--since 2026-12-01`.
+
+| Pool | Epochs/run | A/A false alarms (95% CI) | Detect -0.10 (95% CI) |
+|---|---|---|---|
+| October: 160 epochs (2-3 per question), pass rate 0.983 | 1 | 0/1000 = 0.000 [0.000, 0.004] | 0.514 [0.483, 0.545] |
+| | 5 | 0/1000 = 0.000 [0.000, 0.004] | 0.672 [0.642, 0.700] |
+| | 5, 5 looks | 0/1000 = 0.000 [0.000, 0.004] | 0.500 [0.469, 0.531]; mean epochs 5.00 (A/A), 4.14 (drop) |
+| December: 140 epochs (2-3 per question), pass rate 0.703 | 1 | 31/1000 = 0.031 [0.022, 0.044] | 0.192 [0.169, 0.218] |
+| | 5 | 35/1000 = 0.035 [0.025, 0.048] | 0.554 [0.523, 0.585] |
+| | 5, 5 looks | 28/1000 = 0.028 [0.019, 0.040] | 0.423 [0.393, 0.454]; mean epochs 4.97 (A/A), 4.49 (drop) |
+
+Power (detection of -0.10; larger suites resample the 60 real questions):
+
+| Pool | samples | 1 ep | 3 ep | 5 ep | 10 ep |
+|---|---|---|---|---|---|
+| October | 60 | 0.503 | 0.657 | 0.667 | 0.703 |
+| | 120 | 0.910 | 1.000 | 0.990 | 0.983 |
+| | 240 | 0.997 | 1.000 | 1.000 | 1.000 |
+| December | 60 | 0.167 | 0.403 | 0.473 | 0.727 |
+| | 120 | 0.397 | 0.753 | 0.897 | 0.960 |
+| | 240 | 0.693 | 0.960 | 0.997 | 1.000 |
+
+Cheapest design reaching 80% (whole 95% CI): October 120 x 1 (0.910 [0.872, 0.937]);
+December 120 x 5 (0.897 [0.857, 0.926]).
+
+Findings: (1) A/A false alarms stay <= 0.05 on both real pools, including the noisy
+December regime (0.028-0.035), where the A/A check is not vacuous: 40 of 60 questions
+are flaky there, against 2 in October.
+(2) The real pools reproduce the synthetic results: October tracks synthetic (0.95, 1)
+(detection 0.51 / 0.67 vs 0.48 / 0.72), December tracks synthetic (0.6-0.8, 4) (0.19 / 0.55
+vs 0.16-0.21 / 0.55-0.59). (3) The 80% target is out of reach at 60 questions in both
+regimes and reached at 120: x 1 epoch when the model is near the ceiling, x 5 when it is
+noisy. Caveat: 120/240 rows resample 60 real questions; real v4 pools are the remaining
+check.
+
 ### Drift: qwen3.8-27b on v3, October vs December (2026-12-03)
 
-The 60 x 5 run's log (`logs/2026-12-03T14-17-32-..._mKwattajyJxFUhD5ouz4hx.eval`, 268/300
-finished) holds 160 sample-epochs run on 2026-10-28/29 and 108 run on 2026-12-03, and
-every one of the 60 questions has epochs from both periods (October 2-3 each, December
-1-2 each). Same model name, prompts, tools, suite and code (apart from the M9 error
+The finished 60 x 5 log (`logs/2026-12-03T16-34-47-..._mKwattajyJxFUhD5ouz4hx.eval`)
+holds 160 sample-epochs run on 2026-10-28/29 and 140 run on 2026-12-03, and every one of
+the 60 questions has epochs from both periods (2-3 each). First measured at 268/300 (108
+December epochs); the numbers below are from the finished log. Same model name, prompts, tools, suite and code (apart from the M9 error
 handling), so this is as close to a real A/A pair a month apart as the free tier allows.
 No model calls (analysis of the log), $0.
 
 | Period | Sample-epochs | Passed | Model-output errors |
 |---|---|---|---|
 | 2026-10-28/29 | 160 | 157 (0.981) | 0 |
-| 2026-12-03 | 108 | 75 (0.694) | 32, all Groq 400 `tool_use_failed` |
+| 2026-12-03 | 140 | 98 (0.700) | 41, all Groq 400 `tool_use_failed` |
 
-All 32 rejected tool calls are garbled generations, not a stricter validator: invented
+The rejected tool calls are garbled generations (32 inspected at 268/300), not a stricter validator: invented
 tool names (`look_up_stock` x7, `lookup_reorder.Fragment`, `locale`, `loopuotack_kstoock`,
-`penetre`, ...) and malformed parameter tags. Without them, December passes 75/76 (0.987).
+`penetre`, ...) and malformed parameter tags. Without them, December passes 98/99 (0.990).
 
 `compare_records(October epochs, December epochs)` (unequal epoch counts, so the
-stratified permutation test): **REGRESSION**, difference -0.283, 95% CI [-0.358, -0.208],
-p = 0.0001 (the Monte Carlo floor at 10,000 re-splits). BH-flagged categories (FDR 0.05):
-most, portfolio, total, value (p_BH 0.0214 each). Without the `tool_use_failed`
-epochs (57 questions keep a December epoch): inconclusive, +0.003 [-0.026, 0.035], p = 1.0.
+stratified permutation test; per-question rates 0.983 vs 0.703): **REGRESSION**,
+difference -0.281, 95% CI [-0.342, -0.214], p = 0.0001 (the Monte Carlo floor at 10,000
+re-splits). BH-flagged categories (FDR 0.05): most (-0.375, p_BH 0.012), total (-0.375,
+0.012), value (-0.312, 0.028). Without the `tool_use_failed` epochs (all 60 questions keep
+a December epoch, 99 in all): inconclusive, +0.011 [-0.011, 0.039], p = 0.67. (At 268/300:
+-0.283 [-0.358, -0.208] and +0.003, p = 1.0.)
 
 Findings: (1) the regression is entirely the provider's tool-call failures; answer
 quality is unchanged. (2) The serving behind one model name changed between Oct 29 and
@@ -253,8 +298,8 @@ Dec 3, so a baseline recorded on one day and a candidate on another can differ f
 reasons unrelated to the agent. Baseline and candidate should be run close together, and
 `compare` cannot tell provider drift from an agent regression. (3) The 60 x 5 log mixes
 two regimes, so epochs are not exchangeable across the whole log. Calibration pools must
-come from one period: October (160 epochs, >= 2 per question) and, once the run finishes,
-December (>= 2 per question), each on its own. Pooling both would make every question
+come from one period: October (160 epochs) and December (140 epochs), each with >= 2 per
+question, each on its own (`calibrate/power --since/--until`, M9). Pooling both would make every question
 look flakier than it is in either period.
 
 ### Calibration, real pool (provisional), qwen3.8-27b on v3 (2026-12-03, commit 86fe295+)

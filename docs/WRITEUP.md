@@ -73,12 +73,17 @@ Synthetic pools, 60 questions, 1,000 comparisons each, alpha 0.05, 10-point drop
 
 False alarms stay under 5% everywhere. Detection at 60 questions does not reach 80%.
 
-**First real pool (provisional).** qwen3.8-27b's logged epochs so far (220 sample-epochs:
-one finished 60 × 1 run and 160 finished epochs of the interrupted 60 × 5 run, pass rate
-0.979) give 0 false alarms in 1,000 A/A comparisons at 1 and 5 epochs, and detect a
-10-point drop 0.502 [0.471, 0.533] of the time at 1 epoch and 0.709 [0.680, 0.736] at 5,
-close to the synthetic 0.963 pool. With only 2 flaky questions the A/A check is nearly
-vacuous; the noisier gpt-oss-20b pool is still needed.
+**Real pools.** The finished qwen3.8-27b 60 × 5 run spans two provider regimes (see "A
+regression nobody made"), so it gives two pools, each with 2-3 epochs per question:
+
+| Pool | Pass rate | Flaky questions | A/A, 1 ep | A/A, 5 ep | Detect, 1 ep | Detect, 5 ep |
+|---|---|---|---|---|---|---|
+| October, 160 epochs | 0.983 | 2 | 0.000 | 0.000 | 0.514 | 0.672 |
+| December, 140 epochs | 0.703 | 40 | 0.031 | 0.035 | 0.192 | 0.554 |
+
+The noisy December pool is the real test of the false-alarm guarantee, because two thirds
+of its questions are flaky. It stays under 5% (upper 95% bounds 0.044 and 0.048). Both
+pools land close to the synthetic pools with the same pass rates.
 
 ## Power: what it takes to see a 10-point drop
 
@@ -93,7 +98,9 @@ Detection rate by suite size and epochs (pool mean 0.8, 300 comparisons per cell
 The number of questions matters more than the number of epochs: a change that breaks some
 questions is only visible across questions, and epochs mostly remove noise within one.
 The cheapest design whose whole 95% interval clears 80% is 120 × 5 (0.940
-[0.907, 0.962]) for this pool, and 120 × 1 for a 0.95 pool. Hence suite v4.
+[0.907, 0.962]) for this pool, and 120 × 1 for a 0.95 pool. Hence suite v4. The real
+pools agree: 120 × 1 for October (0.910 [0.872, 0.937]) and 120 × 5 for the noisy December
+regime (0.897 [0.857, 0.926]).
 
 Sequential looks (120 questions, 5 epochs, 1,000 reps):
 
@@ -153,10 +160,9 @@ mock logs: an A/A pair must pass and a candidate with 12 of 60 questions broken 
 
 ## What is not established
 
-- **Real-pool calibration.** Only one real pool so far, and a provisional one: qwen3.8-27b,
-  near the ceiling, from a run still 140 sample-epochs short of 60 × 5. The noisy regime
-  (gpt-oss-20b, about 0.43-0.6) needs at least 2 epochs per question, which have not been
-  run yet.
+- **Real-pool calibration beyond one model and 60 questions.** Both real pools come from
+  qwen3.8-27b on v3. The 120-question power numbers resample those 60 questions, so real
+  v4 pools are the remaining check of the 80%-detection design.
 - **The plug-in assumption.** Resampling treats each question's pooled pass rate as its
   true rate, so calibration cannot reveal drift the pool never saw: provider changes, new
   failure modes, rate-limit artefacts.

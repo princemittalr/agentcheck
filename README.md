@@ -7,17 +7,18 @@ AgentCheck is a statistical decision layer for LLM agent evaluations, built on
 for a baseline and a candidate agent, it answers one question: **regression, improvement,
 or inconclusive**, and if inconclusive, roughly how many more runs are needed to decide.
 
-> **Status:** feature-complete. Calibrated on synthetic pools and on one provisional real
-> pool. The remaining work is model runs on the Groq free tier, listed with budgets in
-> [docs/RUNBOOK.md](docs/RUNBOOK.md). Every number below comes from a recorded run; see
+> **Status:** feature-complete. Calibrated on synthetic pools and on two real pools from a
+> finished 60 × 5 run. The remaining work is real 120-question pools, hand labels for the
+> judge and the upstream issues, listed with budgets in [docs/RUNBOOK.md](docs/RUNBOOK.md). Every number below comes from a recorded run; see
 > [PROGRESS.md](PROGRESS.md).
 
 ## Results at a glance
 
 | Target | Measured |
 |---|---|
-| A/A false alarms <= 5% at alpha 0.05 | Met in every setting tested: 6 synthetic pools, 0/1000 on the real qwen3.8-27b pool, and <= 0.050 with unequal epoch counts |
-| >= 80% detection of a 10-point drop | Not reachable with 60 questions (best 0.72). Simulated 120-question suites reach it: 0.940 [0.907, 0.962] at 120 x 5 (synthetic 0.8 pool) and 0.927 [0.891, 0.951] at 120 x 1 (real qwen pool) |
+| A/A false alarms <= 5% at alpha 0.05 | Met in every setting tested: 6 synthetic pools; both real qwen3.8-27b pools (0/1000 near the ceiling; 0.028-0.035 in the noisy regime, upper CI bounds <= 0.048); <= 0.050 with unequal epoch counts |
+| >= 80% detection of a 10-point drop | Not reachable with 60 questions (best 0.72). 120-question designs reach it: 0.910 [0.872, 0.937] at 120 x 1 (real pool, pass rate 0.98) and 0.897 [0.857, 0.926] at 120 x 5 (real pool, pass rate 0.70). These resample the 60 real questions; real 120-question pools are pending |
+| Detects real drift | The same model name on Groq, a month apart: REGRESSION, -0.281 [-0.342, -0.214], from tool calls the provider started rejecting (PROGRESS.md, "Drift") |
 | Sequential stopping | 5 looks use about 32% fewer epochs on a real drop, with false alarms of 0.038 |
 
 ## Usage
@@ -215,10 +216,10 @@ The full write-up, with calibration and power results: [docs/WRITEUP.md](docs/WR
 - The task suite is synthetic warehouse questions in 8 categories: v3 has 60, v4 adds 60 more
   (120) on the same catalog because 60 samples cannot reliably detect a 10-point drop
   (see PROGRESS.md, power results).
-- False-alarm and detection rates are measured on synthetic pools and on one real pool:
-  qwen3.8-27b, near the ceiling (0.979), from a run that is not finished yet. The noisy
-  real regime (gpt-oss-20b at 2+ epochs) and real 120-question pools are still to be run
-  (docs/RUNBOOK.md).
+- False-alarm and detection rates are measured on synthetic pools and on two real pools,
+  both from one model (qwen3.8-27b) on one 60-question suite, one per provider regime.
+  The 120- and 240-question rows resample those 60 questions; real 120-question pools are
+  still to be run (docs/RUNBOOK.md).
 - The LLM judge was calibrated once against the deterministic scorer (one judge, one graded
   model, 60 replies). It is not part of the verdict. The hand-labelled reference set is
   exported (`data/hand-labels/`) but not yet labelled.
