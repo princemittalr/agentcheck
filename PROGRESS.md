@@ -75,11 +75,12 @@ Last updated: 2026-12-03
 - [x] Step 2: `agentcheck compare` exits 2 (not 1) on a missing or unreadable log and on an invalid `--alpha`/`--fdr`; before, a missing file crashed with exit code 1, which a CI gate reads as REGRESSION
 - [x] Step 3: `agentcheck summary` shows unfinished logs as PARTIAL with progress (finished / planned sample-epochs) instead of refusing them, so the daily M1 resume can be checked; `calibrate --partial` and `power --partial` build pools from unfinished logs; `--resume` counts planned sample-epochs from the log's own sample selection
 - [x] Step 4: `run --resume-latest` picks the newest log for a model, epoch count and suite by creation time (replaces the hand-written PowerShell one-liner; "newest file in logs" once picked another model's finished run)
+- [x] Step 5: MIT license, package metadata (authors, URLs, classifiers), version 0.1.0 and CHANGELOG.md
 
 ## Key design decisions
 
 - **src/ layout**: tests run against the installed package, not the working directory, so packaging mistakes surface early.
-- **hatchling build backend**: minimal config, standard PEP 621 metadata.
+- **hatchling build backend**: minimal config, standard PEP 621 metadata; >= 1.27 for the PEP 639 `license = "MIT"` expression (M9).
 - **mypy strict on src and tests**: statistics code mixes counts and floats; types catch that class of bug cheaply.
 - **pytest `filterwarnings = error`**: a warning (e.g. a NumPy divide-by-zero) fails the test instead of being swallowed.
 - **ruff `BLE` rule**: forbids blind `except Exception`, the swallowed-exception problem from agentlens.
@@ -338,4 +339,4 @@ suite, 60 replies: the deterministic scorer stays the only pass/fail path.
 - inspect_ai 0.3.283 emits a tenacity DeprecationWarning and an unclosed anyio stream warning in tests. Both traced and drafted as upstream issues (docs/upstream/inspect-ai-issues.md); remove the pytest filters once fixed upstream.
 - Groq free-tier limits seen in 429 messages: gpt-oss-20b 8,000 tokens/minute; qwen3.8-27b 1,000 output tokens/minute and 200,000 tokens/day. Other limits unknown.
 - Inspect prints "Control server failed to start ... no attribute 'AF_UNIX'" on Windows. Harmless (optional feature), evals run normally.
-- License for the repo (MIT is a common default).
+- License: MIT, added 2026-12-03 (M9).

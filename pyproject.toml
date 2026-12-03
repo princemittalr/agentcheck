@@ -1,13 +1,30 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+# 1.27: PEP 639 license expressions (`license = "MIT"`)
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "agentcheck"
-version = "0.0.1"
+version = "0.1.0"
 description = "Statistical regression testing for LLM agent evaluations built on Inspect."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Prince Mittal" }]
+keywords = ["llm", "agents", "evaluation", "inspect", "statistics", "regression-testing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
 # Runtime dependencies are added in the step that first needs them.
 # inspect_ai's API changes between releases: the upper bound makes upgrades deliberate.
 dependencies = [
@@ -19,6 +36,11 @@ dependencies = [
 
 # Registers our tasks with Inspect so logs can be resumed (`eval_retry`). Inspect looks
 # tasks up by package name, so the entry point name must be "agentcheck".
+[project.urls]
+Homepage = "https://github.com/princemittalr/agentcheck"
+Documentation = "https://github.com/princemittalr/agentcheck/blob/main/docs/WRITEUP.md"
+Issues = "https://github.com/princemittalr/agentcheck/issues"
+
 [project.scripts]
 agentcheck = "agentcheck.cli:main"
 
