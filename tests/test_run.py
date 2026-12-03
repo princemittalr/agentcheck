@@ -140,6 +140,10 @@ def test_resume_finishes_an_interrupted_run(
     out = capsys.readouterr().out
     assert code == 0, out
     assert "Status: success" in out
+    # Bounds apply to what the resume ran (the SKU-2177 sample, one call), not to the
+    # sample carried over from the first run.
+    assert "this resume: 1 model calls (bound " in out
+    assert "whole log: 2 model calls" in out
 
 
 def test_resume_respects_the_budget(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

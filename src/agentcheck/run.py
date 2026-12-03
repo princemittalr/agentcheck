@@ -197,12 +197,36 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     return p.parse_args(argv)
 
 
-def report(log: EvalLog, budget: Budget) -> int:
+def resumed_part(before: EvalLog, after: EvalLog) -> tuple[int, int]:
+    """Model calls and tokens of the samples a resume ran (not carried over from `before`).
+
+    A resumed log also holds every sample finished before, so its totals are not
+    comparable with the bound of the resume itself.
+    """
+    done = {(s.id, s.epoch) for s in before.samples or [] if s.error is None}
+    new = [s for s in after.samples or [] if (s.id, s.epoch) not in done]
+    calls = sum(isinstance(m, ChatMessageAssistant) for s in new for m in s.messages)
+    tokens = sum(u.total_tokens for s in new for u in s.model_usage.values())
+    return calls, tokens
+
+
+def report(log: EvalLog, budget: Budget, resumed_from: EvalLog | None = None) -> int:
+    if resumed_from is None:
+        counts = (
+            f"  model calls: {count_model_calls(log)} (bound {budget.max_model_calls})\n"
+            f"  tokens: {count_tokens(log)} (bound {budget.max_tokens})\n"
+        )
+    else:
+        calls, tokens = resumed_part(resumed_from, log)
+        counts = (
+            f"  this resume: {calls} model calls (bound {budget.max_model_calls}), "
+            f"{tokens} tokens (bound {budget.max_tokens})\n"
+            f"  whole log: {count_model_calls(log)} model calls, {count_tokens(log)} tokens\n"
+        )
     print(
         f"Status: {log.status}\n"
-        f"  model calls: {count_model_calls(log)} (bound {budget.max_model_calls})\n"
-        f"  tokens: {count_tokens(log)} (bound {budget.max_tokens})\n"
-        f"  model output errors (scored as wrong): {count_model_output_errors(log)}\n"
+        + counts
+        + f"  model output errors (scored as wrong): {count_model_output_errors(log)}\n"
         f"  log: {Path(log.location)}"
     )
     if log.error is not None:
@@ -235,8 +259,7 @@ def resume(args: argparse.Namespace) -> int:
         max_retries=MAX_RETRIES,
         max_connections=MAX_CONNECTIONS,
     )
-    # Bounds in the report are for the resumed part; counts cover the whole log.
-    return report(log, budget)
+    return report(log, budget, resumed_from=old)
 
 
 def load_env() -> None:
