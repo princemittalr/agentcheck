@@ -160,3 +160,26 @@ def test_pool_concatenates_logs_and_cli_runs(
     assert {len(v) for v in pool.values()} == {3}
     assert main(["calibrate", a.location, "--reps", "20", "--drop", "0.2"]) == 0
     assert "2 samples" in capsys.readouterr().out
+
+
+def test_partial_pool_needs_the_flag_and_drops_unfinished_epochs(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from inspect_ai.log import EvalError, write_eval_log
+
+    log = alternating_log(tmp_path / "a", epochs=3)
+    log.status = "cancelled"
+    assert log.samples is not None
+    log.samples[0].error = EvalError(message="cancelled", traceback="", traceback_ansi="")
+    path = tmp_path / "partial.eval"
+    write_eval_log(log, str(path))
+    with pytest.raises(ValueError, match="not 'success'"):
+        pool_from_logs([log])
+    pool = pool_from_logs([log], partial=True)
+    assert sorted(len(v) for v in pool.values()) == [2, 3]
+
+    assert main(["calibrate", str(path), "--reps", "10", "--drop", "0.2"]) == 2
+    assert "not 'success'" in capsys.readouterr().err
+    args = ["calibrate", str(path), "--partial", "--reps", "10", "--drop", "0.2"]
+    assert main(args) == 0
+    assert "5 sample-epochs, partial logs allowed" in capsys.readouterr().out

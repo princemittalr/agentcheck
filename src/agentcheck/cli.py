@@ -62,6 +62,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     k.add_argument("--resamples", type=int, default=2000, help="bootstrap resamples per test")
     k.add_argument("--seed", type=int, default=0)
     k.add_argument("--looks", type=int, default=1, help="sequential looks (must divide --epochs)")
+    k.add_argument(
+        "--partial",
+        action="store_true",
+        help="allow unfinished pool logs (their finished, error-free epochs are used)",
+    )
 
     w = sub.add_parser("power", help="detection rate over a grid of samples x epochs")
     w.add_argument("logs", nargs="*", help="pool: .eval logs of one agent (>= 2 epochs/sample)")
@@ -76,6 +81,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     w.add_argument("--alpha", type=float, default=0.05)
     w.add_argument("--resamples", type=int, default=2000)
     w.add_argument("--seed", type=int, default=0)
+    w.add_argument(
+        "--partial",
+        action="store_true",
+        help="allow unfinished pool logs (their finished, error-free epochs are used)",
+    )
 
     j = sub.add_parser("judge", help="calibrate an LLM judge against the deterministic scorer")
     j.add_argument("log", help=".eval log whose replies the judge grades")
@@ -174,7 +184,10 @@ def load_pool(args: argparse.Namespace, n_samples: int = 60) -> tuple[calibrate.
         )
         return pool, f"synthetic (mean {args.mean}, spread {args.spread}, seed {args.seed})"
     logs = read_logs(args.logs)
-    return calibrate.pool_from_logs(logs), f"{logs[0].eval.model}, {len(logs)} log(s)"
+    pool = calibrate.pool_from_logs(logs, partial=args.partial)
+    epochs = sum(len(v) for v in pool.values())
+    partial = ", partial logs allowed" if args.partial else ""
+    return pool, f"{logs[0].eval.model}, {len(logs)} log(s), {epochs} sample-epochs{partial}"
 
 
 def run_judge(args: argparse.Namespace) -> int:

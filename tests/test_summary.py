@@ -70,6 +70,37 @@ def test_refuses_unsuccessful_log(tmp_path: Path) -> None:
         per_sample(log)
 
 
+def test_partial_log_keeps_only_finished_error_free_epochs(tmp_path: Path) -> None:
+    from inspect_ai.log import EvalError
+
+    log = flaky_run(tmp_path, epochs=2)
+    log.status = "cancelled"
+    assert log.samples is not None
+    log.samples[0].error = EvalError(message="cancelled", traceback="", traceback_ansi="")
+    dropped = (str(log.samples[0].id), log.samples[0].epoch)
+    records = per_sample(log, partial=True)
+    kept = sum(len(r.passes) for r in records.values())
+    assert kept == 3
+    assert len(records[dropped[0]].passes) == 1
+    text = render(log, records)
+    assert "PARTIAL: log status 'cancelled'; 3 of 4 sample-epochs" in text
+
+
+def test_cli_shows_partial_log_and_exits_2_on_missing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from inspect_ai.log import write_eval_log
+
+    log = flaky_run(tmp_path / "run", epochs=1)
+    log.status = "error"
+    path = tmp_path / "partial.eval"
+    write_eval_log(log, str(path))
+    assert main([str(path)]) == 0
+    assert "PARTIAL: log status 'error'; 2 of 2 sample-epochs" in capsys.readouterr().out
+    assert main([str(tmp_path / "missing.eval")]) == 2
+    assert capsys.readouterr().err.startswith("error: ")
+
+
 def test_cli_reads_latest_log(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     flaky_run(tmp_path, epochs=2)
     assert latest_log(tmp_path).suffix == ".eval"

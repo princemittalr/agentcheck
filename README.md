@@ -37,7 +37,8 @@ python -m agentcheck.run --model groq/qwen/qwen3.8-27b --epochs 1 --max-calls 66
 Add `--suite v4` for the 120-question suite (v3, the default, is the original 60).
 The runner prints the worst-case number of model calls and tokens first and refuses to
 start if either exceeds the caps. To summarise the newest log per category, with
-samples that pass in some epochs but not others listed:
+samples that pass in some epochs but not others listed (an unfinished log is shown as
+PARTIAL, with how many sample-epochs are done):
 
 ```
 python -m agentcheck.summary
@@ -71,7 +72,8 @@ agentcheck calibrate --synthetic --mean 0.8 --epochs 5           # synthetic poo
 ```
 
 Simulates many baseline/candidate pairs by resampling a pool of logged epochs (samples
-stay the unit). Reports the A/A false-alarm rate and the detection rate for an injected
+stay the unit). `--partial` also accepts unfinished pool logs and uses their finished
+epochs; every sample still needs at least 2. Reports the A/A false-alarm rate and the detection rate for an injected
 pass-rate drop (default 10 points), each with a 95% Wilson interval.
 
 ### Power: how many samples and epochs

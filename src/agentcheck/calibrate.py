@@ -135,13 +135,18 @@ def calibrate(
     )
 
 
-def pool_from_logs(logs: Sequence[EvalLog]) -> Run:
-    """Concatenate every epoch of every log, per sample. All logs must cover the same samples."""
+def pool_from_logs(logs: Sequence[EvalLog], *, partial: bool = False) -> Run:
+    """Concatenate every epoch of every log, per sample. All logs must cover the same samples.
+
+    With `partial`, unfinished logs contribute their finished, error-free epochs. A pool
+    only estimates each sample's pass rate, so this is acceptable for calibration as
+    long as every sample still has >= 2 epochs; results must be labelled as such.
+    """
     if not logs:
         raise ValueError("no logs")
     pool: Run = {}
     for log in logs:
-        records = per_sample(log)
+        records = per_sample(log, partial=partial)
         if pool and records.keys() != pool.keys():
             raise ValueError(f"{log.location} covers different samples from the first log")
         for k, rec in records.items():

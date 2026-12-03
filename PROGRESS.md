@@ -67,6 +67,7 @@ Last updated: 2026-12-03
 ### M9 steps
 - [x] Step 1: unequal epoch counts (e.g. 5-epoch baseline vs 1-epoch candidate) use a stratified permutation test; sign flipping is kept for equal counts, so all recorded calibration numbers stay valid
 - [x] Step 2: `agentcheck compare` exits 2 (not 1) on a missing or unreadable log and on an invalid `--alpha`/`--fdr`; before, a missing file crashed with exit code 1, which a CI gate reads as REGRESSION
+- [x] Step 3: `agentcheck summary` shows unfinished logs as PARTIAL with progress (finished / planned sample-epochs) instead of refusing them, so the daily M1 resume can be checked; `calibrate --partial` and `power --partial` build pools from unfinished logs; `--resume` counts planned sample-epochs from the log's own sample selection
 
 ## Key design decisions
 
@@ -93,7 +94,8 @@ Last updated: 2026-12-03
 - **Suite v3 adds harder categories (reorder, portfolio, orders)**: at 100% baseline, A/A tests are vacuous (no discordant pairs, so a false alarm is impossible) and nothing can register as an improvement.
 - **Keep qwen3.8-27b primary despite 0.967 on v3**: rather than escalating task difficulty indefinitely (more tokens per run on a free tier), M5 will calibrate in two regimes: qwen (high pass rate, few flaky samples) and gpt-oss-20b (about 0.6, many flaky samples). Revisit if the 5-epoch run shows no flaky samples at all.
 - **Epochs are repeated attempts on the same sample, not new samples**: 60 x 5 = 300 trials but only 60 independent units; the statistics must treat epochs as clustered within samples (M2/M3).
-- **`agentcheck.summary` is descriptive only**: counts, rates, flaky and always-failing samples; no inference, so it isn't part of the statistics core.
+- **`agentcheck.summary` is descriptive only**: counts, rates, flaky and always-failing samples; no inference, so it isn't part of the statistics core. It shows unfinished logs, marked PARTIAL with their progress (M9); `compare` still refuses them, because the samples a run had not reached, or that errored, are not a random subset.
+- **Partial pools only behind an explicit flag** (`calibrate/power --partial`, M9): a pool only estimates each sample's pass rate, so finished epochs of an interrupted run are usable when every sample keeps >= 2 epochs, but results must say so.
 - **Tasks registered via an `inspect_ai` entry point (`agentcheck._registry`)**: Inspect can only resume (`eval_retry`) tasks it can find by package name.
 - **`--resume LOG` in the runner, with the same budget check**: resuming keeps finished samples instead of paying for them twice; the bound is computed for the remaining sample-epochs.
 - **The runner loads `.env` itself** (python-dotenv, never overriding real env vars): Inspect loads it in `eval()` but not in `eval_retry()`.

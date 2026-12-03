@@ -17,6 +17,7 @@ from inspect_ai import eval_retry
 from inspect_ai.log import EvalLog, read_eval_log
 from inspect_ai.model import ChatMessageAssistant, Model
 
+from agentcheck.summary import planned_sample_epochs
 from agentcheck.tasks.inventory import MESSAGE_LIMIT, SUITES, build_dataset, inventory_lookup
 
 PROMPT_MESSAGES = 2  # system + user, present before the first model call
@@ -114,11 +115,11 @@ def run_capped(
 
 def remaining_samples(log: EvalLog) -> int:
     """Sample-epochs a resumed run still has to do (finished, error-free ones are kept)."""
-    total = len(build_dataset()) if log.eval.dataset.samples is None else log.eval.dataset.samples
-    if log.eval.config.limit is not None and isinstance(log.eval.config.limit, int):
-        total = min(total, log.eval.config.limit)
+    planned = planned_sample_epochs(log)
+    if planned is None:
+        raise ValueError(f"{log.location}: the log does not record its sample selection")
     done = sum(s.error is None for s in log.samples or [])
-    return total * (log.eval.config.epochs or 1) - done
+    return planned - done
 
 
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
