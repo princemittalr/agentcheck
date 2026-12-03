@@ -174,6 +174,30 @@ def test_cli_refuses_unfinished_log(
     assert "not 'success'" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("problem", ["missing", "garbage", "alpha", "fdr"])
+def test_cli_input_errors_exit_2_never_1(
+    problem: str,
+    logs: tuple[EvalLog, EvalLog, EvalLog],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Exit code 1 means REGRESSION to a CI gate; a crash must not look like one."""
+    base, same, _ = logs
+    args = ["compare", base.location, same.location]
+    if problem == "missing":
+        args[2] = str(tmp_path / "no-such.eval")
+    elif problem == "garbage":
+        bad = tmp_path / "bad.eval"
+        bad.write_text("not a zip", encoding="utf-8")
+        args[2] = str(bad)
+    elif problem == "alpha":
+        args += ["--alpha", "2"]
+    else:
+        args += ["--fdr", "0"]
+    assert main(args) == 2
+    assert capsys.readouterr().err.startswith("error: ")
+
+
 def test_cli_inconclusive_with_epochs_gives_more_runs_advice(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

@@ -66,6 +66,7 @@ Last updated: 2026-12-03
 
 ### M9 steps
 - [x] Step 1: unequal epoch counts (e.g. 5-epoch baseline vs 1-epoch candidate) use a stratified permutation test; sign flipping is kept for equal counts, so all recorded calibration numbers stay valid
+- [x] Step 2: `agentcheck compare` exits 2 (not 1) on a missing or unreadable log and on an invalid `--alpha`/`--fdr`; before, a missing file crashed with exit code 1, which a CI gate reads as REGRESSION
 
 ## Key design decisions
 
@@ -126,7 +127,7 @@ Last updated: 2026-12-03
 
 - **Verdict from one primary test; categories only explain**: McNemar for 1 epoch, cluster bootstrap otherwise. Per-category results never change the verdict, so splitting into categories cannot inflate false alarms on the headline.
 - **Pass rate = mean over samples of per-sample rates**: each sample weighs the same whatever its epoch count.
-- **Exit code 1 only for a regression**: inconclusive passes a CI gate; M6 adds "how many more runs".
+- **Exit code 1 only for a regression**: inconclusive passes a CI gate; M6 adds "how many more runs". Input errors (missing, unreadable or unfinished logs, invalid options) are caught and exit 2, so a crash can never be read as a regression (M9: a missing file used to exit 1).
 - **Bootstrap two-sided p-value = 2 x min(share of resampled means <= 0, share >= 0)**: consistent with the percentile interval, used for BH on multi-epoch runs.
 
 - **Replay miss is an infrastructure error, not a wrong answer**: inventing a tool result, or scoring the sample as failed, would mix tool coverage into the agent's pass rate.
